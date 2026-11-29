@@ -42,3 +42,85 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - App v2: an Obsidian-style brain map (canvas graph of sections, 10 agents, apps, wiki pages, ACE's 18 industries, 16 towns and 69 businesses, plus inbox and research). Tapping a dot opens a sheet with live status, links and connections. Added a Talk to ACE button and pinned the app to the sidebar for phone use.
 - App database: + `external/commandcentre`, + `ace/outreach`, ~ `brain/snapshot` (filled with real information)
 - ~ `agents/protocol.md` (sync the Command Centre every run, sync the ACE log daily, public-repo guardrail), `CLAUDE.md` §7 and §10, `tools/wiki.py` (`raw: app:<path>`)
+
+## [2026-11-17] schema | FlowPilot daily Instagram reels
+- + `reels/` (engine, calendar of 30 episodes, brand kit, posted log), `agents/flowpilot-reels.md`
+- + [[instagram-reels]]
+- ~ [[flowpilot]] (Snapshot, Tool stack, Pages), [[index]], CLAUDE.md (§2 layout, §6.7, changelog v2.3)
+- ep00 "The Second Shift" made in chat and posted to Instagram @flowpilot2026: https://www.instagram.com/reel/Df0oPRxnKNr/
+- ~ the "FlowPilot daily Instagram post" scheduled task: Canva image at 8:32 → a new code-rendered reel at 7:00 AM Toronto
+- → ⚠️ videos are committed to the public repo (~12 MB/day); a cheaper host is an open question
+
+## [2026-11-17] schema | Voices for the daily reels + monetization
+- + `reels/engine/voice.py` (ElevenLabs lines mixed with music ducking, plus captions), ep00 `voice.json` + `vo/`
+- ~ `agents/flowpilot-reels.md` (step 3b: script, generate, download, mix, captions), `reels/README.md` (voice cast, voice styles), `reels/calendar.md` (voice idea per episode)
+- + `reels/out/ep00-second-shift-voiced.mp4`: voiced remake of ep00 (Owner + Pilot)
+- + [[reels-monetization]] (query filed back) · ~ [[instagram-reels]], [[flowpilot]] (open question 5), [[index]]
+- research: Buffer, Hootsuite and WERSM on 2026 monetization; 2026 lists of AI business ideas
+- ⚠️ ElevenLabs account usage couldn't be read (the connector needs extra permissions), so the credit budget is unknown
+
+## [2026-11-17] schema | Reel queue: producer + poster (never miss a post)
+- ⚠️ The 2026-11-17 5:41 AM run fired but never posted or pushed anything (it had to clone, design, voice, render and post in one session)
+- + ep01-plumber-race (sports commentary) and ep02-salon-midnight (midnight booking skit), both voiced, posted by hand: https://www.instagram.com/reel/Df2nZLWiDyC/ · https://www.instagram.com/reel/Df2nlAUnK7A/
+- + `reels/queue.json`, `agents/flowpilot-poster.md`, `reels/engine/lib.js` (shared drawing), `reels/engine/music.py` (shared synth)
+- ~ `agents/flowpilot-reels.md` is now the producer (keeps 3 ready, never posts); the poster task runs 6:57 AM with backups at 9:57 and 12:57 and alerts by push
+- ~ [[instagram-reels]], CLAUDE.md §6.7 + changelog v2.4, `reels/calendar.md`, `reels/posted.md`
+
+## [2026-11-17] edit | Reel producer run (agent run, 7:37 PM)
+- Reconciled `reels/queue.json` with Instagram: no new posts since ep01/ep02
+- + ep03-dental-noshow (villain parody "The No-Show", split screen, 104 BPM A minor) and ep04-landscape-kitchen ("Bot Kitchen" cooking-show parody, 116 BPM F major swing), both voiced, both `ready`
+- Queue: 2 ready + 1 reserve. Next poster run 2026-11-18 6:57 AM picks ep03
+
+## [2026-11-18] edit | Reel producer run (agent run, 7:37 PM)
+- Reconciled the queue: ep03-dental-noshow posted 2026-11-18 at 6:58 AM by the poster (https://www.instagram.com/reel/Df4c5y2lm1x/), the first fully automatic post
+- + ep05-bakery-documentary (nature-documentary parody, receipt printer, 80 BPM G major) and ep06-gym-levelup (arcade level-up, chiptune 128 BPM), both voiced, both `ready`
+- Queue: 3 ready (ep04, ep05, ep06) + 1 reserve
+
+## [2026-11-21] edit | Reel producer run (agent run, 7:37 PM)
+- ⚠️ The 2026-11-19 and 2026-11-20 producer runs stalled on a Composio approval prompt and built nothing. This run skipped the Instagram reconcile (the poster dedupes on its own)
+- + ep07-autoshop-kanban (job board that moves itself, poll CTA, 100 BPM E) and ep08-realtor-pov (whispered POV, "without a bot" detour, tape rewind, 84 BPM A minor), both voiced, both `ready`
+- ⚠️ The Owner voice (Jacob, `bcXKpJEti28IoAWz1NfD`) failed on all 4 takes; ep07 shows the owner's line as on-screen text
+- ~ `agents/flowpilot-reels.md` (skip reconcile if Composio prompts), `reels/README.md` (Owner voice note)
+
+## [2026-11-22] edit | Reel producer run (agent run, 7:37 PM)
+- Skipped the Instagram reconcile (per the playbook; Composio prompts in this session)
+- + ep09-cleaning-mythfact ("Myth or Fact" game show, Old-School Owner loses, 120 BPM Bb) and ep10-restaurant-terminal (retro green terminal, deadpan computer voice, 96 BPM D minor), both voiced, both `ready`
+- Voices used without problems: Ian, Bill, Adam (robotic), Melissa, Brian (Pilot)
+
+## [2026-11-23] edit | Reel producer run (agent run, 7:37 PM)
+- Skipped the Instagram reconcile (per the playbook)
+- + ep11-groomer-tower ("Waitlist Control Tower": radar town map, Pilot as air-traffic control fills a cancelled 2:00 PM slot, local-pride CTA "MAP", 100 BPM E minor), voiced, `ready`
+- + ep12-accountant-truecrime ("The Case of the Missing Receipts": noir true-crime parody narrated by Grav, clock spin through 4 weeks, detective document bot, DM "DOCS", 84 BPM C minor), voiced, `ready`
+- Voices used without problems: Brian (Pilot, incl. air-traffic style), Laura, Grav. ElevenLabs hit a concurrency limit briefly and retried by itself
+- Queue: ep04–ep12 marked `ready` (several have likely posted; the poster dedupes by caption) + 1 reserve
+
+## [2026-11-24] edit | Reel producer run (agent run, 7:37 PM)
+- Skipped the Instagram reconcile (per the playbook)
+- + ep13-barber-comic (4-panel comic strip "Barber vs the Gremlin": Cedric narrates, Callum is the Missed Call gremlin, Adam is the rebooking bot, CTA "CUT", 112 BPM F major swing), voiced, `ready`
+- + ep14-physio-quiz ("Which bot do you need? Physio edition": 3-question quiz with countdown rings, Ian hosts, Pilot reveals the intake + reminder bot, score-in-comments CTA, 124 BPM A major), voiced, `ready`
+- Voices used without problems: Cedric, Callum, Adam, Ian, Brian. ElevenLabs hit a brief concurrency limit and retried by itself
+- Queue: ep04–ep14 marked `ready` (several likely posted; the poster dedupes by caption) + 1 reserve
+
+## [2026-11-25] edit | Reel producer run (agent run, 7:37 PM)
+- Skipped the Instagram reconcile (per the playbook)
+- + ep15-florist-asmr (whispered "calm count" of holiday messages, labeled-example time calculator 30 × 3 min = 90 min, breathing florist, CTA "ROSES", music-box 70 BPM D major), voiced, `ready`
+- + ep16-hvac-trailer (horror-trailer parody "the furnace died at 2 AM": title cards, frost creeping in, voicemail, then the after-hours line answers and the window turns warm; CTA DM "PLAN"), voiced, `ready`
+- Voices used without problems: Lip (whisper), Harry (trailer), Laura, Brian. ElevenLabs hit a brief concurrency limit and retried by itself
+
+## [2026-11-26] edit | Reel producer run (agent run, 7:37 PM)
+- Skipped the Instagram reconcile (per the playbook)
+- + ep17-coffee-autopost (6 AM cafe rush, DM from a regular, the daily special already posted itself, behind-the-scenes pipeline, CTA "BREW", lo-fi 88 BPM Bb), voiced, `ready`
+- + ep18-photo-splitscreen (split screen "the old way vs with a bot": slow robotic auto-reply vs instant reply with packages and a booking link, send-to-a-friend CTA, 104 BPM E major), voiced, `ready`
+- Voices used without problems: Melissa, Laura, Brian, Adam, Cedric. ElevenLabs hit a brief concurrency limit and retried by itself
+
+## [2026-11-27] edit | Reel producer run (agent run, 7:37 PM)
+- Skipped the Instagram reconcile (per the playbook)
+- + ep19-tutor-textspiral (9 texts to move one session swirl into a spiral, the bot sucks them up and offers tap-to-pick slots; CTA "SCHEDULE" instead of the calendar's "PLAN", already used by ep16; 96 BPM C major), voiced, `ready`
+- + ep20-roofer-forecast (TV storm-watch parody: radar map with "leads at 90 km/h", then a reply race, ladder vs bot, BOOKED stamp and "tonight's forecast" card; CTA "ROOF"; 118 BPM A major), voiced, `ready`
+- Voices used without problems: Laura, Melissa, Brian, Caliph. ElevenLabs hit a brief concurrency limit and retried by itself
+
+## [2026-11-28] schema | Reel producer run (agent run, 7:37 PM): no build, queue ahead
+- Skipped the Instagram reconcile (per the playbook)
+- Estimated queue: last confirmed post ep03 on 2026-11-18; at one post per day, ep04–ep13 are out by now, leaving about 7 ready (ep14–ep20). Above the target of 3, so no episodes were built (saves ElevenLabs credits)
+- ~ `agents/flowpilot-reels.md` step 1: when the reconcile is skipped, estimate the ready count and build only up to 3 (it said "build 2" every time, which over-built)
+- → Next rows still planned: 21 onward in `reels/calendar.md`
