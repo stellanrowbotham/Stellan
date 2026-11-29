@@ -118,3 +118,9 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - + ep19-tutor-textspiral (9 texts to move one session swirl into a spiral, the bot sucks them up and offers tap-to-pick slots; CTA "SCHEDULE" instead of the calendar's "PLAN", already used by ep16; 96 BPM C major), voiced, `ready`
 - + ep20-roofer-forecast (TV storm-watch parody: radar map with "leads at 90 km/h", then a reply race, ladder vs bot, BOOKED stamp and "tonight's forecast" card; CTA "ROOF"; 118 BPM A major), voiced, `ready`
 - Voices used without problems: Laura, Melissa, Brian, Caliph. ElevenLabs hit a brief concurrency limit and retried by itself
+
+## [2026-11-28] schema | Reel producer run (agent run, 7:37 PM): no build, queue ahead
+- Skipped the Instagram reconcile (per the playbook)
+- Estimated queue: last confirmed post ep03 on 2026-11-18; at one post per day, ep04–ep13 are out by now, leaving about 7 ready (ep14–ep20). Above the target of 3, so no episodes were built (saves ElevenLabs credits)
+- ~ `agents/flowpilot-reels.md` step 1: when the reconcile is skipped, estimate the ready count and build only up to 3 (it said "build 2" every time, which over-built)
+- → Next rows still planned: 21 onward in `reels/calendar.md`

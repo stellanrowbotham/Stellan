@@ -20,7 +20,7 @@ than speed: never add a broken or low-quality video to the queue.
    A second account (`rangefinder_stickers`) is connected too. **Never use it.**
 
 ## 1. Reconcile the queue with Instagram
-**If a Composio call asks for approval or fails, skip this step** (on 2026-11-19 and 2026-11-20 the run stalled on such a prompt and built nothing). Skipping is safe: the poster checks Instagram itself and never re-posts a caption. Then assume one queue item was posted per day since the last reconcile, and build 2 episodes.
+**If a Composio call asks for approval or fails, skip this step** (on 2026-11-19 and 2026-11-20 the run stalled on such a prompt and built nothing). Skipping is safe: the poster checks Instagram itself and never re-posts a caption. Then estimate instead: assume one queue item (in queue order) was posted per Toronto day since the last reconcile (last confirmed: ep03 on 2026-11-18), count the `ready` items left after that, and build only until the estimate reaches 3 (at most 2 per run). If the estimate is already 3 or more, build nothing, log it and stop. (Until 2026-11-27 skipped runs built 2 every night, which put the queue about a week ahead.)
 List the last 25 posts (`INSTAGRAM_GET_IG_USER_MEDIA` via the workbench, account `instagram_aum-yade`,
 fields `id,caption,timestamp,permalink`). For every queue item still `ready` whose caption's **first line**
 appears at the start of a posted caption, set `status: "posted"`, `posted_at` and `permalink`, set its
