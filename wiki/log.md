@@ -124,3 +124,7 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - Estimated queue: last confirmed post ep03 on 2026-11-18; at one post per day, ep04–ep13 are out by now, leaving about 7 ready (ep14–ep20). Above the target of 3, so no episodes were built (saves ElevenLabs credits)
 - ~ `agents/flowpilot-reels.md` step 1: when the reconcile is skipped, estimate the ready count and build only up to 3 (it said "build 2" every time, which over-built)
 - → Next rows still planned: 21 onward in `reels/calendar.md`
+
+## [2026-11-29] edit | Reel producer run (agent run, 7:37 PM): no build
+- Skipped the Instagram reconcile (per the playbook)
+- Estimate: one post per day since ep03 on 2026-11-18 puts ep04–ep14 out by now, leaving about 6 ready (ep15–ep20). Above 3, so no episodes were built
