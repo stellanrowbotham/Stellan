@@ -132,3 +132,7 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 ## [2026-11-30] edit | Reel producer run (agent run, 7:37 PM): no build
 - Skipped the Instagram reconcile (per the playbook)
 - Estimate: one post per day since ep03 on 2026-11-18 puts ep04–ep15 out by now, leaving about 5 ready (ep16–ep20). Above 3, so no episodes were built
+
+## [2026-12-01] edit | Reel producer run (agent run, 7:37 PM): no build
+- Skipped the Instagram reconcile (per the playbook)
+- Estimate: one post per day since ep03 on 2026-11-18 puts ep04–ep16 out by now, leaving about 4 ready (ep17–ep20). Above 3, so no episodes were built; the next run should build 1 (rows 21+ in `reels/calendar.md`)
