@@ -136,3 +136,8 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 ## [2026-12-01] edit | Reel producer run (agent run, 7:37 PM): no build
 - Skipped the Instagram reconcile (per the playbook)
 - Estimate: one post per day since ep03 on 2026-11-18 puts ep04–ep16 out by now, leaving about 4 ready (ep17–ep20). Above 3, so no episodes were built; the next run should build 1 (rows 21+ in `reels/calendar.md`)
+
+## [2026-12-03] edit | Reel producer run (agent run, 7:37 PM)
+- ⚠️ The 2026-12-02 run tried the Instagram reconcile once; the Composio call waited on an approval prompt, then the worker restarted, so nothing was logged. This run skipped the reconcile (per the playbook)
+- Estimate: one post per day since ep03 on 2026-11-18 puts ep04–ep18 out by now, leaving about 2 ready (ep19, ep20), so 1 episode was built
+- + ep21-nails-pov (POV: the nail tech's DMs at 11 PM pile up, the bot books them, lights out, a week of slots fills in; CTA DM "BOOK"; lo-fi 78 BPM F major), voiced (Melissa, Brian), `ready`
