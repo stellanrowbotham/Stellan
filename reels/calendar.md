@@ -30,7 +30,7 @@ rules (no niche, bot or format repeated within 7 days; see README "Formats" and 
 | 19 | ready | Tutor / learning centre | Parent update + scheduling bot | F14 Kanban board | Comment "PLAN" | "Rescheduling shouldn't take 9 texts." | Parent (Laura) and Tutor text spiral; bot untangles it; Pilot PA |
 | 20 | ready | Roofer | Storm-season lead capture bot | F4 Race | Seasonal | "First to reply usually gets the job." | Weather-forecast parody: 'storm incoming, leads at 90 km/h'; first reply wins |
 | 21 | ready | Nail salon | Instagram DM booking bot | F9 POV text story | DM "BOOK" | "POV: your DMs at 11 PM." | POV voice memo from the nail tech at 11 PM; bot books the DM |
-| 22 | planned | Contractor | Invoice + payment reminder bot | F12 Receipt printing | Myth-busting | "Awkward money texts? Let the bot send them." | Old-School Owner (Bill) hates awkward money texts; the bot sends them politely |
+| 22 | ready | Contractor | Invoice + payment reminder bot | F12 Receipt printing | Myth-busting | "Awkward money texts? Let the bot send them." | Old-School Owner (Bill) hates awkward money texts; the bot sends them politely |
 | 23 | planned | Yoga studio | Win-back bot (members who stopped coming) | F6 Clock spin | Save this post | "Haven't seen Jamie in 30 days." | Soft narrator 'We miss you, Jamie' win-back, then a fake-out twist |
 | 24 | planned | Boutique | Order-status + returns bot | F15 Terminal | Poll in caption | "> where is my order" | Retro computer: '> where is my order' answered in 1 second |
 | 25 | planned | Chiropractor | Daily rundown bot (today's schedule to the owner) | F7 Robot assembles | DM "PLAN" | "Your day, briefed before your coffee." | Morning-radio DJ reads the chiropractor's daily rundown |

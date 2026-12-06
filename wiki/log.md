@@ -146,3 +146,8 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - Skipped the Instagram reconcile (per the playbook)
 - Estimate: one post per day since ep03 on 2026-11-18 puts ep04–ep19 out by now, leaving about 2 ready (ep20, ep21), so 1 episode was due (row 22, contractor)
 - ⚠️ ElevenLabs connected but its tools failed to load in this session, so no voices could be made and nothing was built. Push sent. The queue still covers about 2 days plus the reserve
+
+## [2026-12-05] edit | Reel producer run (agent run, 7:37 PM)
+- Skipped the Instagram reconcile (per the playbook). ElevenLabs worked again
+- Estimate: one post per day since ep03 on 2026-11-18 puts ep04–ep20 out by now, leaving about 1 ready (ep21), so 2 episodes were built
+- + ep22-contractor-receipts (old-school contractor types and deletes an awkward money text, myth/fact cards, an invoice receipt prints itself; save-this CTA; 100 BPM G major), voiced (Bill, Brian), `ready`
