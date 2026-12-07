@@ -153,3 +153,9 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - + ep22-contractor-receipts (old-school contractor types and deletes an awkward money text, myth/fact cards, an invoice receipt prints itself; save-this CTA; 100 BPM G major), voiced (Bill, Brian), `ready`
 - + ep23-yoga-winback (soft "we miss you, Jamie": a clock spins through 30 days, Jamie daydreams on the couch, gets the studio's message, books Thursday and is back on the mat; save-this CTA; ambient 72 BPM D major), voiced (Lip, Laura, Brian), `ready`
 - Queue estimate after this run: ep21, ep22, ep23 ready + reserve
+
+## [2026-12-06] edit | Reel producer run (agent run, 7:37 PM)
+- Skipped the Instagram reconcile (per the playbook)
+- Estimate: one post per day since ep03 on 2026-11-18 puts ep04–ep21 out by now, leaving about 2 ready (ep22, ep23), so 1 episode was built
+- + ep24-boutique-terminal (pink retro "Boutique OS" answers "> where is my order" and a return in seconds, then an on-screen poll; poll-in-caption CTA; 104 BPM A minor), voiced (Laura, Adam, Brian), `ready`
+- ~ `reels/calendar.md`: +14 planned rows (31–44) since fewer than 7 were left

@@ -32,10 +32,24 @@ rules (no niche, bot or format repeated within 7 days; see README "Formats" and 
 | 21 | ready | Nail salon | Instagram DM booking bot | F9 POV text story | DM "BOOK" | "POV: your DMs at 11 PM." | POV voice memo from the nail tech at 11 PM; bot books the DM |
 | 22 | ready | Contractor | Invoice + payment reminder bot | F12 Receipt printing | Myth-busting | "Awkward money texts? Let the bot send them." | Old-School Owner (Bill) hates awkward money texts; the bot sends them politely |
 | 23 | ready | Yoga studio | Win-back bot (members who stopped coming) | F6 Clock spin | Save this post | "Haven't seen Jamie in 30 days." | Soft narrator 'We miss you, Jamie' win-back, then a fake-out twist |
-| 24 | planned | Boutique | Order-status + returns bot | F15 Terminal | Poll in caption | "> where is my order" | Retro computer: '> where is my order' answered in 1 second |
+| 24 | ready | Boutique | Order-status + returns bot | F15 Terminal | Poll in caption | "> where is my order" | Retro computer: '> where is my order' answered in 1 second |
 | 25 | planned | Chiropractor | Daily rundown bot (today's schedule to the owner) | F7 Robot assembles | DM "PLAN" | "Your day, briefed before your coffee." | Morning-radio DJ reads the chiropractor's daily rundown |
 | 26 | planned | Spa | Gift card + upsell reminder bot | F13 Game XP | Seasonal: gift season | "Achievement unlocked: December sold out." | Epic trailer (Harry): 'December. Gift cards. One spa.' |
 | 27 | planned | Dog walker | Route + client update bot | F11 Map | Local pride | "Every owner got a photo at 12:04." | Dog's inner monologue (Laura) while the owner gets photo updates |
 | 28 | planned | Any business | "Which bot first?" recap of 6 bots | F10 Quiz | Comment your answer | "6 bots. Which one would save you the most time?" | Game-show recap of 6 bots; the comments pick the winner |
 | 29 | planned | Med spa | Consultation follow-up bot | F5 Myth vs fact | Send to a friend | "Myth: follow-ups feel pushy." | Myth vs fact, Pilot as the calm fact-checker |
 | 30 | planned | Any business | Data entry → CRM bot | F8 Time calculator (labeled example) | DM "PLAN" | "Copy. Paste. Copy. Paste. Stop." | Robot-voice 'copy paste copy paste' meltdown, then silence and a satisfying sync |
+| 31 | planned | Driving school | Lesson booking + test-day reminder bot | F13 Game XP (road levels) | Comment "DRIVE" | "Level 1: parallel parking. Level 2: rebooking." | Video-game announcer (Caliph) narrates a student levelling up while the bot books lessons |
+| 32 | planned | Bike shop | Repair-ready text + pickup bot | F14 Kanban board | Poll in caption | "Is my bike ready?" x 7 | Bike's inner monologue (Callum) as it moves across the board |
+| 33 | planned | Music teacher | Missed-lesson makeup scheduler | F16 Comic panels | Save this post | "Panel 1: the recital is in 2 weeks." | Comic with a metronome villain; the bot finds a makeup slot |
+| 34 | planned | Moving company | Quote intake + inventory photo bot | F7 Robot assembles | DM "MOVE" | "Quote in 3 photos." | Robot assembles a moving truck piece by piece from customer photos |
+| 35 | planned | Daycare | Parent daily update bot | F9 POV text story | Send to a friend | "POV: you get a nap update at 1:15." | Calm parent POV; the bot sends the nap, lunch and pickup notes |
+| 36 | planned | Optometrist | Annual recall reminder bot | F5 Myth vs fact | Myth-busting | "Myth: patients remember their yearly exam." | Myth vs fact flip cards with blurry-to-sharp text reveal |
+| 37 | planned | Painter (house) | Estimate follow-up bot | F4 Race | Comment "PAINT" | "Two painters. One follow-up." | Paint-drying race: who follows up before the paint dries (Ian commentary) |
+| 38 | planned | Hair salon (colour) | Patch-test + consult intake bot | F3 Split screen | DM "BOOK" | "Same new client. Two very different first days." | Split screen: chaotic walk-in vs intake done before arrival |
+| 39 | planned | Pool & spa service | Seasonal opening booking bot | F11 Town map | Seasonal: spring opening | "Every pool on the street, booked." | Map of a street; pins turn blue as openings book |
+| 40 | planned | Food truck | Location-of-the-day auto-poster | F2 Phone chat (DM look) | Behind the scenes | "Where's the truck today?" | Followers DM the same question; the bot posts the spot every morning |
+| 41 | planned | Tattoo studio | Deposit + aftercare bot | F12 Receipt printing | Save this post | "Deposit paid. Aftercare sent. Zero DMs." | Deadpan tattoo artist (Adam) reads the receipt as it prints |
+| 42 | planned | Locksmith | 24/7 emergency triage bot | F1-style night scene | DM "PLAN" | "Locked out at 1 AM." | Noir night scene; the bot triages while the locksmith drives |
+| 43 | planned | Any business | Google review reply bot | F15 Retro terminal | Comment your niche | "> reply to 40 reviews" | Terminal writes polite replies at lightning speed; owner approves |
+| 44 | planned | Landscaping (snow) | Snow-removal route + client alert bot | F6 Clock spin | Seasonal: first snowfall | "5 AM. 12 driveways. 0 phone calls." | Clock spins through a snowy night; every client gets a 'cleared' text |
