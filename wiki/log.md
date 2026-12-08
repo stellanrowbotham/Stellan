@@ -159,3 +159,8 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - Estimate: one post per day since ep03 on 2026-11-18 puts ep04–ep21 out by now, leaving about 2 ready (ep22, ep23), so 1 episode was built
 - + ep24-boutique-terminal (pink retro "Boutique OS" answers "> where is my order" and a return in seconds, then an on-screen poll; poll-in-caption CTA; 104 BPM A minor), voiced (Laura, Adam, Brian), `ready`
 - ~ `reels/calendar.md`: +14 planned rows (31–44) since fewer than 7 were left
+
+## [2026-12-07] edit | Reel producer run (agent run, 7:37 PM)
+- Skipped the Instagram reconcile (per the playbook)
+- Estimate: one post per day since ep03 on 2026-11-18 puts ep04–ep22 out by now, leaving about 2 ready (ep23, ep24), so 1 episode was built
+- + ep25-chiro-radio (morning-radio DJ reads a chiropractor's daily rundown while a robot assembles from Schedule, Intake forms, Messages and Waitlist parts; CTA DM "PLAN"; 112 BPM C major), voiced (Ian, Melissa, Brian), `ready`

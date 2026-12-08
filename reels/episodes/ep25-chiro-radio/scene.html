@@ -1,0 +1,76 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/lib.js"></script>
+<script>
+// ep25 · Chiropractor · Daily rundown bot · F7 robot assembles from parts · morning-radio DJ · DM "PLAN"
+WHO.dj = ['YOUR DAY FM', '#FFB547']; WHO.owner = ['THE CHIROPRACTOR', '#FF9BB8'];
+function capT(word, d) { const c = (TL.captions || []).find(c => c.text.includes(word)); return c ? c.t0 : d; }
+
+function studio(t) {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1B1240'); g.addColorStop(1, '#0B0A22'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // sunrise glow (it's 6:55 AM)
+  const s = ctx.createRadialGradient(W / 2, 1500, 50, W / 2, 1500, 900); s.addColorStop(0, `rgba(255,170,90,${.25 + .1 * seg(t, 0, 20)})`); s.addColorStop(1, 'rgba(255,170,90,0)'); ctx.fillStyle = s; ctx.fillRect(0, 0, W, H);
+  // ON AIR sign
+  rr(300, 110, 480, 110, 24); ctx.fillStyle = Math.floor(t * 2) % 2 ? '#E2283E' : '#9A1A2A'; ctx.fill(); ctx.font = `900 64px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('ON AIR', W / 2, 168);
+  ctx.font = `800 34px ${FONT}`; ctx.fillStyle = C.amber; ctx.fillText('YOUR DAY FM · 6:55 AM', W / 2, 270);
+  // equalizer bars when the DJ talks
+  const talking = (TL.voice || []).some(v => v.who === 'dj' && t > v.t0 && t < v.t1);
+  for (let i = 0; i < 18; i++) { const h = talking ? 20 + 70 * Math.abs(Math.sin(t * 9 + i * 1.7)) * hash(Math.floor(t * 12) + i) : 10; ctx.fillStyle = i % 3 ? C.cyan : C.amber; ctx.fillRect(150 + i * 44, 380 - h, 30, h); }
+  const b = ctx.createLinearGradient(0, 1540, 0, H); b.addColorStop(0, 'rgba(11,10,34,0)'); b.addColorStop(.3, 'rgba(11,10,34,.95)'); ctx.fillStyle = b; ctx.fillRect(0, 1540, W, H - 1540);
+}
+
+// parts fly in and snap together; each part = one step of the rundown
+function parts(t) {
+  const P = [
+    ['Schedule', capT('Twelve', 8.2), 'head'], ['Intake forms', capT('intake', 10.6), 'body'],
+    ['Messages', capT('intake', 10.6) + .9, 'armL'], ['Waitlist', capT('waitlist', 14.4), 'armR']];
+  const cx = W / 2, cy = 900;
+  P.forEach(([label, t0, part], i) => {
+    const k = eOut(seg(t, t0, t0 + .7)); if (k <= 0) return;
+    const fromX = [cx, -200, -200, W + 200][i], fromY = [-200, 900, 900, 900][i];
+    let x = lerp(fromX, cx, k), y = lerp(fromY, cy, k);
+    ctx.save(); ctx.translate(x, y); ctx.lineWidth = 6; ctx.strokeStyle = '#1B1B2E';
+    if (part === 'head') { rr(-130, -330, 260, 200, 50); ctx.fillStyle = '#E8EEF8'; ctx.fill(); ctx.stroke(); ctx.fillStyle = C.cyan; ctx.shadowColor = C.cyan; ctx.shadowBlur = 20; ctx.beginPath(); ctx.arc(-50, -240, 22, 0, 7); ctx.arc(50, -240, 22, 0, 7); ctx.fill(); ctx.shadowBlur = 0; ctx.beginPath(); ctx.moveTo(0, -330); ctx.lineTo(0, -380); ctx.stroke(); ctx.beginPath(); ctx.arc(0, -390, 14, 0, 7); ctx.fillStyle = C.amber; ctx.fill(); icon('cal', 0, -170, 1, '#000'); }
+    if (part === 'body') { rr(-160, -120, 320, 300, 40); ctx.fillStyle = '#C9D4EA'; ctx.fill(); ctx.stroke(); rr(-90, -60, 180, 150, 14); ctx.fillStyle = '#fff'; ctx.fill(); ctx.fillStyle = '#8A93AB'; for (let j = 0; j < 4; j++) ctx.fillRect(-70, -40 + j * 32, 140, 10); }
+    if (part === 'armL') { rr(-290, -100, 120, 50, 25); ctx.fillStyle = '#C9D4EA'; ctx.fill(); ctx.stroke(); rr(-340, -140, 80, 80, 20); ctx.fillStyle = '#2F80ED'; ctx.fill(); icon('mail', -300, -100, 50, '#fff'); }
+    if (part === 'armR') { rr(170, -100, 120, 50, 25); ctx.fillStyle = '#C9D4EA'; ctx.fill(); ctx.stroke(); rr(260, -140, 80, 80, 20); ctx.fillStyle = C.mint; ctx.fill(); icon('check', 300, -100, 50, '#06102A'); }
+    ctx.restore();
+    // part label
+    const lk = seg(t, t0 + .5, t0 + .8); if (lk > 0 && t < TL.card) { const lx = [cx, cx - 300, cx - 300, cx + 300][i], ly = [cy - 450, cy + 230, cy - 210, cy - 210][i]; ctx.save(); ctx.globalAlpha = lk; ctx.font = `800 34px ${FONT}`; const w = ctx.measureText(label).width + 40; rr(lx - w / 2, ly - 26, w, 52, 26); ctx.fillStyle = 'rgba(255,181,71,.95)'; ctx.fill(); ctx.fillStyle = '#1B1240'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, lx, ly + 2); ctx.restore(); }
+  });
+}
+
+function rundown(t) {
+  const k = eBack(seg(t, TL.card, TL.card + .4)); if (k <= 0) return;
+  ctx.save(); ctx.translate(W / 2, 1280); ctx.scale(k, k); rr(-420, -190, 840, 380, 34); ctx.fillStyle = '#fff'; ctx.fill();
+  ctx.font = `900 40px ${FONT}`; ctx.fillStyle = '#1B1240'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText("Today's rundown", -380, -140);
+  [['12 appointments', ''], ['2 new patients', 'forms in ✓'], ['3:00 PM cancellation', 'filled ✓']].forEach(([a, b], i) => { const rk = seg(t, TL.card + .3 + i * .35, TL.card + .5 + i * .35); if (rk <= 0) return; ctx.save(); ctx.globalAlpha = rk; ctx.font = `700 36px ${FONT}`; ctx.fillStyle = '#1B1B2E'; ctx.textAlign = 'left'; ctx.fillText('• ' + a, -380, -60 + i * 80); ctx.textAlign = 'right'; ctx.fillStyle = '#1E8A50'; ctx.fillText(b, 380, -60 + i * 80); ctx.restore(); });
+  ctx.restore();
+}
+
+function owner(t) {
+  const k = eOut(seg(t, TL.owner, TL.owner + .5)) * (1 - seg(t, TL.logo - .6, TL.logo)); if (k <= 0) return;
+  ctx.save(); ctx.globalAlpha = k; ctx.translate(940, 1000);
+  ctx.fillStyle = '#E8B48F'; ctx.beginPath(); ctx.arc(0, -80, 60, 0, 7); ctx.fill(); ctx.fillStyle = '#3A2414'; ctx.beginPath(); ctx.arc(0, -100, 62, Math.PI, 0); ctx.fill();
+  ctx.strokeStyle = '#1B1B2E'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(0, -60, 18, .15 * Math.PI, .85 * Math.PI); ctx.stroke();
+  ctx.fillStyle = '#fff'; rr(-30, -10, 60, 80, 10); ctx.fill(); ctx.fillStyle = '#6B4423'; ctx.fillRect(-26, -4, 52, 16);   // coffee cup
+  for (let i = 0; i < 3; i++) { const p = (t * .8 + i / 3) % 1; ctx.strokeStyle = `rgba(255,255,255,${.6 * (1 - p)})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-12 + i * 12, -14 - p * 60); ctx.quadraticCurveTo(-20 + i * 12, -30 - p * 60, -12 + i * 12, -46 - p * 60); ctx.stroke(); }
+  ctx.restore();
+}
+
+function render(t) {
+  let flash = 0;
+  if (t < TL.logo) {
+    studio(t); parts(t); rundown(t); owner(t);
+    if (t > TL.card && t < TL.card + .15) flash = .2;
+    if (t > TL.logo - .35) { ctx.fillStyle = `rgba(0,0,0,${seg(t, TL.logo - .35, TL.logo)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    logoEnding(t, TL.logo, { cy: 600, cta: 'DM us “PLAN” for yours  →', footer: 'Your day, briefed before your coffee. You stay in control.' });
+    flash = .6 * (1 - seg(t, TL.logo, TL.logo + .4));
+  }
+  captions(t, { y: t => t < TL.logo ? 1730 : 1580 });
+  post(t, flash, .3);
+}
+FP.init(render);
+</script></body></html>
