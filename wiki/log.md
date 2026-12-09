@@ -164,3 +164,9 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - Skipped the Instagram reconcile (per the playbook)
 - Estimate: one post per day since ep03 on 2026-11-18 puts ep04–ep22 out by now, leaving about 2 ready (ep23, ep24), so 1 episode was built
 - + ep25-chiro-radio (morning-radio DJ reads a chiropractor's daily rundown while a robot assembles from Schedule, Intake forms, Messages and Waitlist parts; CTA DM "PLAN"; 112 BPM C major), voiced (Ian, Melissa, Brian), `ready`
+
+## [2026-12-08] edit | Reel producer run (agent run, 7:37 PM)
+- Instagram reconcile skipped (Composio read approval stalls unattended runs). Estimate per playbook: one post a day since ep03 (2026-11-18), so ep04–ep23 are out and about 2 were ready (ep24, ep25). Built 1.
+- + `reels/episodes/ep26-spa-giftcards/`: spa gift card + add-on reminder bot, game-XP format, epic-trailer voice (Harry), owner (Melissa), Pilot (Brian). CTA: comment GIFT (new keyword). Labelled "example scenario".
+- ~ `reels/queue.json` (+ep26, ready), `reels/calendar.md` row 26 → ready.
+- → Queue estimate: about 3 ready (ep24, ep25, ep26) plus the reserve. Next planned: row 27 (dog walker).

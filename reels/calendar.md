@@ -34,7 +34,7 @@ rules (no niche, bot or format repeated within 7 days; see README "Formats" and 
 | 23 | ready | Yoga studio | Win-back bot (members who stopped coming) | F6 Clock spin | Save this post | "Haven't seen Jamie in 30 days." | Soft narrator 'We miss you, Jamie' win-back, then a fake-out twist |
 | 24 | ready | Boutique | Order-status + returns bot | F15 Terminal | Poll in caption | "> where is my order" | Retro computer: '> where is my order' answered in 1 second |
 | 25 | ready | Chiropractor | Daily rundown bot (today's schedule to the owner) | F7 Robot assembles | DM "PLAN" | "Your day, briefed before your coffee." | Morning-radio DJ reads the chiropractor's daily rundown |
-| 26 | planned | Spa | Gift card + upsell reminder bot | F13 Game XP | Seasonal: gift season | "Achievement unlocked: December sold out." | Epic trailer (Harry): 'December. Gift cards. One spa.' |
+| 26 | ready | Spa | Gift card + upsell reminder bot | F13 Game XP | Seasonal: gift season | "Achievement unlocked: December sold out." | Epic trailer (Harry): 'December. Gift cards. One spa.' |
 | 27 | planned | Dog walker | Route + client update bot | F11 Map | Local pride | "Every owner got a photo at 12:04." | Dog's inner monologue (Laura) while the owner gets photo updates |
 | 28 | planned | Any business | "Which bot first?" recap of 6 bots | F10 Quiz | Comment your answer | "6 bots. Which one would save you the most time?" | Game-show recap of 6 bots; the comments pick the winner |
 | 29 | planned | Med spa | Consultation follow-up bot | F5 Myth vs fact | Send to a friend | "Myth: follow-ups feel pushy." | Myth vs fact, Pilot as the calm fact-checker |
