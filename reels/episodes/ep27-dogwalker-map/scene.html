@@ -1,0 +1,108 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/lib.js"></script>
+<script>
+// ep27 · Dog walker · Walk update bot (photo + route + note) · F11 Map · dog's inner monologue (Laura) · Comment "WALK"
+WHO.dog = ['THE DOG', '#FFB547']; WHO.owner = ['THE OWNER', '#FF9BB8'];
+function capT(word, d) { const c = (TL.captions || []).find(c => c.text.includes(word)); return c ? c.t0 : d; }
+
+// route through the neighbourhood (map coords)
+const R = [[180, 1300], [180, 1000], [420, 1000], [420, 700], [760, 700], [760, 1000], [900, 1000], [900, 1300]];
+const LEN = R.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - R[i][0], p[1] - R[i][1]), 0);
+function along(f) {
+  let d = f * LEN;
+  for (let i = 1; i < R.length; i++) { const l = Math.hypot(R[i][0] - R[i - 1][0], R[i][1] - R[i - 1][1]); if (d <= l) return [lerp(R[i - 1][0], R[i][0], d / l), lerp(R[i - 1][1], R[i][1], d / l)]; d -= l; }
+  return R[R.length - 1];
+}
+const walkF = t => eIO(seg(t, TL.walk, TL.ping - .4));
+
+function map(t) {
+  ctx.fillStyle = '#E9E4D6'; ctx.fillRect(0, 0, W, H);
+  // blocks
+  ctx.fillStyle = '#D6CFBC';
+  for (let x = 0; x < 6; x++) for (let y = 0; y < 9; y++) { rr(30 + x * 180 + 40, 330 + y * 150 + 40, 120, 90, 14); ctx.fill(); }
+  // park
+  rr(450, 730, 280, 240, 30); ctx.fillStyle = '#9CCB86'; ctx.fill();
+  ctx.fillStyle = '#5E9B4E'; [[500, 790], [660, 800], [580, 900], [690, 920]].forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y, 30, 0, 7); ctx.fill(); });
+  ctx.font = `800 28px ${FONT}`; ctx.fillStyle = '#2E5A25'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('PARK', 590, 850);
+  // streets
+  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 34; ctx.lineCap = 'round';
+  [[180, 330, 180, 1700], [420, 330, 420, 1700], [760, 330, 760, 1700], [900, 330, 900, 1700], [0, 700, W, 700], [0, 1000, W, 1000], [0, 1300, W, 1300]].forEach(([a, b, c, d]) => { ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke(); });
+  // route drawn so far
+  const f = walkF(t); if (f > 0) {
+    ctx.strokeStyle = C.violet; ctx.lineWidth = 14; ctx.setLineDash([2, 22]); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(...R[0]);
+    for (let s = 0; s <= 60; s++) { const p = along(f * s / 60); ctx.lineTo(p[0], p[1]); } ctx.stroke(); ctx.setLineDash([]);
+  }
+  // home pin
+  pin(180, 1300, '🏠', C.cyan, 1);
+  // stop pins
+  [['🐿️', 590, 700, capT('Squirrel', 6.4)], ['💦', 760, 1000, capT('Puddle', 7.9)], ['📸', 900, 1150, TL.photo]].forEach(([e, x, y, t0]) => { const k = eBack(seg(t, t0, t0 + .4)); if (k > 0) pin(x, y, e, C.amber, k); });
+  // dog + walker dot
+  const [dx, dy] = along(f), bob = Math.abs(Math.sin(t * 12)) * 8 * (f > 0 && f < 1 ? 1 : 0);
+  ctx.save(); ctx.translate(dx, dy - bob); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, 44, 0, 7); ctx.fill(); ctx.strokeStyle = C.violet; ctx.lineWidth = 6; ctx.stroke();
+  ctx.font = `56px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🐕', 0, 2); ctx.restore();
+  // photo flash
+  if (t > TL.photo && t < TL.photo + .25) { ctx.fillStyle = `rgba(255,255,255,${.7 * (1 - seg(t, TL.photo, TL.photo + .25))})`; ctx.fillRect(0, 0, W, H); }
+  // header
+  rr(60, 110, 960, 150, 30); ctx.fillStyle = 'rgba(27,18,64,.92)'; ctx.fill();
+  ctx.font = `900 46px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText('🐾 Midday walk', 100, 165);
+  ctx.font = `700 32px ${FONT}`; ctx.fillStyle = C.amber; ctx.fillText(f <= 0 ? 'waiting at the door…' : f < 1 ? 'walking · live route' : 'walk done ✓', 100, 220);
+  ctx.textAlign = 'right'; ctx.font = `900 46px ${FONT}`; ctx.fillStyle = C.cyan; const mins = Math.round(11 * 60 + 30 + 34 * f); ctx.fillText(`${Math.floor(mins / 60)}:${String(mins % 60).padStart(2, '0')}`, 980, 190);
+  const b = ctx.createLinearGradient(0, 1540, 0, H); b.addColorStop(0, 'rgba(27,18,64,0)'); b.addColorStop(.3, 'rgba(27,18,64,.95)'); ctx.fillStyle = b; ctx.fillRect(0, 1540, W, H - 1540);
+}
+function pin(x, y, e, col, k) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(0, -70, 42, 0, 7); ctx.fill(); ctx.beginPath(); ctx.moveTo(-22, -46); ctx.lineTo(0, -6); ctx.lineTo(22, -46); ctx.fill();
+  ctx.font = `44px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e, 0, -68); ctx.restore();
+}
+
+// the dog's inner-monologue bubble in the opening
+function dogFace(t) {
+  const k = eOut(seg(t, .2, .6)) * (1 - seg(t, TL.walk - .3, TL.walk + .2)); if (k <= 0) return;
+  ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = 'rgba(27,18,64,.55)'; ctx.fillRect(0, 0, W, H);
+  ctx.translate(W / 2, 900); const wag = Math.sin(t * 18) * .25;
+  ctx.font = `360px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.rotate(wag * .2); ctx.fillText('🐶', 0, 0); ctx.rotate(-wag * .2);
+  ctx.font = `900 64px ${FONT}`; ctx.fillStyle = '#fff'; ctx.fillText(t < 2.4 ? 'OKAY OKAY OKAY' : 'BEST. PART. OF. MY. DAY.', 0, -300);
+  ctx.restore();
+}
+
+// owner's phone at 12:04
+function phone(t) {
+  const k = eOut(seg(t, TL.ping, TL.ping + .5)) * (1 - seg(t, TL.logo - .6, TL.logo)); if (k <= 0) return;
+  ctx.save(); ctx.fillStyle = `rgba(16,12,40,${.75 * k})`; ctx.fillRect(0, 0, W, H);
+  ctx.translate(W / 2, lerp(1600, 880, k));
+  rr(-330, -560, 660, 1100, 70); ctx.fillStyle = '#101225'; ctx.fill(); ctx.strokeStyle = '#3A3E66'; ctx.lineWidth = 8; ctx.stroke();
+  ctx.font = `800 34px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('12:04', 0, -500);
+  // message card
+  rr(-290, -440, 580, 860, 36); ctx.fillStyle = '#fff'; ctx.fill();
+  ctx.textAlign = 'left'; ctx.font = `900 34px ${FONT}`; ctx.fillStyle = '#1B1240'; ctx.fillText('🐾 Walk update', -250, -390);
+  // photo
+  const pk = seg(t, capT('photo', TL.ping + 1) - .1, capT('photo', TL.ping + 1) + .3);
+  ctx.save(); ctx.globalAlpha = Math.max(.15, pk); rr(-250, -340, 500, 330, 24); const g = ctx.createLinearGradient(0, -340, 0, -10); g.addColorStop(0, '#8FD3F4'); g.addColorStop(1, '#9CCB86'); ctx.fillStyle = g; ctx.fill();
+  ctx.font = `200px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('🐕', 0, -165); ctx.restore();
+  // mini route
+  const rk = seg(t, capT('route', TL.ping + 1.8) , capT('route', TL.ping + 1.8) + .4);
+  ctx.save(); ctx.globalAlpha = Math.max(.15, rk); rr(-250, 10, 500, 200, 24); ctx.fillStyle = '#E9E4D6'; ctx.fill();
+  ctx.strokeStyle = C.violet; ctx.lineWidth = 8; ctx.beginPath(); R.forEach(([x, y], i) => { const px = -220 + (x - 180) / 720 * 440, py = 190 - (1300 - y) / 600 * 160; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }); ctx.stroke(); ctx.restore();
+  // note
+  const nk = seg(t, capT('water', TL.ping + 2.8), capT('water', TL.ping + 2.8) + .4);
+  ctx.save(); ctx.globalAlpha = Math.max(.15, nk); ctx.font = `700 34px ${FONT}`; ctx.fillStyle = '#1B1B2E'; ctx.textAlign = 'left'; ctx.fillText('“Walk done, had water. 💧”', -250, 270);
+  ctx.font = `600 28px ${FONT}`; ctx.fillStyle = '#6A6F8A'; ctx.fillText('sent automatically · 12:04 PM', -250, 330); ctx.restore();
+  ctx.restore();
+}
+
+function render(t) {
+  let flash = 0;
+  if (t < TL.logo) {
+    map(t); dogFace(t); phone(t);
+    if (t > TL.ping && t < TL.ping + .12) flash = .2;
+    if (t > TL.logo - .35) { ctx.fillStyle = `rgba(0,0,0,${seg(t, TL.logo - .35, TL.logo)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    logoEnding(t, TL.logo, { cy: 600, cta: 'Comment “WALK” to see how  →', footer: 'Happy owners, every walk. You stay in control.' });
+    flash = .6 * (1 - seg(t, TL.logo, TL.logo + .4));
+  }
+  captions(t, { y: t => t < TL.logo ? 1730 : 1580 });
+  post(t, flash, .3);
+}
+FP.init(render);
+</script></body></html>

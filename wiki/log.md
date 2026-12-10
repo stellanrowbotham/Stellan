@@ -170,3 +170,9 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - + `reels/episodes/ep26-spa-giftcards/`: spa gift card + add-on reminder bot, game-XP format, epic-trailer voice (Harry), owner (Melissa), Pilot (Brian). CTA: comment GIFT (new keyword). Labelled "example scenario".
 - ~ `reels/queue.json` (+ep26, ready), `reels/calendar.md` row 26 → ready.
 - → Queue estimate: about 3 ready (ep24, ep25, ep26) plus the reserve. Next planned: row 27 (dog walker).
+
+## [2026-12-09] edit | Reel producer run (agent run, 7:37 PM)
+- Instagram reconcile skipped (Composio read approval stalls unattended runs). Estimate per playbook: one post a day since ep03 (2026-11-18), so ep04–ep24 are out and about 2 were ready (ep25, ep26). Built 1.
+- + `reels/episodes/ep27-dogwalker-map/`: dog walker walk-update bot (photo + route + note), live-map format, dog's inner monologue (Laura), owner (Bill), Pilot (Brian). CTA: comment WALK (new keyword). Labelled "example scenario" in the caption.
+- ~ `reels/queue.json` (+ep27, ready), `reels/calendar.md` row 27 → ready.
+- → Queue estimate: about 3 ready (ep25, ep26, ep27) plus the reserve. Next planned: row 28 ("Which bot first?" quiz).
