@@ -1,0 +1,11 @@
+{
+  "duck_db": -11,
+  "pa_chime": [31.4],
+  "lines": [
+    {"file": "vo/01.mp3", "at": 0.5, "who": "host", "text": "Welcome to Which Bot First! Six bots. One question. Which one saves YOU the most time?"},
+    {"file": "vo/02.mp3", "at": 8.4, "who": "host", "text": "Door one, the missed-call text back. Door two, the review asker. Door three, booking reminders."},
+    {"file": "vo/03.mp3", "at": 17.2, "who": "host", "text": "Door four, the quote follow-up. Door five, the invoice chaser. And door six... the morning rundown!"},
+    {"file": "vo/04.mp3", "at": 26.8, "who": "host", "text": "Contestant, lock in your answer... in the comments!"},
+    {"file": "vo/05.mp3", "at": 31.4, "who": "pilot", "text": "This is your FlowPilot speaking. Comment your door number and we'll show you how it works. You're still the captain."}
+  ]
+}

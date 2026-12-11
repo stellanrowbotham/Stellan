@@ -1,0 +1,119 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/lib.js"></script>
+<script>
+// ep26 · Spa · Gift card + upsell reminder bot · F13 Game XP · epic trailer (Harry) · Comment "GIFT"
+WHO.trailer = ['THE TRAILER', '#FFB547']; WHO.owner = ['THE SPA OWNER', '#FF9BB8'];
+function capT(word, d) { const c = (TL.captions || []).find(c => c.text.includes(word)); return c ? c.t0 : d; }
+function capAll(word) { return (TL.captions || []).filter(c => c.text.includes(word)).map(c => c.t0); }
+
+function spa(t) {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0E2A33'); g.addColorStop(1, '#130E2A'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // soft candle glows
+  [[160, 1380], [920, 1420], [540, 1470]].forEach(([x, y], i) => {
+    const f = 1 + .08 * Math.sin(t * 7 + i * 2);
+    const r = ctx.createRadialGradient(x, y - 60, 5, x, y - 60, 220 * f); r.addColorStop(0, 'rgba(255,190,110,.35)'); r.addColorStop(1, 'rgba(255,190,110,0)'); ctx.fillStyle = r; ctx.fillRect(x - 260, y - 320, 520, 520);
+    rr(x - 34, y - 40, 68, 90, 10); ctx.fillStyle = '#F3E7D3'; ctx.fill();
+    ctx.fillStyle = '#FFC46B'; ctx.beginPath(); ctx.ellipse(x, y - 58 - 3 * Math.sin(t * 9 + i), 10, 20 * f, 0, 0, 7); ctx.fill();
+  });
+  // floating snow / sparkles (December)
+  for (let i = 0; i < 40; i++) { const x = (hash(i) * W + Math.sin(t * .6 + i) * 30) % W, y = (hash(i + 99) * H + t * (30 + 30 * hash(i + 7))) % H; ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.arc(x, y, 2 + 3 * hash(i + 3), 0, 7); ctx.fill(); }
+  const b = ctx.createLinearGradient(0, 1540, 0, H); b.addColorStop(0, 'rgba(19,14,42,0)'); b.addColorStop(.3, 'rgba(19,14,42,.95)'); ctx.fillStyle = b; ctx.fillRect(0, 1540, W, H - 1540);
+}
+
+// trailer title cards in the cold open
+function titles(t) {
+  const words = [['DECEMBER.', .5], ['GIFT CARDS.', 1.65], ['ONE SPA.', 2.8]];
+  if (t > 6.4) return;
+  words.forEach(([w, t0], i) => {
+    const nx = i < 2 ? words[i + 1][1] : 6.2, k = seg(t, t0, t0 + .3), out = seg(t, nx - .25, nx - .02); if (k <= 0 || out >= 1) return;
+    ctx.save(); ctx.globalAlpha = k * (1 - out); ctx.translate(W / 2, 820); ctx.scale(1.25 - .25 * eOut(k), 1.25 - .25 * eOut(k));
+    ctx.font = `900 120px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.shadowColor = C.amber; ctx.shadowBlur = 30; ctx.fillText(w, 0, 0); ctx.restore();
+  });
+  const bk = seg(t, capT('bot', 4.0), capT('bot', 4.0) + .4); if (bk > 0) { ctx.save(); ctx.globalAlpha = bk * (1 - seg(t, 6.0, 6.4)); robot(W / 2, 1150, 320, t, C.cyan); ctx.restore(); }
+}
+
+// game HUD: level + XP bar
+function hud(t) {
+  const k = seg(t, 6.2, 6.7); if (k <= 0 || t > TL.logo) return;
+  const xps = capAll('fifty'), lv = capT('Level', TL.levelup);
+  let xp = 0; xps.forEach(x => xp += 50 * eOut(seg(t, x + .3, x + .8)));
+  xp += 100 * eOut(seg(t, capT('Accepted', lv - .9) + .2, capT('Accepted', lv - .9) + .7));
+  const leveled = t > lv;
+  ctx.save(); ctx.globalAlpha = k;
+  rr(60, 110, 960, 170, 30); ctx.fillStyle = 'rgba(8,10,30,.85)'; ctx.fill(); ctx.strokeStyle = C.amber; ctx.lineWidth = 4; ctx.stroke();
+  ctx.font = `900 44px ${FONT}`; ctx.fillStyle = C.amber; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(leveled ? 'LVL 2 · HOLIDAY MODE' : 'LVL 1 · GIFT SEASON', 100, 165);
+  ctx.textAlign = 'right'; ctx.font = `800 34px ${FONT}`; ctx.fillStyle = '#fff'; ctx.fillText(`${leveled ? 0 : Math.round(xp)} / 200 XP`, 980, 165);
+  rr(100, 205, 880, 40, 20); ctx.fillStyle = '#26284A'; ctx.fill();
+  const fill = leveled ? eOut(seg(t, lv, lv + .6)) * .15 : Math.min(1, xp / 200);
+  if (fill > 0) { rr(100, 205, 880 * fill, 40, 20); const gg = ctx.createLinearGradient(100, 0, 980, 0); gg.addColorStop(0, C.mint); gg.addColorStop(1, C.cyan); ctx.fillStyle = gg; ctx.fill(); }
+  ctx.restore();
+  // +50 XP popups
+  xps.concat([capT('Accepted', lv - .9)]).forEach((x, i) => {
+    const p = seg(t, x + .1, x + 1.4); if (p <= 0 || p >= 1) return;
+    ctx.save(); ctx.globalAlpha = 1 - p; ctx.font = `900 72px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = C.mint; ctx.shadowColor = C.mint; ctx.shadowBlur = 24;
+    ctx.fillText(i < xps.length ? '+50 XP' : '+100 XP', [760, 320, 540][i] || 540, 470 - 120 * eOut(p)); ctx.restore();
+  });
+}
+
+// quest cards: what the bot just did
+function quests(t) {
+  const Q = [
+    ['🎁', 'Gift card sold', '11:58 PM · while you slept', capT('sold', 6.7)],
+    ['🔔', 'Recipient reminded', '“Your spa day is waiting”', capT('Recipient', 10.3)],
+    ['🔥', 'Warm stone add-on', 'offered at booking · accepted', capT('Booking', 14.3)]];
+  Q.forEach(([ic, a, b, t0], i) => {
+    const k = eOut(seg(t, t0, t0 + .5)) * (1 - seg(t, TL.owner - .3, TL.owner + .1)); if (k <= 0) return;
+    const y = 640 + i * 230, x = lerp(-900, 0, k);
+    ctx.save(); ctx.translate(x, 0); rr(90, y - 90, 900, 180, 28); ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fill();
+    ctx.font = `80px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ic, 190, y);
+    ctx.textAlign = 'left'; ctx.font = `900 46px ${FONT}`; ctx.fillStyle = '#1B1240'; ctx.fillText(a, 270, y - 28);
+    ctx.font = `600 32px ${FONT}`; ctx.fillStyle = '#5A5F7A'; ctx.fillText(b, 270, y + 30);
+    const done = seg(t, t0 + 1.0, t0 + 1.3); if (done > 0) { ctx.globalAlpha = done; ctx.fillStyle = C.mint; ctx.beginPath(); ctx.arc(920, y, 40, 0, 7); ctx.fill(); icon('check', 920, y, 44, '#06102A'); }
+    ctx.restore();
+  });
+}
+
+function achievement(t) {
+  const t0 = capT('Level', TL.levelup), k = eBack(seg(t, t0, t0 + .45)) * (1 - seg(t, TL.owner - .2, TL.owner + .2)); if (k <= 0) return;
+  ctx.save(); ctx.translate(W / 2, 1360); ctx.scale(k, k);
+  rr(-440, -110, 880, 220, 36); const g = ctx.createLinearGradient(-440, 0, 440, 0); g.addColorStop(0, '#FFB547'); g.addColorStop(1, '#FF7A59'); ctx.fillStyle = g; ctx.fill();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#1B1240'; ctx.font = `900 34px ${FONT}`; ctx.fillText('🏆 ACHIEVEMENT UNLOCKED', 0, -50);
+  ctx.font = `900 58px ${FONT}`; ctx.fillText('December: booked up', 0, 20);
+  ctx.font = `700 24px ${FONT}`; ctx.fillStyle = 'rgba(27,18,64,.7)'; ctx.fillText('example scenario', 0, 75);
+  ctx.restore();
+  if (t > t0) confetti(t, t0, W / 2, 1300, 70, 26);
+}
+
+function owner(t) {
+  const k = eOut(seg(t, TL.owner, TL.owner + .5)) * (1 - seg(t, TL.logo - .6, TL.logo)); if (k <= 0) return;
+  ctx.save(); ctx.globalAlpha = k; ctx.translate(W / 2, 900 + 40 * (1 - k));
+  ctx.fillStyle = '#C98C6A'; ctx.beginPath(); ctx.arc(0, -80, 90, 0, 7); ctx.fill();
+  ctx.fillStyle = '#2A1A12'; ctx.beginPath(); ctx.arc(0, -110, 94, Math.PI, 0); ctx.fill(); ctx.fillRect(-94, -110, 26, 120); ctx.fillRect(68, -110, 26, 120);
+  ctx.fillStyle = '#1B1B2E'; ctx.beginPath(); ctx.arc(-32, -84, 10, 0, 7); ctx.arc(32, -84, 10, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(0, -30, 16, 20, 0, 0, 7); ctx.fill();   // "oh!" mouth
+  rr(-120, 20, 240, 220, 60); ctx.fillStyle = '#F3E7D3'; ctx.fill();   // spa robe
+  ctx.restore();
+  // calendar chip: Dec fully booked (example)
+  const ck = eBack(seg(t, TL.owner + 1.0, TL.owner + 1.4)) * (1 - seg(t, TL.logo - .6, TL.logo)); if (ck <= 0) return;
+  ctx.save(); ctx.translate(W / 2, 1330); ctx.scale(ck, ck); rr(-330, -80, 660, 160, 28); ctx.fillStyle = '#fff'; ctx.fill();
+  icon('cal', -250, 0, 70, '#1B1240'); ctx.font = `900 44px ${FONT}`; ctx.fillStyle = '#1B1240'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('December', -180, -18);
+  ctx.font = `700 30px ${FONT}`; ctx.fillStyle = '#1E8A50'; ctx.fillText('every slot filled ✓', -180, 28); ctx.restore();
+}
+
+function render(t) {
+  let flash = 0;
+  if (t < TL.logo) {
+    spa(t); titles(t); hud(t); quests(t); achievement(t); owner(t);
+    const lv = capT('Level', TL.levelup); if (t > lv && t < lv + .15) flash = .3;
+    if (t > TL.logo - .35) { ctx.fillStyle = `rgba(0,0,0,${seg(t, TL.logo - .35, TL.logo)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    logoEnding(t, TL.logo, { cy: 600, cta: 'Comment “GIFT” to see how  →', footer: 'Gift season on autopilot. You stay in control.' });
+    flash = .6 * (1 - seg(t, TL.logo, TL.logo + .4));
+  }
+  captions(t, { y: t => t < TL.logo ? 1730 : 1580 });
+  post(t, flash, .3);
+}
+FP.init(render);
+</script></body></html>

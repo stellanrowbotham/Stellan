@@ -1,0 +1,71 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/lib.js"></script>
+<script>
+// ep24 · Boutique · Order-status + returns bot · F15 retro terminal (boutique pink edition) · poll in caption
+WHO.terminal = ['BOUTIQUE OS', '#FFB3C7'];
+const MONO = '"DejaVu Sans Mono", ui-monospace, monospace', PINK = '#FF8FB1', AMB = '#FFD9A8';
+
+function room(t) {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#F7D9DF'); g.addColorStop(1, '#E9B9C4'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // clothing rack in the back
+  ctx.strokeStyle = '#B98A6A'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(80, 160); ctx.lineTo(1000, 160); ctx.stroke();
+  ['#5EA77A', '#5B8BD9', '#F1C453', '#E07A8F', '#9C7BD8', '#5EA77A'].forEach((c, i) => { const x = 140 + i * 150, sw = Math.sin(t * 1.2 + i) * 4; ctx.save(); ctx.translate(x, 160); ctx.rotate(sw * .01); ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(-50, 30); ctx.lineTo(50, 30); ctx.lineTo(70, 90); ctx.lineTo(45, 95); ctx.lineTo(45, 220); ctx.lineTo(-45, 220); ctx.lineTo(-45, 95); ctx.lineTo(-70, 90); ctx.fill(); ctx.strokeStyle = '#6B5040'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 30); ctx.stroke(); ctx.restore(); });
+  const b = ctx.createLinearGradient(0, 1540, 0, H); b.addColorStop(0, 'rgba(40,20,28,0)'); b.addColorStop(.3, 'rgba(40,20,28,.95)'); ctx.fillStyle = b; ctx.fillRect(0, 1540, W, H - 1540);
+}
+
+function computer(t) {
+  // beige retro body
+  rr(90, 420, 900, 1080, 50); ctx.fillStyle = '#EFE4D2'; ctx.fill(); ctx.strokeStyle = '#C9B9A0'; ctx.lineWidth = 6; ctx.stroke();
+  rr(140, 470, 800, 820, 30); ctx.fillStyle = '#2B1A24'; ctx.fill();
+  ctx.font = `800 30px ${FONT}`; ctx.fillStyle = '#9C8A72'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('BOUTIQUE OS', 160, 1360);
+  rr(700, 1340, 230, 40, 10); ctx.fillStyle = '#D9CBB2'; ctx.fill();
+  ctx.save(); rr(140, 470, 800, 820, 30); ctx.clip();
+  const g = ctx.createRadialGradient(540, 880, 50, 540, 880, 600); g.addColorStop(0, 'rgba(255,143,177,.18)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(140, 470, 800, 820);
+  screen(t);
+  ctx.fillStyle = 'rgba(0,0,0,.22)'; for (let y = 470; y < 1290; y += 6) ctx.fillRect(140, y, 800, 2);
+  ctx.restore();
+}
+
+const typed = (s, t, t0, cps) => s.slice(0, Math.max(0, Math.floor((t - t0) * cps)));
+function line(txt, y, col, size = 34, glow = 14) { ctx.font = `700 ${size}px ${MONO}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = glow; ctx.fillText(txt, 180, y); ctx.shadowBlur = 0; }
+function screen(t) {
+  let y = 530;
+  line('BOUTIQUE OS  ·  ORDER DESK', y, 'rgba(255,217,168,.5)', 26, 0); y += 70;
+  const q1 = typed('> where is my order', t, TL.q1, 7); line(q1 + (t < TL.a1 && Math.floor(t * 3) % 2 ? '█' : ''), y, PINK); y += 60;
+  if (t > TL.a1 - .6 && t < TL.a1) line('searching' + '.'.repeat(Math.floor(t * 8) % 4), y, 'rgba(255,217,168,.6)', 28, 0);
+  if (t > TL.a1) {
+    const rows = [['SHIPPED', 'Tue'], ['ARRIVING', 'Thu'], ['TRACKING', 'link sent ✓']];
+    rows.forEach(([a, b], i) => { if (t > TL.a1 + i * .25) line(`  ${a.padEnd(9)} ${b}`, y + i * 52, AMB, 32); });
+    y += 52 * 3 + 10;
+    const tk = eBack(seg(t, TL.a1 + .9, TL.a1 + 1.2)); if (tk > 0) { ctx.save(); ctx.translate(560, y + 10); ctx.scale(tk, tk); rr(-200, -28, 400, 56, 28); ctx.fillStyle = PINK; ctx.fill(); ctx.font = `800 28px ${FONT}`; ctx.fillStyle = '#2B1A24'; ctx.textAlign = 'center'; ctx.fillText('answered in 1.0 s', 0, 2); ctx.restore(); }
+    y += 80;
+  }
+  if (t > TL.q2) { const q2 = typed('> can I return the blue one', t, TL.q2, 9); line(q2 + (t < TL.a2 && Math.floor(t * 3) % 2 ? '█' : ''), y, PINK); y += 60;
+    if (t > TL.a2) { line('  RETURN    approved ✓', y, AMB, 32); if (t > TL.a2 + .25) line('  LABEL     emailed ✓', y + 52, AMB, 32); } }
+}
+
+function poll(t) {
+  const k = eBack(seg(t, TL.poll, TL.poll + .35)); if (k <= 0) return;
+  ctx.save(); ctx.fillStyle = `rgba(43,26,36,${.55 * seg(t, TL.poll, TL.poll + .3)})`; ctx.fillRect(0, 0, W, H);
+  ctx.translate(W / 2, 900); ctx.scale(k, k); rr(-430, -280, 860, 560, 40); ctx.fillStyle = '#fff'; ctx.fill();
+  ctx.font = `900 44px ${FONT}`; ctx.fillStyle = '#2B1A24'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('POLL: "Where is my order?"', 0, -200); ctx.font = `700 34px ${FONT}`; ctx.fillStyle = '#7A6070'; ctx.fillText('messages you get per day', 0, -145);
+  [['A', '0 to 5', '#9FD9B2'], ['B', '5 to 20', AMB], ['C', 'Too many to count', PINK]].forEach(([l, s, c], i) => { rr(-370, -90 + i * 120, 740, 96, 48); ctx.fillStyle = c; ctx.fill(); ctx.font = `900 44px ${FONT}`; ctx.fillStyle = '#2B1A24'; ctx.textAlign = 'left'; ctx.fillText(l, -320, -40 + i * 120); ctx.font = `800 40px ${FONT}`; ctx.fillText(s, -250, -40 + i * 120); });
+  ctx.restore();
+}
+
+function render(t) {
+  let flash = 0;
+  if (t < TL.logo) {
+    room(t); computer(t); poll(t);
+    if (t > TL.logo - .35) { ctx.fillStyle = `rgba(0,0,0,${seg(t, TL.logo - .35, TL.logo)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    logoEnding(t, TL.logo, { cy: 600, cta: 'Vote in the poll in the caption  →', footer: 'Order questions answered in seconds. You stay in control.' });
+    flash = .6 * (1 - seg(t, TL.logo, TL.logo + .4));
+  }
+  captions(t, { y: t => t < TL.logo ? 1720 : 1580 });
+  post(t, flash, .3);
+}
+FP.init(render);
+</script></body></html>

@@ -1,0 +1,10 @@
+{
+  "duck_db": -11,
+  "pa_chime": [25.8],
+  "lines": [
+    {"file": "vo/01.mp3", "at": 0.5, "who": "tech", "text": "It's 11 PM. I just finished my last set... and my DMs look like this."},
+    {"file": "vo/02.mp3", "at": 11.4, "who": "tech", "text": "Wait... they're already booked? Gel fill, Saturday at 2? Okay, I'm going to bed."},
+    {"file": "vo/03.mp3", "at": 18.2, "who": "pilot", "text": "Your DM booking bot answers at 11 PM, offers the open times, and books it into your calendar while you sleep."},
+    {"file": "vo/04.mp3", "at": 26.3, "who": "pilot", "text": "This is your FlowPilot speaking. DM us BOOK and we'll show you how. You're still the captain."}
+  ]
+}
