@@ -1,0 +1,80 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/lib.js"></script>
+<script>
+// ep28 · Any business · "Which bot first?" recap of 6 bots · F10 Quiz / game show (Callum) · comment your door number
+WHO.host = ['THE HOST', '#FFD34D'];
+const DOORS = [
+  ['phone', 'Missed-call\ntext back', C.cyan], ['check', 'Review\nasker', C.mint], ['cal', 'Booking\nreminders', C.violet],
+  ['mail', 'Quote\nfollow-up', C.orange], ['bolt', 'Invoice\nchaser', C.pink], ['bell', 'Morning\nrundown', C.amber]];
+
+function stage(t) {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2A0E4A'); g.addColorStop(1, '#0C0620'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // sweeping spotlights
+  for (let i = 0; i < 3; i++) {
+    const a = Math.sin(t * .9 + i * 2.1) * .35, x0 = 180 + i * 360;
+    ctx.save(); ctx.translate(x0, -40); ctx.rotate(a); const s = ctx.createLinearGradient(0, 0, 0, 1500); s.addColorStop(0, 'rgba(255,240,180,.22)'); s.addColorStop(1, 'rgba(255,240,180,0)');
+    ctx.fillStyle = s; ctx.beginPath(); ctx.moveTo(-20, 0); ctx.lineTo(20, 0); ctx.lineTo(220, 1500); ctx.lineTo(-220, 1500); ctx.fill(); ctx.restore();
+  }
+  // marquee bulbs + title
+  ctx.save(); rr(70, 110, 940, 220, 40); ctx.fillStyle = '#E2283E'; ctx.fill();
+  for (let i = 0; i < 26; i++) { const on = (Math.floor(t * 6) + i) % 2; ctx.fillStyle = on ? '#FFF3B0' : '#8A5A2A'; const p = i / 26; const [x, y] = p < .5 ? [90 + p * 2 * 900, 128] : [90 + (p - .5) * 2 * 900, 312]; ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.fill(); }
+  ctx.font = `900 88px ${FONT}`; ctx.fillStyle = '#FFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.shadowColor = '#FFD34D'; ctx.shadowBlur = 20;
+  const k = eBack(seg(t, .3, .8)); ctx.translate(W / 2, 222); ctx.scale(k, k); ctx.fillText('WHICH BOT FIRST?', 0, 0); ctx.restore();
+  const b = ctx.createLinearGradient(0, 1540, 0, H); b.addColorStop(0, 'rgba(12,6,32,0)'); b.addColorStop(.3, 'rgba(12,6,32,.95)'); ctx.fillStyle = b; ctx.fillRect(0, 1540, W, H - 1540);
+}
+
+function doors(t) {
+  const appear = eOut(seg(t, 3.0, 3.8)); if (appear <= 0) return;
+  DOORS.forEach(([ic, label, col], i) => {
+    const cx = 200 + (i % 3) * 340, cy = 640 + Math.floor(i / 3) * 450, w = 290, h = 390;
+    const t0 = TL.doors[i], open = eOut(seg(t, t0, t0 + .5)), focus = t > t0 && (i === 5 ? t < TL.lock : t < TL.doors[i + 1]);
+    ctx.save(); ctx.globalAlpha = appear; ctx.translate(cx, cy + 60 * (1 - appear));
+    // revealed panel behind
+    rr(-w / 2, -h / 2, w, h, 26); ctx.fillStyle = '#fff'; ctx.fill();
+    if (focus) { ctx.strokeStyle = '#FFD34D'; ctx.lineWidth = 10; ctx.shadowColor = '#FFD34D'; ctx.shadowBlur = 30; ctx.stroke(); ctx.shadowBlur = 0; }
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(0, -70, 74, 0, 7); ctx.fill(); icon(ic, 0, -70, 70, '#0C0620');
+    ctx.font = `900 38px ${FONT}`; ctx.fillStyle = '#1B1240'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    label.split('\n').forEach((l, j) => ctx.fillText(l, 0, 62 + j * 46));
+    // the door itself swings open (scaleX shrink toward left hinge)
+    if (open < 1) {
+      ctx.save(); ctx.translate(-w / 2, 0); ctx.scale(1 - open * .92, 1); rr(0, -h / 2, w, h, 26);
+      const dg = ctx.createLinearGradient(0, -h / 2, 0, h / 2); dg.addColorStop(0, '#5B2BB5'); dg.addColorStop(1, '#3A1880'); ctx.fillStyle = dg; ctx.fill();
+      ctx.strokeStyle = '#FFD34D'; ctx.lineWidth = 6; ctx.stroke();
+      ctx.font = `900 150px ${FONT}`; ctx.fillStyle = '#FFD34D'; ctx.textAlign = 'center'; ctx.fillText(String(i + 1), w / 2, 0);
+      ctx.fillStyle = '#FFD34D'; ctx.beginPath(); ctx.arc(w - 30, 20, 12, 0, 7); ctx.fill(); ctx.restore();
+    }
+    // number badge after opening
+    if (open > .5) { ctx.globalAlpha = appear * seg(open, .5, 1); ctx.fillStyle = '#FFD34D'; ctx.beginPath(); ctx.arc(-w / 2 + 34, -h / 2 + 34, 30, 0, 7); ctx.fill(); ctx.font = `900 36px ${FONT}`; ctx.fillStyle = '#1B1240'; ctx.fillText(String(i + 1), -w / 2 + 34, -h / 2 + 36); }
+    ctx.restore();
+  });
+}
+
+function lockIn(t) {
+  const k = eBack(seg(t, TL.lock, TL.lock + .45)) * (1 - seg(t, TL.logo - .5, TL.logo)); if (k <= 0) return;
+  ctx.save(); ctx.translate(W / 2, 1420); ctx.scale(k, k);
+  rr(-430, -90, 860, 180, 40); ctx.fillStyle = '#FFD34D'; ctx.fill();
+  ctx.font = `900 50px ${FONT}`; ctx.fillStyle = '#1B1240'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('LOCK IN: comment 1–6', 0, -22);
+  ctx.font = `700 30px ${FONT}`; ctx.fillText('which bot would save you the most time?', 0, 38); ctx.restore();
+  // countdown ring
+  const p = seg(t, TL.lock, TL.lock + 4); ctx.save(); ctx.globalAlpha = k; ctx.strokeStyle = '#FFD34D'; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(W / 2, 1580, 46, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - p)); ctx.stroke();
+  ctx.font = `900 40px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(Math.max(0, Math.ceil(4 - 4 * p))), W / 2, 1582); ctx.restore();
+  if (t > TL.lock + 2.8) confetti(t, TL.lock + 2.8, W / 2, 900, 80, 28);
+}
+
+function render(t) {
+  let flash = 0;
+  if (t < TL.logo) {
+    stage(t); doors(t); lockIn(t);
+    TL.doors.forEach(x => { if (t > x && t < x + .1) flash = .15; });
+    if (t > TL.logo - .35) { ctx.fillStyle = `rgba(0,0,0,${seg(t, TL.logo - .35, TL.logo)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    logoEnding(t, TL.logo, { cy: 600, cta: 'Comment your door number  →', footer: 'Six bots. Start with the one that saves you the most time.' });
+    flash = .6 * (1 - seg(t, TL.logo, TL.logo + .4));
+  }
+  captions(t, { y: t => t < TL.logo ? 1730 : 1580 });
+  post(t, flash, .3);
+}
+FP.init(render);
+</script></body></html>

@@ -176,3 +176,9 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - + `reels/episodes/ep27-dogwalker-map/`: dog walker walk-update bot (photo + route + note), live-map format, dog's inner monologue (Laura), owner (Bill), Pilot (Brian). CTA: comment WALK (new keyword). Labelled "example scenario" in the caption.
 - ~ `reels/queue.json` (+ep27, ready), `reels/calendar.md` row 27 → ready.
 - → Queue estimate: about 3 ready (ep25, ep26, ep27) plus the reserve. Next planned: row 28 ("Which bot first?" quiz).
+
+## [2026-12-10] edit | Reel producer run (agent run, 7:37 PM)
+- Instagram reconcile skipped (Composio read approval stalls unattended runs). Estimate per playbook: one post a day since ep03 (2026-11-18), so ep04–ep25 are out and about 2 were ready (ep26, ep27). Built 1.
+- + `reels/episodes/ep28-whichbot-gameshow/`: "Which Bot First?" game show recapping 6 bots behind numbered doors, host (Callum), Pilot (Brian). CTA: comment your door number 1–6 (engagement post).
+- ~ `reels/queue.json` (+ep28, ready), `reels/calendar.md` row 28 → ready.
+- → Queue estimate: about 3 ready (ep26, ep27, ep28) plus the reserve. Next planned: row 29 (med spa myth vs fact).
