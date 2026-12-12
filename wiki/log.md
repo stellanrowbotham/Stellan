@@ -182,3 +182,9 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - + `reels/episodes/ep28-whichbot-gameshow/`: "Which Bot First?" game show recapping 6 bots behind numbered doors, host (Callum), Pilot (Brian). CTA: comment your door number 1–6 (engagement post).
 - ~ `reels/queue.json` (+ep28, ready), `reels/calendar.md` row 28 → ready.
 - → Queue estimate: about 3 ready (ep26, ep27, ep28) plus the reserve. Next planned: row 29 (med spa myth vs fact).
+
+## [2026-12-11] edit | Reel producer run (agent run, 7:37 PM)
+- Instagram reconcile skipped (Composio read approval stalls unattended runs). Estimate per playbook: one post a day since ep03 (2026-11-18), so ep04–ep26 are out and about 2 were ready (ep27, ep28). Built 1.
+- + `reels/episodes/ep29-medspa-myths/`: med spa consultation follow-up bot, myth-vs-fact format (3 rounds), myth voice (Ian), Pilot (Brian) as the calm fact-checker. CTA: send to a friend who runs a clinic.
+- ~ `reels/queue.json` (+ep29, ready), `reels/calendar.md` row 29 → ready.
+- → Queue estimate: about 3 ready (ep27, ep28, ep29) plus the reserve. Next planned: row 30 (data entry → CRM, time calculator).

@@ -1,0 +1,13 @@
+{
+  "duck_db": -11,
+  "pa_chime": [39.3],
+  "lines": [
+    {"file": "vo/01.mp3", "at": 0.5, "who": "myth", "text": "Myth number one: follow-up messages feel pushy."},
+    {"file": "vo/02.mp3", "at": 5.2, "who": "pilot", "text": "Fact: a kind check-in the day after a consultation feels like care. Especially when it answers the questions they forgot to ask."},
+    {"file": "vo/03.mp3", "at": 14.1, "who": "myth", "text": "Myth number two: if they wanted to book, they'd call back."},
+    {"file": "vo/04.mp3", "at": 18.9, "who": "pilot", "text": "Fact: people get busy. A short reminder with a booking link makes it easy to say yes... or not now."},
+    {"file": "vo/05.mp3", "at": 27.2, "who": "myth", "text": "Myth number three: it takes hours to keep up with."},
+    {"file": "vo/06.mp3", "at": 31.9, "who": "pilot", "text": "Fact: the follow-up bot sends it for you, in your words, and stops the moment they reply."},
+    {"file": "vo/07.mp3", "at": 39.3, "who": "pilot", "text": "This is your FlowPilot speaking. Send this to a friend who runs a clinic. You're still the captain."}
+  ]
+}
