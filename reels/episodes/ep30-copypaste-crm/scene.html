@@ -1,0 +1,206 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/lib.js"></script>
+<script>
+// ep30 · Any business · Data entry → CRM bot · F8 Time calculator (labeled example) · copy-paste meltdown · DM "CRM"
+WHO.clerk = ['THE COPY-PASTER', '#FFB547'];
+function wt(txt, x, y, w, lh) { wrapText(txt, w).forEach((l, i) => ctx.fillText(l, x, y + i * lh)); }
+const LEADS = [['Alex M.', '(555) 010-2231', 'alex@email.com', 'Quote for Friday'],
+               ['Priya S.', '(555) 010-4410', 'priya@email.com', 'Book a call'],
+               ['Jordan T.', '(555) 010-7782', 'jordan@email.com', 'Price list?'],
+               ['Sam R.', '(555) 010-9034', 'sam@email.com', 'Available Monday?'],
+               ['Casey L.', '(555) 010-1157', 'casey@email.com', 'Follow-up']];
+const COLS = ['NAME', 'PHONE', 'EMAIL', 'ASKED FOR'], CX = [0, 190, 400, 650];
+
+function bg(t, calm) {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, calm ? '#0F2530' : '#1A1420'); g.addColorStop(1, calm ? '#0A1A22' : '#120D18');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const b = ctx.createLinearGradient(0, 1540, 0, H); b.addColorStop(0, 'rgba(0,0,0,0)'); b.addColorStop(.3, 'rgba(0,0,0,.85)'); ctx.fillStyle = b; ctx.fillRect(0, 1540, W, H - 1540);
+}
+function win(x, y, w, h, title, col) {
+  rr(x, y, w, h, 22); ctx.fillStyle = '#F7F5FA'; ctx.fill();
+  rr(x, y, w, 56, 22); ctx.fillStyle = col; ctx.fill(); ctx.fillRect(x, y + 30, w, 26);
+  ctx.font = `900 28px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(title, x + 24, y + 29);
+}
+function crm(x, y, rows, t, opt = {}) {
+  win(x, y, 900, 110 + rows.length * 74, 'CRM  ·  Leads', opt.col || '#5B4BDB');
+  ctx.font = `800 22px ${FONT}`; ctx.fillStyle = '#7A7390'; ctx.textAlign = 'left';
+  COLS.forEach((c, i) => ctx.fillText(c, x + 30 + CX[i], y + 86));
+  rows.forEach((r, j) => {
+    const ry = y + 140 + j * 74;
+    ctx.fillStyle = j % 2 ? '#fff' : '#EFEBF7'; ctx.fillRect(x + 10, ry - 32, 880, 66);
+    ctx.font = `600 24px ${FONT}`;
+    r.forEach((v, i) => { if (!v) return; ctx.fillStyle = v.bad ? '#E2283E' : '#2B2440'; ctx.fillText(v.s || v, x + 30 + CX[i], ry); });
+    if (r.ok) { icon('check', x + 860, ry, 36, '#20B486'); }
+  });
+}
+
+// SCENE 1: copy-paste ping-pong (0 – stop+.6)
+function s1(t) {
+  const n = TL.cp.filter(c => t >= c).length, last = n ? TL.cp[n - 1] : 0;
+  const shake = Math.min(1, n / 14) * 10 * (t < TL.stop ? 1 : 0);
+  ctx.save(); ctx.translate(Math.sin(t * 61) * shake, Math.cos(t * 47) * shake);
+  win(60, 300, 960, 360, 'INBOX  ·  New enquiry', '#E0703C');
+  ctx.font = `600 34px ${FONT}`; ctx.fillStyle = '#2B2440'; ctx.textAlign = 'left';
+  ['From: Alex M.', 'Phone: (555) 010-2231', 'Email: alex@email.com', 'Hi! Can I get a quote for Friday?'].forEach((l, i) => ctx.fillText(l, 100, 410 + i * 58));
+  const rows = LEADS.slice(0, Math.min(5, Math.floor(n / 3))).map(r => r.slice());
+  crm(90, 780, rows.length ? rows : [['', '', '', '']], t, { col: '#5B4BDB' });
+  // cursor ping-pong: odd = copy (top), even = paste (bottom)
+  const top = [540, 470], bot = [500, 950];
+  const from = n % 2 ? bot : top, to = n % 2 ? top : bot;
+  const nxt = n < TL.cp.length ? TL.cp[n] : last + .3, k = eIO(seg(t, last, nxt));
+  const cx = lerp(from[0], to[0], k), cy = lerp(from[1], to[1], k);
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = '#000'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy + 56); ctx.lineTo(cx + 15, cy + 42); ctx.lineTo(cx + 40, cy + 42); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.restore();
+  // COPY / PASTE pop label
+  if (n && t < TL.stop) {
+    const p = seg(t, last, last + .25), word = n % 2 ? 'COPY' : 'PASTE';
+    ctx.save(); ctx.translate(W / 2, 220); ctx.scale(.6 + .5 * eBack(p), .6 + .5 * eBack(p));
+    ctx.font = `900 ${n > 6 ? 120 : 100}px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = n % 2 ? '#FFB547' : '#7DD3FC'; ctx.fillText(word, 0, 0); ctx.restore();
+  }
+  ctx.save(); ctx.font = `800 30px ${FONT}`; ctx.fillStyle = '#B9AFCC'; ctx.textAlign = 'center'; ctx.fillText(`copy-pastes today: ${n * 7}`, W / 2, 1460); ctx.restore();
+  // STOP
+  if (t >= TL.stop) {
+    const p = eBack(seg(t, TL.stop, TL.stop + .3));
+    ctx.fillStyle = `rgba(0,0,0,${.55 * seg(t, TL.stop, TL.stop + .2)})`; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.translate(W / 2, 760); ctx.scale(p, p); ctx.rotate(-.06);
+    rr(-300, -110, 600, 220, 30); ctx.fillStyle = '#E2283E'; ctx.fill();
+    ctx.font = `900 150px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('STOP', 0, 8); ctx.restore();
+  }
+}
+
+// SCENE 2: typed by hand, field by field (v1 – v2)
+function s2(t) {
+  const a = seg(t, TL.v[1] - .3, TL.v[1] + .2), out = seg(t, TL.v[2] - .4, TL.v[2]);
+  ctx.save(); ctx.globalAlpha = a * (1 - out);
+  ctx.font = `900 64px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('Typed in by hand.', W / 2, 260);
+  // big single row being typed slowly
+  const rowY = 560;
+  rr(60, rowY - 160, 960, 560, 30); ctx.fillStyle = '#F7F5FA'; ctx.fill();
+  COLS.forEach((c, i) => {
+    const ft = TL.fields[i], y = rowY - 70 + i * 120, on = t >= ft;
+    ctx.font = `800 28px ${FONT}`; ctx.fillStyle = on ? '#5B4BDB' : '#B6AFC6'; ctx.textAlign = 'left'; ctx.fillText(c, 110, y);
+    rr(370, y - 38, 600, 76, 14); ctx.fillStyle = on ? '#fff' : '#ECE8F3'; ctx.fill(); ctx.strokeStyle = on && t < (TL.fields[i + 1] || TL.again) ? '#5B4BDB' : '#D8D2E4'; ctx.lineWidth = 4; ctx.stroke();
+    if (on) {
+      const v = LEADS[0][i], chars = Math.floor(seg(t, ft, ft + .7) * v.length);
+      ctx.font = `600 32px ${FONT}`; ctx.fillStyle = '#2B2440';
+      let s = v.slice(0, chars); if (i === 2 && chars === v.length) s = 'alex@emial.com';
+      ctx.fillText(s, 395, y + 2);
+      if (i === 2 && chars === v.length) { // typo squiggle
+        const w = ctx.measureText(s).width; ctx.strokeStyle = '#E2283E'; ctx.lineWidth = 3; ctx.beginPath();
+        for (let q = 0; q <= w; q += 8) ctx.lineTo(395 + q, y + 26 + (q / 8 % 2 ? 5 : 0)); ctx.stroke();
+        ctx.font = `800 24px ${FONT}`; ctx.fillStyle = '#E2283E'; ctx.fillText('typo', 395 + w + 16, y + 2);
+      }
+    }
+  });
+  // again and again: stacked copies of the form
+  if (t >= TL.again) {
+    for (let i = 0; i < 6; i++) {
+      const k = eOut(seg(t, TL.again + i * .25, TL.again + i * .25 + .35));
+      if (!k) continue;
+      ctx.save(); ctx.globalAlpha *= k; ctx.translate(140 + i * 160, 1260 + Math.sin(i) * 20); ctx.rotate((i - 2.5) * .06);
+      rr(-70, -90, 140, 180, 12); ctx.fillStyle = '#E9E4F2'; ctx.fill();
+      ctx.fillStyle = '#B6AFC6'; for (let l = 0; l < 4; l++) ctx.fillRect(-48, -55 + l * 36, 96 - l * 12, 12);
+      ctx.restore();
+    }
+    ctx.font = `900 48px ${FONT}`; ctx.fillStyle = '#FFB547'; ctx.textAlign = 'center'; ctx.fillText('…again, and again.', W / 2, 1440);
+  }
+  ctx.restore();
+}
+
+// SCENE 3: time calculator, labeled example (v2 – v3)
+function s3(t) {
+  const a = seg(t, TL.v[2] - .2, TL.v[2] + .3), out = seg(t, TL.v[3] - .4, TL.v[3]);
+  ctx.save(); ctx.globalAlpha = a * (1 - out); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  rr(W / 2 - 200, 190, 400, 70, 35); ctx.fillStyle = '#FFB547'; ctx.fill();
+  ctx.font = `900 32px ${FONT}`; ctx.fillStyle = '#1A1420'; ctx.fillText('EXAMPLE NUMBERS', W / 2, 226);
+  const [c20, c4, c80, cy, c60] = TL.calc;
+  const line = (txt, y, t0, col, sz) => { const k = eBack(seg(t, t0, t0 + .35)); if (!k) return; ctx.save(); ctx.translate(W / 2, y); ctx.scale(k, k); ctx.font = `900 ${sz}px ${FONT}`; ctx.fillStyle = col; ctx.fillText(txt, 0, 0); ctx.restore(); };
+  line('20 leads / week', 420, c20, '#fff', 80);
+  line('× 4 minutes each', 540, c4, '#fff', 80);
+  if (t >= c80) { ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(160, 615, 760 * eOut(seg(t, c80 - .2, c80)), 6); }
+  const m = Math.round(80 * eOut(seg(t, c80, c80 + .6)));
+  if (t >= c80) line(`= ${m} min / week`, 700, c80, '#7DD3FC', 92);
+  line('× 52 weeks', 840, cy, '#fff', 72);
+  if (t >= c60) {
+    const h = Math.round(69 * eOut(seg(t, c60, c60 + 1.0)));
+    line(`≈ ${h} hours / year`, 1010, c60, '#FF6B7A', 104);
+    const k = seg(t, c60 + 1.0, c60 + 1.4);
+    ctx.globalAlpha *= k; ctx.font = `800 42px ${FONT}`; ctx.fillStyle = '#FFB547'; ctx.fillText('of copy and paste', W / 2, 1120);
+    // clock that spins
+    ctx.save(); ctx.translate(W / 2, 1330); ctx.strokeStyle = '#FF6B7A'; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(0, 0, 110, 0, 7); ctx.stroke();
+    ctx.rotate(t * 6); ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -80); ctx.stroke(); ctx.rotate(-t * 5.5); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(55, 0); ctx.stroke(); ctx.restore();
+  }
+  ctx.restore();
+}
+
+// SCENE 4: bot syncs everything (v3 – quiet)
+function s4(t) {
+  const a = seg(t, TL.bot - .2, TL.bot + .3), out = seg(t, TL.quiet - .3, TL.quiet + .2);
+  ctx.save(); ctx.globalAlpha = a * (1 - out);
+  ctx.font = `900 60px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('The data entry bot', W / 2, 220);
+  // sources on the left
+  const src = [['mail', 'Email'], ['x', 'Form'], ['bell', 'DM']];
+  src.forEach(([ic, lb], i) => {
+    const y = 420 + i * 170, k = eBack(seg(t, TL.bot + .9 + i * .55, TL.bot + 1.3 + i * .55));
+    ctx.save(); ctx.translate(170, y); ctx.scale(k, k); rr(-95, -60, 190, 120, 24); ctx.fillStyle = '#2A2340'; ctx.fill();
+    ctx.restore();
+    if (k > 0) { ctx.save(); ctx.globalAlpha *= Math.min(1, k); icon(ic === 'x' ? 'cal' : ic, 125, y, 52, '#FFB547'); ctx.font = `800 28px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText(lb, 160, y); ctx.restore(); }
+    // flying packets into the robot
+    for (let p = 0; p < 3; p++) {
+      const t0 = TL.bot + 1.6 + i * .55 + p * 1.1, q = seg(t, t0, t0 + .7);
+      if (q > 0 && q < 1) { ctx.fillStyle = '#FFB547'; ctx.beginPath(); ctx.arc(lerp(270, 520, eIO(q)), lerp(y, 590, eIO(q)), 12, 0, 7); ctx.fill(); }
+    }
+  });
+  robot(640, 590, 260, t, C.mint);
+  // CRM fills itself
+  const rows = LEADS.map((r, j) => {
+    const f = TL.fill + j * .32, done = t >= f + .15;
+    if (t < f) return ['', '', '', ''];
+    const row = r.slice(); row.ok = done; return row;
+  });
+  crm(90, 930, rows, t, { col: '#20B486' });
+  const sk = eBack(seg(t, TL.fill + 2.0, TL.fill + 2.3));
+  if (sk > 0) { ctx.save(); ctx.translate(W / 2, 1480); ctx.scale(sk, sk); rr(-260, -50, 520, 100, 50); ctx.fillStyle = '#20B486'; ctx.fill(); ctx.font = `900 46px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText('SYNCED ✓', 0, 3); ctx.restore(); }
+  ctx.restore();
+}
+
+// SCENE 5: the quiet (quiet – logo)
+function s5(t) {
+  const a = seg(t, TL.quiet, TL.quiet + .6);
+  ctx.save(); ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  // a calm desk lamp glow
+  const g = ctx.createRadialGradient(W / 2, 700, 20, W / 2, 700, 520); g.addColorStop(0, 'rgba(255,200,120,.25)'); g.addColorStop(1, 'rgba(255,200,120,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // mug with steam
+  ctx.fillStyle = '#F7F5FA'; rr(W / 2 - 110, 720, 220, 240, 30); ctx.fill();
+  ctx.strokeStyle = '#F7F5FA'; ctx.lineWidth = 22; ctx.beginPath(); ctx.arc(W / 2 + 120, 830, 55, -1.3, 1.3); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 8;
+  for (let i = 0; i < 3; i++) { ctx.beginPath(); for (let y = 0; y < 160; y += 8) ctx.lineTo(W / 2 - 60 + i * 60 + Math.sin(y / 22 + t * 2 + i) * 14, 690 - y); ctx.stroke(); }
+  ctx.font = `800 44px ${FONT}`; ctx.fillStyle = '#B9E8D6'; ctx.fillText('copy-pastes today: 0', W / 2, 1130);
+  ctx.font = `600 34px ${FONT}`; ctx.fillStyle = '#8FB3C2'; ctx.fillText('CRM up to date ✓', W / 2, 1200);
+  ctx.restore();
+}
+
+function render(t) {
+  let flash = 0;
+  if (t < TL.logo) {
+    bg(t, t >= TL.bot);
+    if (t < TL.v[1]) { ctx.save(); ctx.globalAlpha = 1 - seg(t, TL.v[1] - .4, TL.v[1]); s1(t); ctx.restore(); }
+    if (t >= TL.v[1] - .3 && t < TL.v[2]) s2(t);
+    if (t >= TL.v[2] - .2 && t < TL.v[3]) s3(t);
+    if (t >= TL.bot - .2 && t < TL.quiet + .2) s4(t);
+    if (t >= TL.quiet) s5(t);
+    if (t > TL.logo - .35) { ctx.fillStyle = `rgba(0,0,0,${seg(t, TL.logo - .35, TL.logo)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    logoEnding(t, TL.logo, { cy: 600, cta: 'DM me “CRM”  →', footer: 'Data entry on autopilot. You stay in control.' });
+    flash = .6 * (1 - seg(t, TL.logo, TL.logo + .4));
+  }
+  captions(t, { y: t => t < TL.logo ? 1730 : 1580 });
+  post(t, flash, .3);
+}
+FP.init(render);
+</script></body></html>

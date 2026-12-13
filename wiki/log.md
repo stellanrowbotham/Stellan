@@ -188,3 +188,9 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - + `reels/episodes/ep29-medspa-myths/`: med spa consultation follow-up bot, myth-vs-fact format (3 rounds), myth voice (Ian), Pilot (Brian) as the calm fact-checker. CTA: send to a friend who runs a clinic.
 - ~ `reels/queue.json` (+ep29, ready), `reels/calendar.md` row 29 → ready.
 - → Queue estimate: about 3 ready (ep27, ep28, ep29) plus the reserve. Next planned: row 30 (data entry → CRM, time calculator).
+
+## [2026-12-12] edit | Reel producer run (agent run, 7:37 PM)
+- Instagram reconcile skipped (Composio read needs approval); estimate one post per Toronto day since ep03 on 2026-11-18, so ep04–ep27 are out and ep28, ep29 were ready.
+- + `reels/episodes/ep30-copypaste-crm/`: copy-paste meltdown (Adam), Pilot explains, labeled example time calculator, data entry bot syncs the CRM; CTA DM "CRM". 51 s, 6 ElevenLabs lines.
+- ~ `reels/queue.json` (ep30 ready), `reels/calendar.md` row 30 ready.
+- → Ready ≈ 3 (estimated). Next: row 31 driving school.

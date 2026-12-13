@@ -38,7 +38,7 @@ rules (no niche, bot or format repeated within 7 days; see README "Formats" and 
 | 27 | ready | Dog walker | Route + client update bot | F11 Map | Local pride | "Every owner got a photo at 12:04." | Dog's inner monologue (Laura) while the owner gets photo updates |
 | 28 | ready | Any business | "Which bot first?" recap of 6 bots | F10 Quiz | Comment your answer | "6 bots. Which one would save you the most time?" | Game-show recap of 6 bots; the comments pick the winner |
 | 29 | ready | Med spa | Consultation follow-up bot | F5 Myth vs fact | Send to a friend | "Myth: follow-ups feel pushy." | Myth vs fact, Pilot as the calm fact-checker |
-| 30 | planned | Any business | Data entry → CRM bot | F8 Time calculator (labeled example) | DM "PLAN" | "Copy. Paste. Copy. Paste. Stop." | Robot-voice 'copy paste copy paste' meltdown, then silence and a satisfying sync |
+| 30 | ready | Any business | Data entry → CRM bot | F8 Time calculator (labeled example) | DM "PLAN" | "Copy. Paste. Copy. Paste. Stop." | Robot-voice 'copy paste copy paste' meltdown, then silence and a satisfying sync |
 | 31 | planned | Driving school | Lesson booking + test-day reminder bot | F13 Game XP (road levels) | Comment "DRIVE" | "Level 1: parallel parking. Level 2: rebooking." | Video-game announcer (Caliph) narrates a student levelling up while the bot books lessons |
 | 32 | planned | Bike shop | Repair-ready text + pickup bot | F14 Kanban board | Poll in caption | "Is my bike ready?" x 7 | Bike's inner monologue (Callum) as it moves across the board |
 | 33 | planned | Music teacher | Missed-lesson makeup scheduler | F16 Comic panels | Save this post | "Panel 1: the recital is in 2 weeks." | Comic with a metronome villain; the bot finds a makeup slot |
