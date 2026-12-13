@@ -3,6 +3,7 @@ source so the registry always shows what works, what is blocked and what needs a
 import json
 from datetime import timedelta
 
+from . import market_calendar as MC
 from .ledger import Ledger, iso, new_id
 from .providers import sources as P
 from .providers.base import redact
@@ -27,6 +28,22 @@ def watchlist(settings, broker, ledger_dir=None):
     return sorted(s for s in current if settings.asset(s))
 
 
+def _last_tsx_close(now):
+    """Date of the most recent finished TSX session. Alpha Vantage quotes are end-of-day, so a symbol
+    only needs one call per session; asking again before the next close returns the same number."""
+    local = now.astimezone(MC.ET)
+    d = local.date()
+    for _ in range(10):
+        try:
+            s = MC.session("TSX", d)
+        except MC.CalendarGap:
+            return None
+        if s and (d < local.date() or local >= s[1]):
+            return d
+        d -= timedelta(days=1)
+    return None
+
+
 def _record(results, now, kw, scope):
     checks = Ledger("source_checks", **kw)
     for r in results:
@@ -44,7 +61,7 @@ def run(settings, broker, now, scope=("crypto", "stocks", "macro", "news"), ledg
     if "crypto" in scope:
         pairs = [a["symbol"] for a in settings.universe if a["asset_type"] == "crypto"]
         results.append(P.kraken(pairs))
-        results.append(P.coingecko([a["coingecko_id"] for a in settings.universe if a.get("coingecko_id")]))
+        # CoinGecko dropped: crypto is no longer traded (Stellan, 2026-10-29) and Kraken already gives crypto prices.
         if "macro" in scope:
             results.append(P.defillama())
     if "stocks" in scope:
@@ -53,7 +70,10 @@ def run(settings, broker, now, scope=("crypto", "stocks", "macro", "news"), ledg
         td = P.twelve_data_quotes([a for a in assets if a["exchange"] != "TSX"])
         results.append(td)
         got = {q["symbol"] for q in td.records}
-        tsx_missing = [a for a in assets if a["exchange"] == "TSX" and a["symbol"] not in got]
+        last_close = _last_tsx_close(now)
+        have = {q["symbol"] for q in QL.read() if q.get("provider") == "alpha_vantage" and last_close
+                and (q.get("data_ts") or "")[:10] == last_close.isoformat()}
+        tsx_missing = [a for a in assets if a["exchange"] == "TSX" and a["symbol"] not in got and a["symbol"] not in have]
         if tsx_missing:
             results.append(P.alpha_vantage_quotes(tsx_missing[:10]))
         results.append(P.finnhub_quotes([a for a in assets if a["exchange"] == "US"]))

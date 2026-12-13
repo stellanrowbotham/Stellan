@@ -84,17 +84,34 @@ def alpha_vantage(asset):
     return _save(asset["symbol"], bars, "alpha_vantage", "compact (last ~100 days) on the free plan")
 
 
+TSX_MAX_AGE_HOURS = 7 * 24  # 55 TSX symbols vs 25 Alpha Vantage calls a day: refresh each about once a week
+TSX_PER_RUN = 8              # leaves the rest of the day's Alpha Vantage calls for live quotes
+
+
+def _age_hours(doc):
+    if not doc:
+        return float("inf")
+    return (utcnow() - datetime.fromisoformat(doc["fetched_at"].replace("Z", "+00:00"))).total_seconds() / 3600
+
+
 def refresh(settings, scope=("us", "crypto", "tsx"), max_age_hours=20, pause=8.0, log=print):
-    """Fetch history for every approved asset (plus lab proxies) whose cache is older than max_age_hours."""
+    """Fetch history for every approved asset (plus lab proxies) whose cache is older than max_age_hours
+    (TSX: older than TSX_MAX_AGE_HOURS, oldest first, at most TSX_PER_RUN per run)."""
     done, failed = [], []
     assets = list(settings.universe) + LAB_EXTRA
+    assets.sort(key=lambda a: -_age_hours(load(a["symbol"])))  # stalest first
+    tsx_used = 0
     for a in assets:
         kind = "crypto" if a["asset_type"] == "crypto" else ("tsx" if a["exchange"] == "TSX" else "us")
         if kind not in scope:
             continue
-        cur = load(a["symbol"])
-        if cur and (utcnow() - datetime.fromisoformat(cur["fetched_at"].replace("Z", "+00:00"))).total_seconds() < max_age_hours * 3600:
+        age = _age_hours(load(a["symbol"]))
+        if age < (TSX_MAX_AGE_HOURS if kind == "tsx" else max_age_hours):
             continue
+        if kind == "tsx":
+            if tsx_used >= TSX_PER_RUN:
+                continue
+            tsx_used += 1
         try:
             if kind == "us":
                 doc = twelve_data(a["symbol"])
