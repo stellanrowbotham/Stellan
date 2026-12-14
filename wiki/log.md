@@ -194,3 +194,9 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - + `reels/episodes/ep30-copypaste-crm/`: copy-paste meltdown (Adam), Pilot explains, labeled example time calculator, data entry bot syncs the CRM; CTA DM "CRM". 51 s, 6 ElevenLabs lines.
 - ~ `reels/queue.json` (ep30 ready), `reels/calendar.md` row 30 ready.
 - → Ready ≈ 3 (estimated). Next: row 31 driving school.
+
+## [2026-12-13] edit | Reel producer run (agent run, 7:37 PM)
+- Instagram reconcile skipped (Composio read needs approval); estimate one post per Toronto day since ep03 on 2026-11-18, so ep04–ep28 are out and ep29, ep30 were ready.
+- + `reels/episodes/ep31-drivingschool-xp/`: retro game HUD, a road map with 3 levels (book, rebook, test-day reminder), announcer (Caliph), student (Melissa), Pilot; CTA Comment "DRIVE". 49.5 s, 7 ElevenLabs lines.
+- ~ `reels/queue.json` (ep31 ready), `reels/calendar.md` row 31 ready.
+- → Ready ≈ 3 (estimated). Next: row 32 bike shop.

@@ -1,0 +1,173 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/lib.js"></script>
+<script>
+// ep31 · Driving school · Lesson booking + test-day reminder bot · F13 Game XP (road levels) · announcer · Comment "DRIVE"
+WHO.announcer = ['THE ANNOUNCER', '#FFD23F'];
+WHO.student = ['THE STUDENT', '#FF8FB1'];
+function wt(txt, x, y, w, lh) { wrapText(txt, w).forEach((l, i) => ctx.fillText(l, x, y + i * lh)); }
+// road nodes: start, L1, L2, L3, finish
+const P = [[150, 930], [430, 860], [850, 720], [330, 520], [780, 360]];
+const LV = ['BOOK A LESSON', 'PARALLEL PARKING', 'TEST DAY'];
+function pathPt(i, k) { // smooth-ish segment i→i+1 via quadratic through a bent control
+  const [a, b] = [P[i], P[i + 1]], c = [(a[0] + b[0]) / 2 + (i % 2 ? -90 : 90), (a[1] + b[1]) / 2 + 60];
+  const u = 1 - k; return [u * u * a[0] + 2 * u * k * c[0] + k * k * b[0], u * u * a[1] + 2 * u * k * c[1] + k * k * b[1]];
+}
+function carPos(t) {
+  // drive start→L1 at go, L1→L2 at xp1, L2→L3 at combo, L3→finish at forgets
+  const legs = [[TL.go, TL.go + 1.2], [TL.xp1 + .3, TL.xp1 + 1.6], [TL.combo + .4, TL.combo + 1.6], [TL.forgets + .2, TL.forgets + 1.6]];
+  for (let i = legs.length - 1; i >= 0; i--) {
+    if (t >= legs[i][0]) { const k = eIO(seg(t, legs[i][0], legs[i][1])); const p = pathPt(i, k), q = pathPt(i, Math.min(1, k + .02)), r = pathPt(i, Math.max(0, k - .02)); return [p, Math.atan2(q[1] - r[1], q[0] - r[0])]; }
+  }
+  return [P[0], .3];
+}
+function xpAt(t) {
+  let x = 0; if (t >= TL.xp1) x = 100 * eOut(seg(t, TL.xp1, TL.xp1 + .5));
+  if (t >= TL.combo) x = 100 + 150 * eOut(seg(t, TL.combo, TL.combo + .5));
+  if (t >= TL.forgets) x = 250 + 150 * eOut(seg(t, TL.forgets, TL.forgets + .5));
+  if (t >= TL.arrive + .5) x = 400 + 100 * eOut(seg(t, TL.arrive + .5, TL.arrive + 1));
+  return Math.round(x);
+}
+function bg(t) {
+  ctx.fillStyle = '#140F2E'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(120,100,255,.12)'; ctx.lineWidth = 2;
+  for (let x = 0; x <= W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = (t * 30) % 60; y <= H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  const b = ctx.createLinearGradient(0, 1560, 0, H); b.addColorStop(0, 'rgba(0,0,0,0)'); b.addColorStop(.3, 'rgba(0,0,0,.85)'); ctx.fillStyle = b; ctx.fillRect(0, 1560, W, H - 1560);
+}
+function hud(t) {
+  const lvl = 1 + [TL.xp1, TL.combo, TL.forgets].filter(x => t >= x).length, xp = xpAt(t);
+  rr(40, 60, 1000, 150, 28); ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fill(); ctx.strokeStyle = '#FFD23F'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.font = `900 40px ${FONT}`; ctx.fillStyle = '#FFD23F'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('PLAYER 1 · STUDENT DRIVER', 80, 105);
+  ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.fillText(`LVL ${Math.min(lvl, 4)}`, 1000, 105);
+  rr(80, 145, 760, 34, 17); ctx.fillStyle = '#2E2660'; ctx.fill();
+  if (xp > 0) { rr(80, 145, 760 * xp / 500, 34, 17); ctx.fillStyle = '#3BE8B0'; ctx.fill(); }
+  ctx.font = `800 30px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'right'; ctx.fillText(`${xp} XP`, 1000, 163);
+}
+function map(t) {
+  // road
+  ctx.lineCap = 'round';
+  for (const [w, c] of [[90, '#3A3270'], [70, '#4B4290']]) {
+    ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath();
+    for (let i = 0; i < 4; i++) for (let k = 0; k <= 1.001; k += .05) { const p = pathPt(i, k); (i || k) ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }
+    ctx.stroke();
+  }
+  ctx.setLineDash([22, 22]); ctx.lineDashOffset = -t * 60; ctx.strokeStyle = '#FFD23F'; ctx.lineWidth = 5; ctx.beginPath();
+  for (let i = 0; i < 4; i++) for (let k = 0; k <= 1.001; k += .05) { const p = pathPt(i, k); (i || k) ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); }
+  ctx.stroke(); ctx.setLineDash([]);
+  // level nodes
+  const done = [TL.xp1, TL.combo, TL.forgets];
+  for (let i = 0; i < 3; i++) {
+    const [x, y] = P[i + 1], on = t >= TL.lv[i], ok = t >= done[i], pulse = on && !ok ? 1 + .08 * Math.sin(t * 8) : 1;
+    ctx.save(); ctx.translate(x, y); ctx.scale(pulse, pulse);
+    ctx.beginPath(); ctx.arc(0, 0, 56, 0, 7); ctx.fillStyle = ok ? '#3BE8B0' : on ? '#FFD23F' : '#2E2660'; ctx.fill();
+    ctx.lineWidth = 6; ctx.strokeStyle = '#fff'; ctx.stroke();
+    ctx.font = `900 44px ${FONT}`; ctx.fillStyle = ok || on ? '#140F2E' : '#8A80C0'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ok ? '✓' : `${i + 1}`, 0, 2);
+    ctx.restore();
+    ctx.font = `800 26px ${FONT}`; ctx.fillStyle = on ? '#fff' : '#8A80C0'; ctx.textAlign = 'center'; ctx.fillText(LV[i], x, y - 86);
+  }
+  // finish flag
+  const [fx, fy] = P[4];
+  ctx.fillStyle = '#fff'; ctx.fillRect(fx - 4, fy - 110, 8, 110);
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) { ctx.fillStyle = (r + c) % 2 ? '#140F2E' : '#fff'; ctx.fillRect(fx + 4 + c * 22, fy - 110 + r * 20 + Math.sin(t * 5 + c) * 3, 22, 20); }
+  // car
+  const [[cx, cy], ang] = carPos(t);
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
+  ctx.fillStyle = '#111'; [[-26, -30], [18, -30], [-26, 22], [18, 22]].forEach(([x, y]) => { rr(x, y, 18, 10, 4); ctx.fill(); });
+  rr(-44, -26, 88, 52, 16); ctx.fillStyle = '#FF5D73'; ctx.fill();
+  rr(-6, -20, 30, 40, 8); ctx.fillStyle = '#BFE9FF'; ctx.fill();
+  ctx.fillStyle = '#FFD23F'; rr(-40, -10, 16, 20, 4); ctx.fill(); ctx.font = `900 16px ${FONT}`; ctx.fillStyle = '#140F2E'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('L', -32, 1);
+  ctx.restore();
+}
+function popText(t, t0, txt, x, y, col, sz = 72) {
+  const k = seg(t, t0, t0 + 1.4); if (k <= 0 || k >= 1) return;
+  ctx.save(); ctx.globalAlpha = 1 - seg(t, t0 + 1.0, t0 + 1.4); ctx.translate(x, y - 60 * eOut(k)); const s = eBack(seg(t, t0, t0 + .25)); ctx.scale(s, s);
+  ctx.font = `900 ${sz}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 10; ctx.strokeStyle = '#140F2E'; ctx.strokeText(txt, 0, 0); ctx.fillStyle = col; ctx.fillText(txt, 0, 0); ctx.restore();
+}
+function bubble(x, y, w, txt, mine, a) {
+  ctx.save(); ctx.globalAlpha *= a; ctx.font = `600 32px ${FONT}`;
+  const lines = wrapText(txt, w - 50), h = 30 + lines.length * 42;
+  rr(mine ? 980 - w : x, y, w, h, 26); ctx.fillStyle = mine ? '#3BE8B0' : '#fff'; ctx.fill();
+  ctx.fillStyle = '#140F2E'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  lines.forEach((l, i) => ctx.fillText(l, (mine ? 980 - w : x) + 25, y + 36 + i * 42));
+  ctx.restore(); return h;
+}
+function phone(t) {
+  // message panel for the current level
+  let i = -1; for (let k = 0; k < 3; k++) if (t >= TL.lv[k] + .4) i = k;
+  if (i < 0 || t > TL.arrive) return;
+  const end = i < 2 ? TL.lv[i + 1] : TL.arrive, a = seg(t, TL.lv[i] + .4, TL.lv[i] + .8) * (1 - seg(t, end - .3, end));
+  ctx.save(); ctx.globalAlpha = a;
+  rr(60, 1040, 960, 470, 34); ctx.fillStyle = '#231C4A'; ctx.fill(); ctx.strokeStyle = '#5A4FB0'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.font = `800 26px ${FONT}`; ctx.fillStyle = '#B7ADF0'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('💬  Driving school bot', 100, 1085);
+  let y = 1120;
+  const S = [
+    [[TL.times, 'Hi! Open lesson times: Tue 4 PM · Thu 5 PM · Sat 10 AM', 0], [TL.tap, 'Thu 5 PM', 1], [TL.booked, 'Booked ✓ See you Thursday at 5!', 0]],
+    [[TL.moved, 'Heads up: your instructor had to move Thursday. Fri 4 PM or Sat 11 AM?', 0], [TL.slot, 'Fri 4 PM', 1], [TL.rebooked, 'Rebooked ✓ Friday at 4.', 0]],
+    [[TL.remind, 'Test tomorrow at 9 AM! Bring your permit and glasses if you need them. Arrive 15 min early.', 0], [TL.forgets - .3, 'On it 👍', 1]]][i];
+  S.forEach(([t0, txt, mine]) => { if (t >= t0) { const h = bubble(100, y, mine ? 300 : 820, txt, mine, seg(t, t0, t0 + .3)); y += h + 18; } });
+  ctx.restore();
+}
+function arrive(t) {
+  const a = seg(t, TL.arrive, TL.arrive + .4), out = seg(t, TL.pilot - .3, TL.pilot);
+  ctx.save(); ctx.globalAlpha = a * (1 - out);
+  const k = eBack(seg(t, TL.arrive + .1, TL.arrive + .5));
+  ctx.save(); ctx.translate(W / 2, 1230); ctx.scale(k, k);
+  rr(-420, -170, 840, 340, 40); ctx.fillStyle = '#FFD23F'; ctx.fill();
+  ctx.font = `900 36px ${FONT}`; ctx.fillStyle = '#140F2E'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('🏆 ACHIEVEMENT UNLOCKED', 0, -95);
+  ctx.font = `900 78px ${FONT}`; ctx.fillText('ARRIVED EARLY', 0, 0);
+  ctx.font = `800 34px ${FONT}`; ctx.fillText('Test day · 8:45 AM · +100 XP', 0, 90);
+  ctx.restore(); ctx.restore();
+  confetti(t, TL.arrive + .2, W / 2, 1100, 90, 31);
+}
+function pilotScene(t) {
+  const a = seg(t, TL.pilot - .2, TL.pilot + .3);
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.fillStyle = 'rgba(20,15,46,.88)'; ctx.fillRect(0, 240, W, 1300);
+  robot(W / 2, 560, 300, t, C.mint);
+  const chips = [['cal', 'Lessons booked', 1.0], ['bell', 'Reschedules handled', 2.0], ['check', 'Test-day reminders', 3.12]];
+  chips.forEach(([ic, lb, off], i) => {
+    const k = eBack(seg(t, TL.pilot + off, TL.pilot + off + .35)); if (k <= 0) return;
+    ctx.save(); ctx.translate(W / 2, 900 + i * 150); ctx.scale(k, k);
+    rr(-380, -55, 760, 110, 55); ctx.fillStyle = '#231C4A'; ctx.fill(); ctx.strokeStyle = '#3BE8B0'; ctx.lineWidth = 4; ctx.stroke();
+    ctx.restore();
+    ctx.save(); ctx.globalAlpha *= Math.min(1, k); icon(ic, W / 2 - 300, 900 + i * 150, 54, '#3BE8B0');
+    ctx.font = `800 42px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(lb, W / 2 - 240, 902 + i * 150); ctx.restore();
+  });
+  const k = seg(t, TL.pilot + 5.0, TL.pilot + 5.5);
+  ctx.globalAlpha *= k; ctx.font = `900 50px ${FONT}`; ctx.fillStyle = '#FFD23F'; ctx.textAlign = 'center'; ctx.fillText('Instructors just teach. 🚗', W / 2, 1380);
+  ctx.restore();
+}
+function title(t) {
+  if (t > TL.lv[0]) return;
+  const k = eBack(seg(t, .5, .9)), out = seg(t, TL.lv[0] - .5, TL.lv[0]);
+  ctx.save(); ctx.globalAlpha = 1 - out; ctx.translate(W / 2, 1250); ctx.scale(k, k);
+  ctx.font = `900 110px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 14; ctx.strokeStyle = '#140F2E';
+  ctx.strokeText('DRIVING SCHOOL', 0, -60); ctx.fillStyle = '#FFD23F'; ctx.fillText('DRIVING SCHOOL', 0, -60);
+  ctx.font = `900 64px ${FONT}`; ctx.fillStyle = '#fff'; ctx.fillText(t < TL.go ? 'PRESS START' : "LET'S GO!", 0, 60);
+  ctx.restore();
+}
+function render(t) {
+  let flash = 0;
+  if (t < TL.logo) {
+    bg(t); map(t); hud(t); title(t); phone(t);
+    popText(t, TL.xp1, '+100 XP', P[1][0] + 60, P[1][1] - 150, '#3BE8B0');
+    popText(t, TL.combo, 'COMBO! +150', P[2][0] - 60, P[2][1] - 150, '#FFD23F');
+    popText(t, TL.forgets, '+150 XP', P[3][0] + 80, P[3][1] - 150, '#3BE8B0');
+    popText(t, TL.lv[1] + .1, 'LEVEL 2', W / 2, 1000, '#fff', 64);
+    popText(t, TL.lv[2] + .1, 'FINAL LEVEL', W / 2, 1000, '#FF5D73', 64);
+    if (t >= TL.arrive) arrive(t);
+    if (t >= TL.pilot - .2) pilotScene(t);
+    if (t > TL.logo - .35) { ctx.fillStyle = `rgba(0,0,0,${seg(t, TL.logo - .35, TL.logo)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    logoEnding(t, TL.logo, { cy: 600, cta: 'Comment “DRIVE”  →', footer: 'Bookings on autopilot. You stay in control.' });
+    flash = .6 * (1 - seg(t, TL.logo, TL.logo + .4));
+  }
+  captions(t, { y: t => t < TL.logo ? 1730 : 1580 });
+  post(t, flash, .3);
+}
+FP.init(render);
+</script></body></html>
