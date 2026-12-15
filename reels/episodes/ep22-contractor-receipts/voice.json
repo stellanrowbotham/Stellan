@@ -1,0 +1,11 @@
+{
+  "duck_db": -11,
+  "pa_chime": [33.0],
+  "lines": [
+    {"file": "vo/01.mp3", "at": 0.5, "who": "oldtimer", "text": "Chasing people for money? I'd rather fix a roof in a snowstorm. It's awkward!"},
+    {"file": "vo/02.mp3", "at": 7.0, "who": "oldtimer", "text": "Hey... so... about that invoice... no rush... but also... kind of a rush."},
+    {"file": "vo/03.mp3", "at": 15.2, "who": "pilot", "text": "Myth: payment reminders make you look pushy. Fact: a polite reminder on time is just good service. The bot sends the invoice, the reminder, and the thank-you."},
+    {"file": "vo/04.mp3", "at": 27.0, "who": "oldtimer", "text": "Huh. It even said thank you. And I didn't have to make a single awkward call."},
+    {"file": "vo/05.mp3", "at": 33.5, "who": "pilot", "text": "This is your FlowPilot speaking. Save this for your next invoice. You're still the captain."}
+  ]
+}

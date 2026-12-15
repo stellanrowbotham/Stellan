@@ -1,0 +1,68 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/lib.js"></script>
+<script>
+// ep29 · Med spa · Consultation follow-up bot · F5 Myth vs fact · Pilot as calm fact-checker · "send to a friend"
+WHO.myth = ['THE MYTH', '#FF6B7A'];
+function wt(txt, x, y, w, lh) { wrapText(txt, w).forEach((l, i) => ctx.fillText(l, x, y + i * lh)); }
+const ROUNDS = [
+  ['Follow-ups feel pushy.', 'A kind check-in the day after a consult feels like care.', 'Hi! Any questions after yesterday? Happy to help. 🌿'],
+  ["If they wanted to book, they'd call back.", 'People get busy. One tap makes it easy to say yes, or not now.', 'Ready when you are: [Book a time]  ·  [Not now]'],
+  ['It takes hours to keep up with.', 'The bot sends it in your words and stops when they reply.', 'Sent automatically · paused: client replied ✓']];
+
+function bg(t) {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#F6EEE9'); g.addColorStop(1, '#E9DCD5'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // soft botanical blobs
+  [[120, 380, 180, '#DCC7BC'], [980, 300, 140, '#E3D2C9'], [960, 1400, 220, '#DCC7BC'], [80, 1300, 160, '#E3D2C9']].forEach(([x, y, r, c], i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x + Math.sin(t * .4 + i) * 10, y, r, 0, 7); ctx.fill(); });
+  ctx.font = `900 40px ${FONT}`; ctx.fillStyle = '#7A5A4E'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('MED SPA · MYTH vs FACT', W / 2, 150);
+  // round dots
+  const r = TL.rounds.filter(x => t >= x[0]).length;
+  for (let i = 0; i < 3; i++) { ctx.fillStyle = i < r ? '#7A5A4E' : '#D6C2B8'; ctx.beginPath(); ctx.arc(W / 2 - 50 + i * 50, 210, 12, 0, 7); ctx.fill(); }
+  const b = ctx.createLinearGradient(0, 1540, 0, H); b.addColorStop(0, 'rgba(27,18,32,0)'); b.addColorStop(.3, 'rgba(27,18,32,.92)'); ctx.fillStyle = b; ctx.fillRect(0, 1540, W, H - 1540);
+}
+
+function round(t, i) {
+  const [m, f] = TL.rounds[i], end = i < 2 ? TL.rounds[i + 1][0] : TL.logo, [myth, fact, msg] = ROUNDS[i];
+  if (t < m || t > end) return;
+  const out = seg(t, end - .4, end);
+  ctx.save(); ctx.globalAlpha = 1 - out;
+  // MYTH card
+  const mk = eBack(seg(t, m, m + .4)), fk = seg(t, f, f + .5);
+  ctx.save(); ctx.translate(W / 2, 520 - 80 * eOut(fk)); ctx.scale(mk * (1 - .15 * fk), mk * (1 - .15 * fk)); ctx.globalAlpha = (1 - out) * (1 - .45 * fk);
+  rr(-440, -150, 880, 300, 36); ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#FF6B7A'; ctx.lineWidth = 6; ctx.stroke();
+  ctx.font = `900 34px ${FONT}`; ctx.fillStyle = '#FF6B7A'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(`MYTH #${i + 1}`, -400, -95);
+  ctx.font = `800 52px ${FONT}`; ctx.fillStyle = '#2B1E22'; wt(myth, -400, -10, 620, 62);
+  // stamp
+  const sk = eBack(seg(t, m + 1.1, m + 1.4)); if (sk > 0) { ctx.save(); ctx.translate(310, -85); ctx.rotate(-.12); ctx.scale(sk, sk); ctx.strokeStyle = '#E2283E'; ctx.lineWidth = 8; rr(-120, -45, 240, 90, 14); ctx.stroke(); ctx.font = `900 54px ${FONT}`; ctx.fillStyle = '#E2283E'; ctx.textAlign = 'center'; ctx.fillText('MYTH', 0, 4); ctx.restore(); }
+  ctx.restore();
+  // FACT card + calm fact-checker robot
+  if (fk > 0) {
+    const k = eOut(fk);
+    ctx.save(); ctx.translate(W / 2, lerp(1300, 940, k)); ctx.globalAlpha = (1 - out) * k;
+    rr(-440, -200, 880, 400, 36); ctx.fillStyle = '#1F5E4A'; ctx.fill();
+    ctx.font = `900 34px ${FONT}`; ctx.fillStyle = C.mint; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('FACT ✓', -400, -150);
+    ctx.font = `800 44px ${FONT}`; ctx.fillStyle = '#fff'; wt(fact, -400, -80, 800, 54);
+    // example message bubble
+    const bk = seg(t, f + 2.4, f + 2.8); ctx.globalAlpha = (1 - out) * k * bk;
+    ctx.font = `600 30px ${FONT}`; const w = Math.min(800, ctx.measureText(msg).width + 50); rr(-400, 95, w, 70, 35); ctx.fillStyle = '#fff'; ctx.fill(); ctx.fillStyle = '#1F5E4A'; ctx.fillText(msg, -375, 131);
+    ctx.restore();
+    ctx.save(); ctx.globalAlpha = (1 - out) * k; robot(880, 1300, 200, t, C.mint); ctx.restore();
+  }
+  ctx.restore();
+}
+
+function render(t) {
+  let flash = 0;
+  if (t < TL.logo) {
+    bg(t); for (let i = 0; i < 3; i++) round(t, i);
+    if (t > TL.logo - .35) { ctx.fillStyle = `rgba(0,0,0,${seg(t, TL.logo - .35, TL.logo)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    logoEnding(t, TL.logo, { cy: 600, cta: 'Send this to a clinic owner  →', footer: 'Follow-ups that feel like care. You stay in control.' });
+    flash = .6 * (1 - seg(t, TL.logo, TL.logo + .4));
+  }
+  captions(t, { y: t => t < TL.logo ? 1730 : 1580 });
+  post(t, flash, .3);
+}
+FP.init(render);
+</script></body></html>

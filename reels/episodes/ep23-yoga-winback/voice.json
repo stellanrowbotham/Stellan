@@ -1,0 +1,11 @@
+{
+  "duck_db": -10,
+  "pa_chime": [25.25],
+  "lines": [
+    {"file": "vo/01.mp3", "at": 0.5, "who": "narrator", "text": "Thirty days. No Jamie. The mat by the window... empty."},
+    {"file": "vo/02.mp3", "at": 6.4, "who": "narrator", "text": "Somewhere out there, Jamie is... thinking about yoga. Probably."},
+    {"file": "vo/03.mp3", "at": 12.6, "who": "jamie", "text": "Oh hey! The studio messaged me. They saved me a spot? Book me in for Thursday!"},
+    {"file": "vo/04.mp3", "at": 18.6, "who": "pilot", "text": "The win-back bot notices who stopped coming and sends a friendly nudge, before they're gone for good."},
+    {"file": "vo/05.mp3", "at": 25.75, "who": "pilot", "text": "This is your FlowPilot speaking. Save this post for later. You're still the captain."}
+  ]
+}

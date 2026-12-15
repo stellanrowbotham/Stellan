@@ -1,0 +1,11 @@
+{
+  "duck_db": -11,
+  "pa_chime": [27.75],
+  "lines": [
+    {"file": "vo/01.mp3", "at": 0.5, "who": "dj", "text": "Good morning! It's 6:55, and you're listening to Your Day FM. Here's today's rundown for the clinic!"},
+    {"file": "vo/02.mp3", "at": 7.5, "who": "dj", "text": "Twelve appointments. Two new patients, intake forms already in. And a three o'clock cancellation, already filled from the waitlist!"},
+    {"file": "vo/03.mp3", "at": 15.0, "who": "owner", "text": "Wait... my whole day, sorted before my first coffee?"},
+    {"file": "vo/04.mp3", "at": 19.9, "who": "pilot", "text": "The daily rundown bot pulls your schedule, forms and messages together, and sends you one clear summary every morning."},
+    {"file": "vo/05.mp3", "at": 28.25, "who": "pilot", "text": "This is your FlowPilot speaking. DM us PLAN for yours. You're still the captain."}
+  ]
+}

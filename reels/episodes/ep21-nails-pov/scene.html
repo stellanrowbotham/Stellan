@@ -1,0 +1,95 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/lib.js"></script>
+<script>
+// ep21 · Nail salon · Instagram DM booking bot · F9 POV text story · DM "BOOK"
+WHO.tech = ['THE NAIL TECH', '#FF9BD2'];
+const ROWS = [['m.lopez', 'Do you do gel-x?'], ['tina.b', 'Can I book a fill Sat?'], ['nailz4days', 'Hi!! Any availability?'], ['kay.r', 'Is Sunday open?'], ['ashley.m', 'Book me for Friday pls'], ['jo_jo', 'New client here!'], ['priya.s', 'Can I bring a friend?'], ['dani.w', 'Do you have time tmrw?']];
+const SLOT = ['Fri 5:30 PM', 'Sat 2:00 PM', 'Sat 11:00 AM', 'Sun 1:00 PM', 'Fri 4:00 PM', 'Tue 6:00 PM', 'Sat 3:30 PM', 'Thu 7:00 PM'];
+const IG = ['#F58529', '#DD2A7B', '#8134AF'];
+const PX = 150, PY = 360, PW = 780, PH = 1180;
+
+function room(t) {
+  const dim = seg(t, TL.lights, TL.lights + .6) * (1 - seg(t, TL.cal - .4, TL.cal));
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1A0F2E'); g.addColorStop(1, '#0A0614'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 40; i++) { const x = hash(i) * W, y = hash(i + 50) * 600; ctx.fillStyle = `rgba(255,255,255,${.2 + .3 * Math.abs(Math.sin(t + i))})`; ctx.fillRect(x, y, 3, 3); }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `900 66px ${FONT}`; ctx.fillStyle = '#fff'; ctx.fillText('POV: your DMs at 11 PM', W / 2, 180);
+  ctx.font = `700 34px ${FONT}`; ctx.fillStyle = '#FF9BD2'; ctx.fillText('a nail tech, after the last client', W / 2, 250);
+  return dim;
+}
+
+function phone(t) {
+  if (t > TL.cal - .3) return;
+  const zk = eIO(seg(t, TL.zoom - .3, TL.zoom + .3));
+  ctx.save(); ctx.globalAlpha = 1 - seg(t, TL.cal - .6, TL.cal - .3);
+  rr(PX - 14, PY - 14, PW + 28, PH + 28, 70); ctx.fillStyle = '#05050A'; ctx.fill(); rr(PX, PY, PW, PH, 58); ctx.fillStyle = '#fff'; ctx.fill();
+  ctx.save(); rr(PX, PY, PW, PH, 58); ctx.clip();
+  // header
+  ctx.font = `800 36px ${FONT}`; ctx.fillStyle = '#111'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('Messages', PX + 40, PY + 70);
+  const n = TL.dms.filter(d => t >= d).length, booked = TL.bot.filter(b => t >= b + .2).length;
+  if (n) { ctx.save(); ctx.translate(PX + PW - 90, PY + 70); ctx.beginPath(); ctx.arc(0, 0, 30, 0, 7); ctx.fillStyle = '#FF3B5C'; ctx.fill(); ctx.font = `900 28px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(String(Math.max(0, n - booked)), 0, 2); ctx.restore(); }
+  ctx.font = `600 26px ${FONT}`; ctx.fillStyle = '#999'; ctx.fillText('11:02 PM', PX + 40, PY + 115);
+  if (zk < 1) {
+    ROWS.forEach(([who, msg], i) => {
+      const k = eBack(seg(t, TL.dms[i], TL.dms[i] + .25)); if (k <= 0) return;
+      const y = PY + 160 + (7 - i) * 125;   // newest on top
+      ctx.save(); ctx.globalAlpha = 1 - zk; ctx.translate(PX + 30, y); ctx.scale(1, k);
+      const ag = ctx.createLinearGradient(0, 0, 90, 0); IG.forEach((c, j) => ag.addColorStop(j / 2, c)); ctx.beginPath(); ctx.arc(50, 50, 42, 0, 7); ctx.fillStyle = ag; ctx.fill();
+      ctx.font = `800 30px ${FONT}`; ctx.fillStyle = '#111'; ctx.textAlign = 'left'; ctx.fillText(who, 115, 32);
+      const b = t >= TL.bot[i], bk = t >= TL.bot[i] + .2;
+      ctx.font = `500 27px ${FONT}`; ctx.fillStyle = b ? '#2A7A4F' : '#444'; ctx.fillText(b ? `You: ${SLOT[i]} is open. Booked!` : msg, 115, 72);
+      if (bk) { const ck = eBack(seg(t, TL.bot[i] + .2, TL.bot[i] + .45)); ctx.save(); ctx.translate(PW - 110, 50); ctx.scale(ck, ck); rr(-58, -24, 116, 48, 24); ctx.fillStyle = C.mint; ctx.fill(); ctx.font = `900 22px ${FONT}`; ctx.fillStyle = '#06102A'; ctx.textAlign = 'center'; ctx.fillText('BOOKED', 0, 2); ctx.restore(); }
+      else { ctx.beginPath(); ctx.arc(PW - 70, 50, 12, 0, 7); ctx.fillStyle = '#3B82F6'; ctx.fill(); }
+      ctx.restore();
+    });
+  }
+  // zoomed thread: gel fill booked
+  if (zk > 0) {
+    ctx.save(); ctx.globalAlpha = zk;
+    ctx.font = `800 34px ${FONT}`; ctx.fillStyle = '#111'; ctx.textAlign = 'left'; ctx.fillText('tina.b', PX + 40, PY + 180);
+    const bub = (x, y, w, lines, fill, col) => { rr(x, y, w, lines.length * 46 + 34, 30); ctx.fillStyle = fill; ctx.fill(); ctx.font = `500 32px ${FONT}`; ctx.fillStyle = col; lines.forEach((l, j) => ctx.fillText(l, x + 26, y + 40 + j * 46)); };
+    bub(PX + 30, PY + 240, 520, ['Can I book a fill Sat?'], '#EFEFEF', '#111');
+    bub(PX + PW - 30 - 560, PY + 360, 560, ['Saturday 2:00 PM is open.', 'Want it? Reply YES'], '#7B5CFF', '#fff');
+    bub(PX + 30, PY + 540, 200, ['YES!'], '#EFEFEF', '#111');
+    const ck = eBack(seg(t, TL.zoom + .4, TL.zoom + .8)); if (ck > 0) { ctx.save(); ctx.translate(PX + PW / 2, PY + 820); ctx.scale(ck, ck); rr(-320, -110, 640, 220, 36); ctx.fillStyle = '#F2FFF7'; ctx.fill(); ctx.strokeStyle = C.mint; ctx.lineWidth = 5; ctx.stroke(); ctx.textAlign = 'center'; ctx.font = `900 46px ${FONT}`; ctx.fillStyle = '#1E8A50'; ctx.fillText('BOOKED ✓', 0, -40); ctx.font = `700 36px ${FONT}`; ctx.fillStyle = '#1B1B2E'; ctx.fillText('Gel fill · Sat 2:00 PM', 0, 30); ctx.restore(); }
+    ctx.restore();
+  }
+  ctx.restore(); ctx.restore();
+}
+
+function lightsOut(t, dim) {
+  if (dim <= 0) return;
+  ctx.fillStyle = `rgba(4,2,10,${.82 * dim})`; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.globalAlpha = dim; ctx.fillStyle = '#FFE9A8'; ctx.beginPath(); ctx.arc(W / 2, 760, 120, 0, 7); ctx.fill(); ctx.fillStyle = '#04020A'; ctx.beginPath(); ctx.arc(W / 2 + 55, 720, 110, 0, 7); ctx.fill();
+  ctx.font = `900 70px ${FONT}`; ctx.fillStyle = '#C9B8FF'; ctx.textAlign = 'center';
+  for (let i = 0; i < 3; i++) { const p = ((t * .5 + i / 3) % 1); ctx.globalAlpha = dim * (1 - p); ctx.fillText('z', W / 2 + 140 + p * 120, 620 - p * 220); }
+  ctx.globalAlpha = dim; ctx.font = `800 46px ${FONT}`; ctx.fillStyle = '#fff'; ctx.fillText('Phone down. Bot on.', W / 2, 1000); ctx.restore();
+}
+
+function calendar(t) {
+  const k = eOut(seg(t, TL.cal, TL.cal + .5)); if (k <= 0) return;
+  ctx.save(); ctx.globalAlpha = k; ctx.translate(0, (1 - k) * 80);
+  ctx.font = `900 54px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('Booked while you slept', W / 2, 400);
+  const days = ['Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  rr(90, 470, 900, 940, 40); ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.fill();
+  days.forEach((d, i) => { ctx.font = `800 32px ${FONT}`; ctx.fillStyle = '#C9B8FF'; ctx.fillText(d, 175 + i * 146, 530); ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(102 + i * 146, 560); ctx.lineTo(102 + i * 146, 1390); ctx.stroke(); });
+  const fills = [[4, 0], [3, 2], [4, 3], [5, 1], [0, 4]];  // [day, row]
+  fills.forEach(([d, r], i) => { const fk = eBack(seg(t, TL.slots[i], TL.slots[i] + .3)); if (fk <= 0) return; ctx.save(); ctx.translate(175 + d * 146, 640 + r * 150); ctx.scale(fk, fk); rr(-62, -55, 124, 110, 18); const g = ctx.createLinearGradient(-62, 0, 62, 0); g.addColorStop(0, '#FF7AC6'); g.addColorStop(1, '#8B6CFF'); ctx.fillStyle = g; ctx.fill(); ctx.font = `900 24px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText('BOOKED', 0, 2); ctx.restore(); });
+  ctx.restore();
+}
+
+function render(t) {
+  let flash = 0;
+  if (t < TL.logo) {
+    const dim = room(t); phone(t); lightsOut(t, dim); calendar(t);
+    if (t > TL.logo - .35) { ctx.fillStyle = `rgba(0,0,0,${seg(t, TL.logo - .35, TL.logo)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    logoEnding(t, TL.logo, { cy: 600, cta: 'DM us “BOOK” to see how  →', footer: 'DMs booked while you sleep. You stay in control.' });
+    flash = .6 * (1 - seg(t, TL.logo, TL.logo + .4));
+  }
+  captions(t, { y: t => t < TL.logo ? 1700 : 1580 });
+  post(t, flash, .3);
+}
+FP.init(render);
+</script></body></html>

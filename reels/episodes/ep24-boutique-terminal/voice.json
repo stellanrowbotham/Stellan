@@ -1,0 +1,11 @@
+{
+  "duck_db": -11,
+  "pa_chime": [25.9],
+  "lines": [
+    {"file": "vo/01.mp3", "at": 0.5, "who": "customer", "text": "Where is my order? I bought the green sweater on Monday!"},
+    {"file": "vo/02.mp3", "at": 5.4, "who": "terminal", "text": "Query received. Order shipped Tuesday. Arriving Thursday. Tracking link sent."},
+    {"file": "vo/03.mp3", "at": 13.2, "who": "customer", "text": "Oh. That was fast. Okay... can I return the blue one?"},
+    {"file": "vo/04.mp3", "at": 18.4, "who": "terminal", "text": "Return approved. Label sent to your email. Drop it at any post office."},
+    {"file": "vo/05.mp3", "at": 26.4, "who": "pilot", "text": "This is your FlowPilot speaking. Order questions, answered in seconds. Vote in the poll in the caption. You're still the captain."}
+  ]
+}
