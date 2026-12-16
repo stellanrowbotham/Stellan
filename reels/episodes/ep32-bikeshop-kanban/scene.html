@@ -1,0 +1,115 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/lib.js"></script>
+<script>
+// ep32 · Bike shop · Repair-ready text + pickup bot · F14 Kanban board · bike's inner monologue · poll in caption
+WHO.bike = ['THE BLUE BIKE', '#5AB8FF'];
+WHO.customer = ['THE CUSTOMER', '#FFB547'];
+let added = false;
+function addTextCaptions() { // second half has no voice: text-only captions, chunked like voice.py
+  if (added) return; added = true; TL.captions = TL.captions || [];
+  TL.text.forEach(([a, b, who, txt]) => {
+    const w = txt.split(' '), n = Math.max(1, Math.ceil(w.length / 4)), d = (b - a) / n;
+    for (let i = 0; i < n; i++) TL.captions.push({ t0: a + i * d, t1: a + (i + 1) * d - .05, text: w.slice(i * 4, i * 4 + 4).join(' '), who });
+  });
+}
+const COLS = [['DROPPED OFF', '#8A8FA8'], ['IN REPAIR', '#FFB547'], ['READY', '#3BD188']];
+const OTHERS = [[0, 0, 'Red road bike', 'Tune-up'], [0, 2, 'Kids’ BMX', 'Flat tire'], [1, 0, 'Cargo bike', 'Brakes'], [2, 0, 'Gravel bike', 'Chain']];
+const CW = 320, CX = [40, 380, 720], TOP = 300;
+function bikeIcon(x, y, s, col) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s / 100, s / 100); ctx.strokeStyle = col; ctx.lineWidth = 7; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(-30, 10, 22, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(32, 10, 22, 0, 7); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-30, 10); ctx.lineTo(-6, -18); ctx.lineTo(22, -18); ctx.lineTo(32, 10); ctx.moveTo(-6, -18); ctx.lineTo(2, 10); ctx.lineTo(22, -18); ctx.moveTo(-10, -26); ctx.lineTo(2, -26); ctx.moveTo(22, -18); ctx.lineTo(18, -30); ctx.lineTo(28, -30); ctx.stroke();
+  ctx.restore();
+}
+function card(x, y, title, job, col, hi, t) {
+  rr(x, y, CW - 40, 150, 20); ctx.fillStyle = hi ? '#EAF5FF' : '#fff'; ctx.fill();
+  if (hi) { ctx.strokeStyle = '#2F8CFF'; ctx.lineWidth = 6; ctx.stroke(); }
+  bikeIcon(x + 48, y + 75, 58, col);
+  ctx.font = `800 25px ${FONT}`; ctx.fillStyle = '#1D2233'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(title, x + 92, y + 55); ctx.font = `600 22px ${FONT}`; ctx.fillStyle = '#6B7088'; ctx.fillText(job, x + 92, y + 92);
+}
+function colOf(t) { return t < TL.repair ? 0 : t < TL.ready ? 1 : 2; }
+function bg(t) {
+  ctx.fillStyle = '#20263A'; ctx.fillRect(0, 0, W, H);
+  // pegboard dots
+  ctx.fillStyle = 'rgba(255,255,255,.05)'; for (let x = 30; x < W; x += 60) for (let y = 30; y < H; y += 60) { ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill(); }
+  const b = ctx.createLinearGradient(0, 1560, 0, H); b.addColorStop(0, 'rgba(0,0,0,0)'); b.addColorStop(.3, 'rgba(0,0,0,.85)'); ctx.fillStyle = b; ctx.fillRect(0, 1560, W, H - 1560);
+}
+function board(t) {
+  ctx.font = `900 46px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🔧 Repair board', W / 2, 200);
+  COLS.forEach(([n, c], i) => {
+    rr(CX[i], TOP, CW, 640, 26); ctx.fillStyle = 'rgba(255,255,255,.07)'; ctx.fill();
+    rr(CX[i], TOP, CW, 70, 26); ctx.fillStyle = c; ctx.fill(); ctx.fillRect(CX[i], TOP + 40, CW, 30);
+    ctx.font = `900 28px ${FONT}`; ctx.fillStyle = '#14182A'; ctx.fillText(n, CX[i] + CW / 2, TOP + 36);
+  });
+  OTHERS.forEach(([c, r, a, b]) => card(CX[c] + 20, TOP + 95 + r * 175, a, b, '#8A8FA8', false, t));
+  // the blue bike card, sliding between columns
+  const moves = [[TL.repair - .3, TL.repair + .4, 0, 1], [TL.ready - .3, TL.ready + .4, 1, 2]];
+  let x = CX[0] + 20, y = TOP + 95 + 175, lift = 0;
+  for (const [a, b, f, to] of moves) if (t >= a) { const k = eIO(seg(t, a, b)); x = lerp(CX[f] + 20, CX[to] + 20, k); lift = Math.sin(k * Math.PI) * 40; }
+  const wob = t < TL.pilot ? Math.sin(t * 2) * 2 : 0;
+  ctx.save(); ctx.translate(0, -lift + wob); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = lift; card(x, y, 'Blue bike #4', 'Gears + brakes', '#2F8CFF', true, t); ctx.restore();
+  // the bike "speaking" indicator
+  const speaking = TL.captions && TL.captions.some(c => c.who === 'bike' && t >= c.t0 && t <= c.t1);
+  if (speaking) { ctx.save(); ctx.globalAlpha = .6 + .4 * Math.sin(t * 10); ctx.fillStyle = '#5AB8FF'; ctx.beginPath(); ctx.arc(x + CW - 60, y + 20, 12, 0, 7); ctx.fill(); ctx.restore(); }
+}
+function calls(t) {
+  const n = TL.calls.filter(c => t >= c).length; if (!n || t > TL.pilot) return;
+  const a = 1 - seg(t, TL.pilot - .5, TL.pilot);
+  ctx.save(); ctx.globalAlpha = a;
+  // stacked phone call cards
+  for (let i = 0; i < n; i++) {
+    const k = eBack(seg(t, TL.calls[i], TL.calls[i] + .3)), y = 1170 + (i % 4) * 26, x = 120 + i * 95;
+    ctx.save(); ctx.translate(x + 60, y + 50); ctx.rotate((i - 3) * .05); ctx.scale(k, k);
+    rr(-70, -50, 140, 100, 18); ctx.fillStyle = '#FFB547'; ctx.fill(); ctx.font = `48px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('📞', 0, 2); ctx.restore();
+  }
+  ctx.font = `900 64px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.fillText('“Is my bike ready?”', W / 2, 1390);
+  const c = eBack(seg(t, TL.calls[n - 1], TL.calls[n - 1] + .25));
+  ctx.save(); ctx.translate(W / 2, 1480); ctx.scale(c, c); ctx.font = `900 80px ${FONT}`; ctx.fillStyle = '#FFB547'; ctx.fillText(`× ${n}`, 0, 0); ctx.restore();
+  // mechanic stops & checks: greasy hand-wipe meter
+  if (t >= TL.check && t < TL.pilot) {
+    const k = seg(t, TL.check, TL.check + .4); ctx.globalAlpha = a * k;
+    rr(240, 1040, 600, 60, 30); ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fill(); ctx.font = `800 30px ${FONT}`; ctx.fillStyle = '#fff'; ctx.fillText('🔧 work paused to check the board…', W / 2, 1071);
+  }
+  ctx.restore();
+}
+function texts(t) {
+  if (t < TL.pilot - .2) return;
+  const a = seg(t, TL.pilot - .2, TL.pilot + .3);
+  ctx.save(); ctx.globalAlpha = a;
+  // phone with automatic texts
+  rr(170, 1110, 740, 450, 40); ctx.fillStyle = '#0F1322'; ctx.fill(); ctx.strokeStyle = '#3A4260'; ctx.lineWidth = 5; ctx.stroke();
+  ctx.font = `800 26px ${FONT}`; ctx.fillStyle = '#8A93B8'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('💬 Bike shop · automatic update', 210, 1155);
+  if (t < TL.repair + .3) { ctx.font = `700 36px ${FONT}`; ctx.fillStyle = '#C9D0EA'; ctx.textAlign = 'center'; ctx.fillText('Board ⟶ texts, connected ✓', W / 2, 1340); }
+  const msgs = [[TL.repair + .35, 'Your blue bike is in repair now. We’ll text you when it’s ready. 🔧'], [TL.ready + .35, 'Good news: your bike is READY! 🚲 Pickup today until 6 PM.']];
+  let y = 1195;
+  msgs.forEach(([t0, m]) => {
+    if (t < t0) return; const k = seg(t, t0, t0 + .3); ctx.save(); ctx.globalAlpha *= k;
+    ctx.font = `600 30px ${FONT}`; const ls = wrapText(m, 600), h = 24 + ls.length * 40;
+    rr(210, y + 20 * (1 - k), 660, h, 24); ctx.fillStyle = '#fff'; ctx.fill(); ctx.fillStyle = '#14182A'; ctx.textAlign = 'left';
+    ls.forEach((l, i) => ctx.fillText(l, 236, y + 32 + i * 40 + 20 * (1 - k))); ctx.restore(); y += h + 16;
+  });
+  if (t >= TL.customer) {
+    const k = seg(t, TL.customer, TL.customer + .3); ctx.save(); ctx.globalAlpha *= k;
+    rr(630, y, 240, 64, 32); ctx.fillStyle = '#3BD188'; ctx.fill(); ctx.font = `800 30px ${FONT}`; ctx.fillStyle = '#0F1322'; ctx.textAlign = 'center'; ctx.fillText('On my way! 👍', 750, y + 33); ctx.restore();
+  }
+  ctx.restore();
+  if (t >= TL.ready + .2) confetti(t, TL.ready + .2, CX[2] + CW / 2, TOP + 300, 50, 7);
+}
+function render(t) {
+  addTextCaptions();
+  let flash = 0;
+  if (t < TL.logo) {
+    bg(t); board(t); calls(t); texts(t);
+    if (t > TL.logo - .35) { ctx.fillStyle = `rgba(0,0,0,${seg(t, TL.logo - .35, TL.logo)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    logoEnding(t, TL.logo, { cy: 600, cta: 'Texts or calls? Vote below ↓', footer: 'Repair updates on autopilot. You stay in control.' });
+    flash = .6 * (1 - seg(t, TL.logo, TL.logo + .4));
+  }
+  captions(t, { y: t => t < TL.logo ? 1730 : 1580 });
+  post(t, flash, .3);
+}
+FP.init(render);
+</script></body></html>

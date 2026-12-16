@@ -205,3 +205,10 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - Instagram reconcile skipped (Composio read needs approval); estimate one post per Toronto day since ep03 on 2026-11-18, so ep04–ep29 are out and ep30, ep31 are ready.
 - ⚠️ Blocked: ElevenLabs quota used up (13 of 40,000 credits left). 3 of 7 voice lines for ep32 bike shop were made and saved in `reels/episodes/ep32-bikeshop-kanban/` with a TODO for the rest.
 - → Ready ≈ 2 (estimated), enough for Dec 15 and Dec 16 posts. Stellan needs to top up or upgrade ElevenLabs credits so the next run can finish ep32.
+
+## [2026-12-15] edit | Reel producer run (agent run, 7:37 PM)
+- Instagram reconcile skipped (Composio read needs approval); estimate one post per Toronto day since ep03 on 2026-11-18, so ep04–ep30 are out and ep31 was the only ready reel.
+- ⚠️ ElevenLabs still out of credits (13 left; a 24-credit line failed, no charge). Following the playbook's fallback, ep32 uses the 3 voice lines made yesterday and on-screen text captions with a fuller music bed for the rest.
+- + `reels/episodes/ep32-bikeshop-kanban/`: repair board (Dropped off · In repair · Ready), "Is my bike ready?" ×7, the board connected to automatic texts; poll in caption (A texts / B calls). 43 s.
+- ~ `reels/queue.json` (ep32 ready), `reels/calendar.md` row 32 ready.
+- → Ready ≈ 2 (estimated). Stellan needs to top up ElevenLabs; the ElevenLabs connector also needs reconnecting with account-usage permission.

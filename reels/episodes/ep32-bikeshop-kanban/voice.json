@@ -1,0 +1,8 @@
+{
+  "duck_db": -11,
+  "lines": [
+    {"file": "vo/01.mp3", "at": 0.4, "who": "bike", "text": "Hi. I'm the blue bike on hook number four. And all week, I've heard one question."},
+    {"file": "vo/02.mp3", "at": 7.4, "who": "customer", "text": "Is my bike ready? Is my bike ready? Hello? Is my bike ready?"},
+    {"file": "vo/03.mp3", "at": 13.7, "who": "bike", "text": "Every call, the mechanic stops, wipes their hands, and checks the board. I'm still in \"dropped off.\""}
+  ]
+}

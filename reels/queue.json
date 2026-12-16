@@ -252,6 +252,14 @@
       "status": "ready",
       "made": "2026-12-13",
       "caption": "Level 1: book a lesson. Level 2: rebook it. Final level: show up early. 🚗🎮\n\nFor driving schools: a booking bot that sends open lesson times, rebooks when plans change, and texts a test-day reminder the night before with everything to bring. Your instructors just teach.\n\nComment \"DRIVE\" and I'll show you how it works. You're still the captain. ✈️\n\n#drivingschool #drivinglessons #smallbusiness #automation #AIautomation #bookingsystem #flowpilot"
+    },
+    {
+      "id": "ep32-bikeshop-kanban",
+      "video": "reels/out/ep32-bikeshop-kanban.mp4",
+      "thumb_ms": 31500,
+      "status": "ready",
+      "made": "2026-12-15",
+      "caption": "\"Is my bike ready?\" × 7 📞🚲\n\nBike shops: every call means a mechanic stops, wipes their hands and checks the board. So we connected the repair board to texts. When a bike moves to In repair or Ready, the customer gets an update automatically, with pickup hours.\n\nQuick poll 👇\nA) Text updates\nB) Phone calls\nWhich would your customers pick? Comment A or B.\n\nYou're still the captain. ✈️\n\n#bikeshop #bicyclerepair #smallbusiness #automation #AIautomation #customerservice #flowpilot"
     }
   ],
   "reserve": [
