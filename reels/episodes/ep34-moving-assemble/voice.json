@@ -1,0 +1,13 @@
+{
+  "duck_db": -11,
+  "pa_chime": [33.2],
+  "lines": [
+    {"file": "vo/01.mp3", "at": 0.2, "who": "host", "text": "A moving quote... in three photos? Watch this!"},
+    {"file": "vo/02.mp3", "at": 4.2, "who": "customer", "text": "We're moving next month. Can I get a quote without a home visit?"},
+    {"file": "vo/03.mp3", "at": 8.5, "who": "pilot", "text": "The quote bot asks for three photos. Living room, bedroom, kitchen."},
+    {"file": "vo/04.mp3", "at": 13.6, "who": "host", "text": "Photo one! Couch, table, bookshelf. Photo two! Bed and dresser. Photo three! Boxes. So. Many. Boxes."},
+    {"file": "vo/05.mp3", "at": 23.4, "who": "pilot", "text": "It lists the items, suggests a truck size, and sends your team an estimate to review."},
+    {"file": "vo/06.mp3", "at": 28.9, "who": "customer", "text": "Wait, that's it? I'm still in my pajamas!"},
+    {"file": "vo/07.mp3", "at": 33.6, "who": "pilot", "text": "This is your FlowPilot speaking. DM the word MOVE, and I'll show you how it works. You're still the captain."}
+  ]
+}

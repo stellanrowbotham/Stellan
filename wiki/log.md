@@ -212,3 +212,11 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - + `reels/episodes/ep32-bikeshop-kanban/`: repair board (Dropped off · In repair · Ready), "Is my bike ready?" ×7, the board connected to automatic texts; poll in caption (A texts / B calls). 43 s.
 - ~ `reels/queue.json` (ep32 ready), `reels/calendar.md` row 32 ready.
 - → Ready ≈ 2 (estimated). Stellan needs to top up ElevenLabs; the ElevenLabs connector also needs reconnecting with account-usage permission.
+
+## [2026-12-17] edit | Reel producer run (agent run, 7:37 PM)
+- Instagram reconcile skipped (Composio read needs approval); estimate one post per Toronto day since ep03 on 2026-11-18, so ep04–ep31 are out and ep32 was the only ready reel.
+- ElevenLabs credits are back (a test line worked); `account_get_usage` still needs the connector reconnected.
+- + `reels/episodes/ep33-musicteacher-comic/`: comic panels with the Count Tick-Tock metronome villain; the makeup bot offers three slots and books one. 8 voice lines (Ian, Cedric, Laura, Pilot). 43.6 s. CTA "Save this post".
+- + `reels/episodes/ep34-moving-assemble/`: blueprint assembly bay; a robot builds a truck as items are listed from 3 photos, then a draft estimate goes to the team for review. 7 voice lines (Harry, Melissa, Pilot). 41.4 s. CTA DM "MOVE".
+- ~ `reels/queue.json` (ep33, ep34 ready), `reels/calendar.md` rows 33–34 ready.
+- → Ready ≈ 3 (estimated: ep32, ep33, ep34).

@@ -1,0 +1,189 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/lib.js"></script>
+<script>
+// ep34 · Moving company · Quote intake + inventory photo bot · F7 Robot assembles (a truck, on a blueprint) · DM "MOVE"
+WHO.host = ['THE HYPE GUY', '#FFB547'];
+WHO.customer = ['THE CUSTOMER', '#FF8FB1'];
+const BP = '#0D3566', LINE = 'rgba(160,210,255,.16)', INK = '#0A1B33', OR = '#FF8A2A';
+function wt(txt, x, y, w, lh) { wrapText(txt, w).forEach((l, i) => ctx.fillText(l, x, y + i * lh)); }
+function emoji(e, x, y, sz, a = 1) { ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = '#000'; ctx.font = `${sz}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e, x, y); ctx.restore(); }
+function bg(t) {
+  ctx.fillStyle = BP; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = LINE; ctx.lineWidth = 2;
+  for (let x = 0; x <= W; x += 54) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y <= H; y += 54) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(160,210,255,.07)'; ctx.lineWidth = 1;
+  for (let x = 0; x <= W; x += 13.5) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  const b = ctx.createLinearGradient(0, 1580, 0, H); b.addColorStop(0, 'rgba(0,0,0,0)'); b.addColorStop(.35, 'rgba(0,0,0,.7)'); ctx.fillStyle = b; ctx.fillRect(0, 1580, W, H - 1580);
+}
+function header(t) {
+  const a = seg(t, TL.hookout - .2, TL.hookout + .3); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.font = `900 54px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#fff'; ctx.fillText('MOVING QUOTE · 3 PHOTOS', W / 2, 130);
+  ctx.font = `700 26px ${FONT}`; ctx.fillStyle = 'rgba(190,225,255,.8)'; ctx.fillText('ASSEMBLY BAY · DRAWING NO. 34', W / 2, 185); ctx.restore();
+}
+function hook(t) {
+  if (t > TL.hookout + .3) return;
+  const out = seg(t, TL.hookout - .1, TL.hookout + .3);
+  ctx.save(); ctx.globalAlpha = 1 - out;
+  const k = eBack(seg(t, .05, .4));
+  ctx.save(); ctx.translate(W / 2, 760); ctx.scale(k, k); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `900 112px ${FONT}`; ctx.fillStyle = '#fff'; ctx.fillText('MOVING QUOTE', 0, -90);
+  ctx.font = `900 124px ${FONT}`; ctx.fillStyle = OR; ctx.fillText('IN 3 PHOTOS?', 0, 70); ctx.restore();
+  for (let i = 0; i < 3; i++) { const t0 = TL.flash[i + 1], kk = eBack(seg(t, t0, t0 + .25)); if (kk <= 0) continue;
+    ctx.save(); ctx.translate(250 + i * 290, 1130); ctx.rotate((i - 1) * .12); ctx.scale(kk, kk);
+    ctx.fillStyle = '#fff'; ctx.fillRect(-110, -120, 220, 250); ctx.fillStyle = '#9CC8F0'; ctx.fillRect(-90, -100, 180, 170);
+    emoji(['🛋️', '🛏️', '📦'][i], 0, -15, 110); ctx.restore(); }
+  ctx.restore();
+}
+// ---------- truck assembly ----------
+const TX = 540, TY = 760;
+function piece(t, i) { return eBack(seg(t, TL.pieces[i], TL.pieces[i] + .45)); }
+function truck(t) {
+  if (t < TL.pieces[0]) { // dashed outline blueprint ghost
+    ctx.save(); ctx.globalAlpha = seg(t, TL.hookout, TL.hookout + .5) * .7; ctx.setLineDash([14, 12]); ctx.strokeStyle = '#A8D4FF'; ctx.lineWidth = 4;
+    ctx.strokeRect(TX - 380, TY - 380, 520, 330); ctx.strokeRect(TX + 150, TY - 250, 220, 200); ctx.strokeRect(TX - 400, TY - 50, 790, 50);
+    ctx.setLineDash([]); ctx.font = `800 30px ${FONT}`; ctx.fillStyle = '#A8D4FF'; ctx.textAlign = 'center'; ctx.fillText('WAITING FOR PHOTOS…', TX - 120, TY - 210); ctx.restore();
+    return;
+  }
+  const bounce = t > TL.boxes[3] + .5 ? Math.abs(Math.sin(t * 6)) * 6 : 0;
+  ctx.save(); ctx.translate(0, -bounce);
+  const drop = (k) => -260 * (1 - Math.min(1, k));
+  // chassis
+  let k = piece(t, 0); if (k > 0) { ctx.save(); ctx.translate(0, drop(k)); ctx.globalAlpha = Math.min(1, k * 2);
+    rr(TX - 400, TY - 50, 790, 50, 10); ctx.fillStyle = '#2B3442'; ctx.fill(); rr(TX + 360, TY - 40, 40, 30, 6); ctx.fillStyle = '#C9D2DE'; ctx.fill(); ctx.restore(); }
+  // cargo box
+  k = piece(t, 3); if (k > 0) { ctx.save(); ctx.translate(0, drop(k)); ctx.globalAlpha = Math.min(1, k * 2);
+    rr(TX - 380, TY - 380, 520, 330, 14); ctx.fillStyle = '#F4F7FB'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#C3CEDD'; ctx.stroke();
+    for (let i = 1; i < 5; i++) { ctx.beginPath(); ctx.moveTo(TX - 380 + i * 104, TY - 370); ctx.lineTo(TX - 380 + i * 104, TY - 60); ctx.strokeStyle = '#E2E8F0'; ctx.lineWidth = 3; ctx.stroke(); }
+    ctx.restore(); }
+  // stripe + label
+  k = piece(t, 4); if (k > 0) { ctx.save(); ctx.globalAlpha = Math.min(1, k);
+    ctx.fillStyle = OR; ctx.fillRect(TX - 380, TY - 250, 520 * Math.min(1, k), 70);
+    ctx.font = `900 46px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('YOUR TRUCK', TX - 120, TY - 214); ctx.restore(); }
+  // cab
+  k = piece(t, 2); if (k > 0) { ctx.save(); ctx.translate(0, drop(k)); ctx.globalAlpha = Math.min(1, k * 2);
+    ctx.beginPath(); ctx.moveTo(TX + 150, TY - 50); ctx.lineTo(TX + 150, TY - 260); ctx.lineTo(TX + 290, TY - 260); ctx.lineTo(TX + 380, TY - 150); ctx.lineTo(TX + 385, TY - 50); ctx.closePath();
+    ctx.fillStyle = OR; ctx.fill(); ctx.beginPath(); ctx.moveTo(TX + 180, TY - 160); ctx.lineTo(TX + 180, TY - 235); ctx.lineTo(TX + 280, TY - 235); ctx.lineTo(TX + 340, TY - 160); ctx.closePath(); ctx.fillStyle = '#BFE6FF'; ctx.fill();
+    ctx.fillStyle = '#FFE58A'; ctx.fillRect(TX + 365, TY - 110, 18, 26); ctx.restore(); }
+  // wheels
+  k = piece(t, 1); if (k > 0) { for (const wx of [TX - 290, TX - 160, TX + 270]) { ctx.save(); ctx.translate(wx, TY + drop(k)); ctx.rotate(t * 3); ctx.globalAlpha = Math.min(1, k * 2);
+    ctx.beginPath(); ctx.arc(0, 0, 50, 0, 7); ctx.fillStyle = '#111823'; ctx.fill(); ctx.beginPath(); ctx.arc(0, 0, 22, 0, 7); ctx.fillStyle = '#C9D2DE'; ctx.fill();
+    ctx.fillStyle = '#111823'; ctx.fillRect(-3, -20, 6, 14); ctx.restore(); } }
+  ctx.restore();
+  // robot with arm to active piece
+  const rx = 130, ry = 330; robot(rx, ry + Math.sin(t * 3) * 6, 150, t, C.mint);
+  let act = -1; for (let i = 0; i < 5; i++) if (t >= TL.pieces[i] - .3 && t < TL.pieces[i] + .7) act = i;
+  if (act >= 0) { const tgt = [[TX, TY - 30], [TX - 160, TY], [TX + 260, TY - 160], [TX - 120, TY - 380], [TX - 120, TY - 215]][act];
+    ctx.save(); ctx.strokeStyle = '#7FE3C4'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(rx + 60, ry + 30);
+    ctx.quadraticCurveTo(rx + 160, ry - 120, tgt[0], tgt[1] - 30); ctx.stroke();
+    ctx.beginPath(); ctx.arc(tgt[0], tgt[1] - 30, 16, 0, 7); ctx.fillStyle = '#7FE3C4'; ctx.fill();
+    for (let s = 0; s < 6; s++) { const a = s * 1.05 + t * 9, r = 30 + 20 * ((t * 4 + s) % 1); ctx.fillStyle = '#FFE58A'; ctx.fillRect(tgt[0] + Math.cos(a) * r, tgt[1] - 30 + Math.sin(a) * r, 6, 6); }
+    ctx.restore(); }
+  const sk = eBack(seg(t, TL.truck, TL.truck + .4));
+  if (sk > 0) { ctx.save(); ctx.translate(TX, TY - 460); ctx.scale(sk, sk); rr(-260, -40, 520, 80, 40); ctx.fillStyle = OR; ctx.fill();
+    ctx.font = `900 38px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('16 FT TRUCK · SUGGESTED', 0, 3); ctx.restore(); }
+}
+// ---------- chat, photos, inventory ----------
+function bubble(x, y, w, txt, mine, a, fill) {
+  if (a <= 0) return 0; ctx.save(); ctx.globalAlpha *= clamp(a); ctx.font = `600 40px ${FONT}`;
+  const lines = wrapText(txt, w - 60), h = 36 + lines.length * 50, bx = mine ? W - 70 - w : x;
+  rr(bx, y, w, h, 30); ctx.fillStyle = fill || (mine ? '#FFD9B8' : '#fff'); ctx.fill();
+  ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; lines.forEach((l, i) => ctx.fillText(l, bx + 30, y + 44 + i * 50));
+  ctx.restore(); return h;
+}
+function chat(t) {
+  if (t < TL.c1 || t > TL.frames[0] + .3) return;
+  const a = 1 - seg(t, TL.frames[0] - .4, TL.frames[0]);
+  ctx.save(); ctx.globalAlpha = a; let y = 940;
+  y += bubble(70, y, 700, "We're moving next month 😅", 1, seg(t, TL.c1, TL.c1 + .3)) + 20;
+  y += bubble(70, y, 700, 'Can I get a quote without a home visit?', 1, seg(t, TL.c2, TL.c2 + .3)) + 20;
+  bubble(70, y, 760, '🤖 Easy! Send 3 photos: living room, bedroom, kitchen 📸', 0, seg(t, TL.bot, TL.bot + .3), '#B9F5E2');
+  ctx.restore();
+}
+const PH = [['🛋️', 'LIVING ROOM'], ['🛏️', 'BEDROOM'], ['📦', 'KITCHEN']];
+function photos(t) {
+  if (t < TL.frames[0] || t > TL.est + .3) return;
+  const out = seg(t, TL.est - .2, TL.est + .2);
+  ctx.save(); ctx.globalAlpha = 1 - out;
+  for (let i = 0; i < 3; i++) { const k = eBack(seg(t, TL.frames[i], TL.frames[i] + .35)); if (k <= 0) continue;
+    const x = 200 + i * 340, y = 1010, on = t >= TL.shots[i];
+    ctx.save(); ctx.translate(x, y); ctx.rotate((i - 1) * .05); ctx.scale(k, k);
+    ctx.fillStyle = on ? '#fff' : 'rgba(255,255,255,.1)'; ctx.fillRect(-140, -150, 280, 300);
+    if (!on) { ctx.setLineDash([12, 10]); ctx.strokeStyle = '#A8D4FF'; ctx.lineWidth = 4; ctx.strokeRect(-140, -150, 280, 300); ctx.setLineDash([]); emoji('📷', 0, -30, 80, .6); }
+    else { ctx.fillStyle = '#CFE6FA'; ctx.fillRect(-120, -130, 240, 200); emoji(PH[i][0], 0, -30, 130);
+      const f = 1 - seg(t, TL.shots[i], TL.shots[i] + .35); if (f > 0) { ctx.fillStyle = `rgba(255,255,255,${f})`; ctx.fillRect(-140, -150, 280, 300); } }
+    ctx.font = `800 28px ${FONT}`; ctx.fillStyle = on ? INK : '#A8D4FF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(PH[i][1], 0, 112);
+    ctx.restore(); }
+  inventory(t);
+  ctx.restore();
+}
+const ITEMS = [['🛋️', 'Couch'], ['🪑', 'Table'], ['📚', 'Bookshelf'], ['🛏️', 'Bed'], ['🗄️', 'Dresser'], ['📦', 'Boxes']];
+function inventory(t) {
+  const a = seg(t, TL.items[0] - .3, TL.items[0]); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha *= a;
+  rr(60, 1210, 960, 330, 30); ctx.fillStyle = 'rgba(5,20,45,.75)'; ctx.fill(); ctx.strokeStyle = '#A8D4FF'; ctx.lineWidth = 3; ctx.stroke();
+  ctx.font = `800 30px ${FONT}`; ctx.fillStyle = '#A8D4FF'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('INVENTORY (AUTO-LISTED)', 100, 1258);
+  const nb = [0, 4, 9, 14, 18][TL.boxes.filter(b => t >= b).length];
+  ITEMS.forEach(([e, n], i) => { const k = eBack(seg(t, TL.items[i], TL.items[i] + .3)); if (k <= 0) return;
+    const col = i < 3 ? 0 : 1, row = i % 3, x = 110 + col * 470, y = 1320 + row * 72;
+    ctx.save(); ctx.translate(x, y); ctx.scale(k, k); emoji(e, 0, 0, 46);
+    ctx.font = `700 40px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(i === 5 ? `${n} ×${nb}` : n, 44, 2); ctx.fillStyle = '#3BE8B0'; ctx.fillText('✓', 330, 2); ctx.restore(); });
+  if (t > TL.boxes[1]) { ctx.font = `600 24px ${FONT}`; ctx.fillStyle = 'rgba(190,225,255,.7)'; ctx.textAlign = 'right'; ctx.fillText('example', 990, 1258); }
+  ctx.restore();
+}
+function estimate(t) {
+  if (t < TL.est - .2 || t > TL.pj + .3) return;
+  const k = eOut(seg(t, TL.est - .2, TL.est + .3)), out = seg(t, TL.pj - .2, TL.pj + .2);
+  ctx.save(); ctx.globalAlpha = 1 - out; ctx.translate(0, (1 - k) * 700);
+  rr(80, 930, 920, 600, 36); ctx.fillStyle = '#fff'; ctx.fill(); ctx.fillStyle = OR; rr(80, 930, 920, 110, 36); ctx.fill(); ctx.fillRect(80, 990, 920, 50);
+  ctx.font = `900 50px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('📝 ESTIMATE DRAFT', 120, 986);
+  const R = [[TL.est + .3, 'Items listed from 3 photos', '✓'], [TL.truck, 'Truck size: 16 ft (suggested)', '✓'], [TL.sent, 'Sent to your team to review', '✓'], [TL.sent + .8, 'Customer gets it after you OK it', '🔒']];
+  R.forEach(([t0, txt, ic], i) => { const kk = seg(t, t0, t0 + .3); if (kk <= 0) return; ctx.save(); ctx.globalAlpha *= kk; const y = 1110 + i * 100;
+    ctx.font = `700 40px ${FONT}`; ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.fillText(txt, 130 + (1 - kk) * 30, y);
+    if (ic === '✓') { ctx.beginPath(); ctx.arc(940, y, 28, 0, 7); ctx.fillStyle = '#3BE8B0'; ctx.fill(); icon('check', 940, y, 34, INK); } else emoji(ic, 940, y, 44);
+    ctx.strokeStyle = '#E6ECF3'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(130, y + 50); ctx.lineTo(970, y + 50); ctx.stroke(); ctx.restore(); });
+  ctx.restore();
+}
+function pajamas(t) {
+  if (t < TL.pj - .2) return;
+  const a = seg(t, TL.pj - .2, TL.pj + .2);
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.fillStyle = '#FFE3EC'; ctx.fillRect(0, 240, W, 1330);
+  for (let i = 0; i < 12; i++) { ctx.fillStyle = 'rgba(255,143,177,.18)'; ctx.beginPath(); ctx.arc((i * 211) % W, 300 + (i * 397) % 1200, 40 + (i % 3) * 30, 0, 7); ctx.fill(); }
+  // person in striped pajamas
+  const cx = 540, cy = 980, lb = Math.sin(t * 9) * 6;
+  ctx.save(); ctx.beginPath(); rr(cx - 150, cy - 120, 300, 420, 90); ctx.clip();
+  for (let i = 0; i < 14; i++) { ctx.fillStyle = i % 2 ? '#7EB6FF' : '#DDEBFF'; ctx.fillRect(cx - 150 + i * 22, cy - 120, 22, 420); } ctx.restore();
+  ctx.beginPath(); ctx.arc(cx, cy - 210 + lb, 110, 0, 7); ctx.fillStyle = '#F2C9A0'; ctx.fill();
+  ctx.fillStyle = '#5A3A22'; ctx.beginPath(); ctx.arc(cx, cy - 240 + lb, 116, Math.PI * 1.05, Math.PI * 1.95); ctx.fill();
+  ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.lineCap = 'round';
+  for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(cx + s * 40, cy - 215 + lb, 14, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(cx, cy - 175 + lb, 42, .1 * Math.PI, .9 * Math.PI); ctx.fillStyle = INK; ctx.fill();
+  emoji('☕', cx - 210, cy + 40, 110); emoji('📱', cx + 210, cy + 20, 120);
+  emoji('🥿', cx - 60, cy + 340, 70); emoji('🥿', cx + 60, cy + 340, 70);
+  const k = eBack(seg(t, TL.pj + 1.4, TL.pj + 1.8));
+  if (k > 0) { ctx.save(); ctx.translate(W / 2, 480); ctx.rotate(-.05); ctx.scale(k, k); rr(-330, -60, 660, 120, 60); ctx.fillStyle = '#3BE8B0'; ctx.fill();
+    ctx.font = `900 48px ${FONT}`; ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('✓ No home visit needed', 0, 3); ctx.restore(); }
+  ctx.restore();
+}
+function render(t) {
+  let flash = 0;
+  if (t < TL.logo) {
+    bg(t); header(t); hook(t);
+    if (t > TL.hookout - .2) { ctx.save(); ctx.globalAlpha = seg(t, TL.hookout - .2, TL.hookout + .3); truck(t); ctx.restore(); }
+    chat(t); photos(t); estimate(t); pajamas(t);
+    if (TL.flash.some(f => t >= f && t < f + .12)) flash = .35;
+    if (t > TL.logo - .35) { ctx.fillStyle = `rgba(0,0,0,${seg(t, TL.logo - .35, TL.logo)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    logoEnding(t, TL.logo, { cy: 600, cta: 'DM “MOVE”  →', footer: 'Quotes on autopilot. You stay in control.' });
+    flash = .6 * (1 - seg(t, TL.logo, TL.logo + .4));
+  }
+  captions(t, { y: t => t < TL.logo ? 1725 : 1580 });
+  post(t, flash, .15);
+}
+FP.init(render);
+</script></body></html>
