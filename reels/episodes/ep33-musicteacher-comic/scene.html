@@ -1,0 +1,221 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/lib.js"></script>
+<script>
+// ep33 · Music teacher · Missed-lesson makeup scheduler · F16 Comic panels (metronome villain) · CTA "Save this post"
+WHO.narrator = ['NARRATOR', '#FFD23F'];
+WHO.villain = ['COUNT TICK-TOCK', '#C9A2FF'];
+WHO.parent = ['THE PARENT', '#FF8FB1'];
+const INK = '#141018', PAPER = '#F6EBD2';
+const PX = 60, PY = 250, PW = 960, PH = 1250;
+const LABEL = ['PANEL 1', 'PANEL 2', 'PANEL 2 (CONT.)', 'PANEL 3', 'PANEL 4', 'PANEL 5', 'FINAL PANEL'];
+function wt(txt, x, y, w, lh) { wrapText(txt, w).forEach((l, i) => ctx.fillText(l, x, y + i * lh)); }
+function halftone(col, dot, bgc, t, step = 34) {
+  ctx.fillStyle = bgc; ctx.fillRect(0, 0, PW, PH); ctx.fillStyle = col;
+  for (let y = 0; y < PH + step; y += step) for (let x = ((y / step) % 2) * step / 2; x < PW + step; x += step) {
+    const r = dot * (.55 + .45 * Math.sin(x * .004 + y * .003 + t * .6)); ctx.beginPath(); ctx.arc(x, y, Math.max(1, r), 0, 7); ctx.fill();
+  }
+}
+function rays(cx, cy, n, c1, c2, rot) {
+  for (let i = 0; i < n; i++) { const a0 = rot + i * Math.PI * 2 / n, a1 = a0 + Math.PI / n; ctx.fillStyle = i % 2 ? c1 : c2;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a0) * 2000, cy + Math.sin(a0) * 2000); ctx.lineTo(cx + Math.cos(a1) * 2000, cy + Math.sin(a1) * 2000); ctx.closePath(); ctx.fill(); }
+}
+function burst(x, y, r, n, fill, txt, sz, k, rot = -.12) {
+  if (k <= 0) return; const s = eBack(clamp(k));
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+  ctx.beginPath(); for (let i = 0; i < n * 2; i++) { const a = i * Math.PI / n, rr2 = i % 2 ? r * .68 : r * (1 + .08 * Math.sin(i * 3)); ctx.lineTo(Math.cos(a) * rr2, Math.sin(a) * rr2 * .8); }
+  ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.stroke();
+  sfx(txt, 0, 0, sz, '#fff'); ctx.restore();
+}
+function sfx(txt, x, y, sz, col, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.font = `900 italic ${sz}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round'; ctx.lineWidth = sz * .2; ctx.strokeStyle = INK; ctx.strokeText(txt, 0, 0); ctx.fillStyle = col; ctx.fillText(txt, 0, 0); ctx.restore();
+}
+function stamp(txt, x, y, k, rot, col = '#E8323C') {
+  if (k <= 0) return; const s = lerp(2.2, 1, eOut(clamp(k * 1.4)));
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.globalAlpha = clamp(k * 2);
+  ctx.font = `900 72px ${FONT}`; const w = ctx.measureText(txt).width + 70;
+  rr(-w / 2, -58, w, 116, 14); ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = col; ctx.stroke();
+  ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 0, 4); ctx.restore();
+}
+function bubble(x, y, w, txt, mine, a, fill) {
+  if (a <= 0) return 0; ctx.save(); ctx.globalAlpha *= clamp(a); ctx.font = `600 36px ${FONT}`;
+  const lines = wrapText(txt, w - 56), h = 34 + lines.length * 46, bx = mine ? x + 520 - w : x;
+  rr(bx, y, w, h, 28); ctx.fillStyle = fill || (mine ? '#3BE8B0' : '#ECECF2'); ctx.fill();
+  ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; lines.forEach((l, i) => ctx.fillText(l, bx + 28, y + 40 + i * 46));
+  ctx.restore(); return h;
+}
+function phoneFrame(x, y, w, h, title) {
+  rr(x - 18, y - 18, w + 36, h + 36, 60); ctx.fillStyle = INK; ctx.fill();
+  rr(x, y, w, h, 44); ctx.fillStyle = '#fff'; ctx.fill();
+  rr(x, y, w, 110, 44); ctx.fillStyle = '#EEF0F8'; ctx.fill(); ctx.fillRect(x, y + 60, w, 50);
+  ctx.font = `800 34px ${FONT}`; ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(title, x + w / 2, y + 62);
+}
+// ---------- metronome villain ----------
+function metronome(cx, by, s, ang, t, broken = 0, mood = 1) {
+  ctx.save(); ctx.translate(cx, by); ctx.scale(s, s);
+  ctx.beginPath(); ctx.moveTo(-210, 0); ctx.lineTo(-110, -620); ctx.lineTo(110, -620); ctx.lineTo(210, 0); ctx.closePath();
+  ctx.fillStyle = '#6A2FD0'; ctx.fill(); ctx.lineWidth = 12; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-150, -40); ctx.lineTo(-85, -560); ctx.lineTo(85, -560); ctx.lineTo(150, -40); ctx.closePath(); ctx.fillStyle = '#F2E6FF'; ctx.fill(); ctx.lineWidth = 6; ctx.stroke();
+  for (let i = 1; i < 9; i++) { const y = -40 - i * 56, hw = lerp(150, 85, i / 10) * .5; ctx.beginPath(); ctx.moveTo(-hw * .4, y); ctx.lineTo(hw * .4, y); ctx.lineWidth = 4; ctx.stroke(); }
+  // pendulum
+  ctx.save(); ctx.translate(0, -90); ctx.rotate(ang);
+  if (broken) { ctx.translate(30 * broken, 60 * broken); ctx.rotate(1.2 * broken); }
+  ctx.fillStyle = INK; ctx.fillRect(-7, -500, 14, 500);
+  rr(-48, -380, 96, 70, 12); ctx.fillStyle = '#FFD23F'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.restore();
+  ctx.beginPath(); ctx.arc(0, -90, 18, 0, 7); ctx.fillStyle = INK; ctx.fill();
+  // face on the base
+  ctx.fillStyle = '#fff';
+  for (const sx of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sx * 70, -175, 34, 26, 0, 0, 7); ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.beginPath(); ctx.arc(sx * 70 + Math.sin(t * 3) * 6, -172, 12, 0, 7); ctx.fillStyle = INK; ctx.fill(); ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.moveTo(sx * 30, -205 + (mood > 0 ? 18 : -6)); ctx.lineTo(sx * 110, -215 + (mood > 0 ? -16 : 14)); ctx.lineWidth = 12; ctx.stroke(); }
+  ctx.beginPath(); if (mood > 0) { ctx.arc(0, -120, 50, .15 * Math.PI, .85 * Math.PI); } else { ctx.arc(0, -85, 40, 1.15 * Math.PI, 1.85 * Math.PI); }
+  ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke();
+  if (broken) { ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-40, -620); ctx.lineTo(-10, -480); ctx.lineTo(-60, -380); ctx.lineTo(-20, -260); ctx.moveTo(110, -400); ctx.lineTo(40, -330); ctx.lineTo(70, -250); ctx.stroke(); }
+  ctx.restore();
+}
+// ---------- panels (drawn in panel space 0..PW x 0..PH) ----------
+function P0(t) {
+  halftone('rgba(59,130,246,.22)', 9, '#BFE3FF', t);
+  // calendar
+  ctx.save(); ctx.translate(PW / 2, 500); ctx.rotate(-.04);
+  rr(-360, -300, 720, 560, 26); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.stroke();
+  rr(-360, -300, 720, 110, 26); ctx.fillStyle = '#E8323C'; ctx.fill(); ctx.fillRect(-360, -230, 720, 40); ctx.strokeRect(-360, -300, 720, 110);
+  ctx.font = `900 54px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('NEXT 2 WEEKS', -130, -245);
+  for (let i = 0; i < 14; i++) { const c = i % 7, r = Math.floor(i / 7), x = -300 + c * 100, y = -110 + r * 170;
+    ctx.font = `800 44px ${FONT}`; ctx.fillStyle = INK; ctx.fillText(`${i + 1}`, x, y); }
+  const k = seg(t, .9, 1.6); ctx.lineWidth = 9; ctx.strokeStyle = '#E8323C';
+  ctx.beginPath(); ctx.ellipse(300, 60, 62, 50, -.2, 0, Math.PI * 2 * k); ctx.stroke();
+  if (k > .5) { ctx.font = `900 30px ${FONT}`; ctx.fillStyle = '#E8323C'; ctx.fillText('RECITAL!', 250, 150); }
+  ctx.restore();
+  // piano keys
+  ctx.save(); ctx.translate(90, 880);
+  rr(-10, -20, 800, 300, 20); ctx.fillStyle = INK; ctx.fill();
+  for (let i = 0; i < 13; i++) { const down = Math.sin(t * 7 + i * 1.7) > .85 ? 8 : 0; ctx.fillStyle = '#fff'; ctx.fillRect(i * 60 + 4, down, 54, 250 - down); }
+  for (const i of [0, 1, 3, 4, 5, 7, 8, 10, 11]) { ctx.fillStyle = INK; ctx.fillRect(i * 60 + 42, 0, 36, 150); }
+  ctx.restore();
+  burst(735, 175, 180, 11, '#FFD23F', '2 WEEKS!', 64, seg(t, .05, .4), .1);
+}
+function P1(t) {
+  halftone('rgba(106,47,208,.28)', 10, '#2A1550', t);
+  const per = .625, ph = ((t - 4.2) / per), ang = .42 * Math.sin(ph * Math.PI);
+  metronome(PW / 2, 1150, 1.25, ang, t);
+  const tick = Math.floor(ph);
+  if (t > 4.3) sfx(tick % 2 ? 'TOCK!' : 'TICK!', tick % 2 ? 780 : 180, 240, 84, tick % 2 ? '#FF8FB1' : '#FFD23F', tick % 2 ? .15 : -.15);
+  stamp('LESSON MISSED', PW / 2, 470, seg(t, TL.missed, TL.missed + .4), -.12);
+  stamp('NO MAKEUP SLOT', PW / 2, 640, seg(t, TL.noslot, TL.noslot + .4), .08);
+}
+function P2(t) {
+  halftone('rgba(255,140,60,.28)', 9, '#FFD9B8', t);
+  ctx.font = `900 150px ${FONT}`; ctx.fillStyle = '#000'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🤒', 160, 200 + Math.sin(t * 4) * 8);
+  phoneFrame(200, 260, 560, 820, 'Parent · 8:02 AM');
+  bubble(230, 420, 470, "Hi! So sorry, she's sick today 🤒", 0, seg(t, 13.0, 13.3));
+  bubble(230, 560, 470, 'Can we reschedule her lesson?', 0, seg(t, 15.4, 15.7));
+  sfx('?!', 840, 330, 120, '#E8323C', .2);
+}
+function P3(t) {
+  ctx.fillStyle = '#FFD23F'; ctx.fillRect(0, 0, PW, PH); rays(PW / 2, 620, 18, '#FFE680', '#FF9F1C', t * .25);
+  const k = eBack(seg(t, TL.p[3] + .25, TL.p[3] + 1.0)), y = lerp(-300, 640, k);
+  // cape
+  ctx.save(); ctx.translate(PW / 2, y); ctx.beginPath(); ctx.moveTo(-90, -40); ctx.quadraticCurveTo(-230, 260 + Math.sin(t * 6) * 20, -160, 380); ctx.lineTo(160, 380); ctx.quadraticCurveTo(230, 260 - Math.sin(t * 6) * 20, 90, -40); ctx.closePath();
+  ctx.fillStyle = '#E8323C'; ctx.fill(); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore();
+  robot(PW / 2, y, 420, t, C.mint);
+  burst(PW / 2, 1080, 250, 12, '#E8323C', 'BAM!', 150, seg(t, TL.bam, TL.bam + .3), -.08);
+  ctx.font = `900 44px ${FONT}`; ctx.fillStyle = INK; ctx.textAlign = 'center'; if (t > TL.bam + .3) ctx.fillText('THE MAKEUP BOT', PW / 2, 120);
+}
+function P4(t) {
+  halftone('rgba(59,232,176,.30)', 9, '#D2FFF0', t);
+  phoneFrame(160, 140, 640, 1000, 'Studio bot 🤖');
+  let y = 290;
+  y += bubble(190, y, 540, 'Feel better soon! 💛 Makeup lesson times this week:', 0, seg(t, 21.3, 21.6)) + 22;
+  const S = ['Tue 4:30 PM', 'Thu 6:00 PM', 'Sat 10:00 AM'];
+  S.forEach((s, i) => { const t0 = TL.slots + i * .25, k = eBack(seg(t, t0, t0 + .3)); if (k <= 0) return;
+    const on = i === 2 && t >= TL.tap; ctx.save(); ctx.translate(480, y + 50 + i * 120); ctx.scale(k, k);
+    rr(-250, -48, 500, 96, 48); ctx.fillStyle = on ? '#3BE8B0' : '#fff'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = on ? INK : '#3B82F6'; ctx.stroke();
+    ctx.font = `800 40px ${FONT}`; ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText((on ? '✓ ' : '') + s, 0, 3); ctx.restore(); });
+  if (t >= TL.tap - .4 && t < TL.tap + .6) { const k = seg(t, TL.tap - .4, TL.tap); ctx.save(); ctx.globalAlpha = 1 - seg(t, TL.tap + .2, TL.tap + .6);
+    ctx.beginPath(); ctx.arc(lerp(760, 600, eOut(k)), lerp(y + 470, y + 300, eOut(k)), 38 + 20 * seg(t, TL.tap, TL.tap + .3), 0, 7); ctx.fillStyle = 'rgba(20,16,24,.35)'; ctx.fill(); ctx.restore(); }
+  y += 400;
+  bubble(190, y, 540, 'Booked ✓ Saturday 10:00 AM. See you then!', 0, seg(t, TL.booked, TL.booked + .3), '#3BE8B0');
+  burst(810, 1130, 130, 10, '#FFD23F', 'TAP!', 58, seg(t, TL.tap, TL.tap + .25), .15);
+}
+function P5(t) {
+  ctx.fillStyle = '#E8323C'; ctx.fillRect(0, 0, PW, PH); rays(PW / 2, 700, 16, '#FF6B6B', '#C81E2A', -t * .3);
+  const k = seg(t, TL.kapow, TL.kapow + .9);
+  ctx.save(); ctx.translate(PW / 2 + 80 * eIn(k), 0); ctx.rotate(.35 * eIn(k));
+  metronome(0, 1180 + 120 * eIn(k), 1.05, .1, t, eOut(k), -1); ctx.restore();
+  burst(PW / 2, 330, 300, 13, '#FFD23F', 'KAPOW!', 140, seg(t, TL.kapow, TL.kapow + .3), -.1);
+  for (let i = 0; i < 8; i++) { const a = i * .8 + 1, d = 200 + 500 * eOut(k); ctx.save(); ctx.globalAlpha = 1 - k; ctx.fillStyle = '#FFD23F';
+    ctx.translate(PW / 2 + Math.cos(a) * d, 760 + Math.sin(a) * d * .6); ctx.rotate(a * 3 + k * 4); ctx.fillRect(-18, -8, 36, 16); ctx.restore(); }
+}
+function P6(t) {
+  ctx.fillStyle = '#1A0F24'; ctx.fillRect(0, 0, PW, PH);
+  const g = ctx.createRadialGradient(PW / 2, 820, 40, PW / 2, 820, 520); g.addColorStop(0, 'rgba(255,240,190,.75)'); g.addColorStop(1, 'rgba(255,240,190,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(PW / 2 - 70, 0); ctx.lineTo(PW / 2 + 70, 0); ctx.lineTo(PW / 2 + 380, 1000); ctx.lineTo(PW / 2 - 380, 1000); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#5A3220'; ctx.fillRect(0, 1000, PW, PH - 1000);
+  // curtains
+  for (const s of [-1, 1]) { ctx.fillStyle = '#B3142A'; ctx.beginPath(); const x0 = s < 0 ? 0 : PW;
+    ctx.moveTo(x0, 0); ctx.lineTo(x0 + s * -260, 0); ctx.quadraticCurveTo(x0 + s * -150, 500, x0 + s * -200, 1000); ctx.lineTo(x0, 1000); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#7D0E1E'; ctx.lineWidth = 6; for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(x0 + s * -60 * i, 0); ctx.quadraticCurveTo(x0 + s * -40 * i, 500, x0 + s * -50 * i, 1000); ctx.stroke(); } }
+  ctx.fillStyle = '#B3142A'; ctx.fillRect(0, 0, PW, 70);
+  // grand piano + student
+  ctx.save(); ctx.translate(PW / 2 + 60, 900); ctx.fillStyle = INK;
+  ctx.beginPath(); ctx.moveTo(-220, 0); ctx.lineTo(160, 0); ctx.quadraticCurveTo(260, -10, 230, -120); ctx.quadraticCurveTo(120, -160, -220, -120); ctx.closePath(); ctx.fill();
+  ctx.fillRect(-200, 0, 20, 110); ctx.fillRect(150, 0, 20, 110); ctx.beginPath(); ctx.moveTo(-200, -120); ctx.lineTo(120, -330); ctx.lineTo(140, -300); ctx.lineTo(-150, -110); ctx.fill();
+  ctx.restore();
+  ctx.save(); ctx.translate(PW / 2 - 230, 860); const bob = Math.sin(t * 8) * 5;
+  ctx.fillStyle = '#3B82F6'; rr(-50, -110 + bob, 100, 150, 30); ctx.fill(); ctx.fillStyle = '#F2C9A0'; ctx.beginPath(); ctx.arc(0, -160 + bob, 46, 0, 7); ctx.fill();
+  ctx.fillStyle = '#4A2A18'; ctx.beginPath(); ctx.arc(0, -175 + bob, 48, Math.PI, 0); ctx.fill(); ctx.fillStyle = INK; ctx.fillRect(-30, 40, 60, 100); ctx.restore();
+  // floating notes
+  for (let i = 0; i < 9; i++) { const t0 = 30.3 + i * .55, k = (t - t0) / 3; if (k <= 0 || k >= 1) continue;
+    ctx.save(); ctx.globalAlpha = Math.sin(k * Math.PI); ctx.font = `900 ${70 + (i % 3) * 16}px ${FONT}`; ctx.fillStyle = ['#FFD23F', '#3BE8B0', '#FF8FB1'][i % 3]; ctx.textAlign = 'center';
+    ctx.fillText(i % 2 ? '♫' : '♪', PW / 2 + 60 + Math.sin(i * 2.1) * 260 + Math.sin(k * 6 + i) * 30, 700 - k * 560); ctx.restore(); }
+  const ck = eBack(seg(t, TL.madeup, TL.madeup + .4));
+  if (ck > 0) { ctx.save(); ctx.translate(PW / 2, 1120); ctx.scale(ck, ck); rr(-380, -60, 760, 120, 60); ctx.fillStyle = '#3BE8B0'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.font = `900 46px ${FONT}`; ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('✓ Every lesson made up', 0, 3); ctx.restore(); }
+  if (t > TL.notes) sfx('BRAVO!', PW / 2, 200, 110, '#FFD23F', -.06);
+}
+const PANELS = [P0, P1, P2, P3, P4, P5, P6];
+function drawPanel(i, t, dx, rot) {
+  ctx.save(); ctx.translate(PX + PW / 2 + dx, PY + PH / 2); ctx.rotate(rot); ctx.translate(-PW / 2, -PH / 2);
+  ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(18, 22, PW, PH);
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, PW, PH); ctx.clip(); PANELS[i](t); ctx.restore();
+  ctx.lineWidth = 14; ctx.strokeStyle = INK; ctx.strokeRect(0, 0, PW, PH);
+  // narration box
+  ctx.font = `900 40px ${FONT}`; const w = ctx.measureText(LABEL[i]).width + 50;
+  ctx.fillStyle = '#FFF3A8'; ctx.fillRect(-6, -6, w, 76); ctx.lineWidth = 8; ctx.strokeRect(-6, -6, w, 76);
+  ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(LABEL[i], 19, 34);
+  ctx.restore();
+}
+function page(t) {
+  ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(160,120,60,.10)'; for (let y = 0; y < H; y += 26) for (let x = (y / 26 % 2) * 13; x < W; x += 26) { ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill(); }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `800 30px ${FONT}`; ctx.fillStyle = '#8A6A3A'; ctx.fillText('FLOWPILOT COMICS · ISSUE #33', W / 2, 92);
+  sfx('THE MAKEUP LESSON', W / 2, 165, 84, '#E8323C');
+  // panel progress dots
+  let cur = 0; for (let i = 0; i < 7; i++) if (t >= TL.p[i]) cur = i;
+  if (TL.captions && TL.captions.find(c => t >= c.t0 && t < c.t1 + .1)) { rr(40, 1605, W - 80, 180, 40); ctx.fillStyle = 'rgba(20,16,24,.88)'; ctx.fill(); }
+  for (let i = 0; i < 7; i++) { ctx.beginPath(); ctx.arc(W / 2 - 180 + i * 60, 1555, 13, 0, 7); ctx.fillStyle = i <= cur ? INK : 'rgba(20,16,24,.18)'; ctx.fill(); }
+}
+function render(t) {
+  let flash = 0;
+  if (t < TL.logo) {
+    page(t);
+    let cur = 0; for (let i = 0; i < 7; i++) if (t >= TL.p[i]) cur = i;
+    const k = cur ? eOut(seg(t, TL.p[cur], TL.p[cur] + .4)) : 1;
+    if (cur && k < 1) drawPanel(cur - 1, t, -300 * k, -.04 * k);
+    drawPanel(cur, t, (1 - k) * 1150, (1 - k) * .12 + (cur % 2 ? .006 : -.006));
+    if (t > TL.notes) confetti(t, TL.notes, W / 2, 700, 90, 33);
+    if (t > TL.logo - .35) { ctx.fillStyle = `rgba(0,0,0,${seg(t, TL.logo - .35, TL.logo)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    logoEnding(t, TL.logo, { cy: 600, cta: 'Save this post 🔖', footer: 'Makeup lessons on autopilot. You stay in control.' });
+    flash = .6 * (1 - seg(t, TL.logo, TL.logo + .4));
+  }
+  captions(t, { y: t => t < TL.logo ? 1715 : 1580 });
+  post(t, flash, .2);
+}
+FP.init(render);
+</script></body></html>

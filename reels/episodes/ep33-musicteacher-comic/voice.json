@@ -1,0 +1,14 @@
+{
+  "duck_db": -11,
+  "pa_chime": [36.6],
+  "lines": [
+    {"file": "vo/01.mp3", "at": 0.25, "who": "narrator", "text": "Panel one. The recital is in two weeks."},
+    {"file": "vo/02.mp3", "at": 4.2, "who": "villain", "text": "Tick... tock. Your star student has the flu. Lesson missed... and no makeup slot! Mwahaha!"},
+    {"file": "vo/03.mp3", "at": 12.8, "who": "parent", "text": "Hi! So sorry, she's sick today. Can we reschedule?"},
+    {"file": "vo/04.mp3", "at": 17.5, "who": "narrator", "text": "Panel three. A hero appears!"},
+    {"file": "vo/05.mp3", "at": 20.8, "who": "pilot", "text": "The makeup bot checks the teacher's open slots and offers three times. One tap, and it's booked."},
+    {"file": "vo/06.mp3", "at": 27.2, "who": "villain", "text": "Noooo! My tempo!"},
+    {"file": "vo/07.mp3", "at": 30.0, "who": "narrator", "text": "Final panel. Recital day. Every lesson made up. Every note on time."},
+    {"file": "vo/08.mp3", "at": 37.0, "who": "pilot", "text": "This is your FlowPilot speaking. Save this post for your studio. You're still the captain."}
+  ]
+}
