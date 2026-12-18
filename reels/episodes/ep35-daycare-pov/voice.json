@@ -1,0 +1,12 @@
+{
+  "duck_db": -11,
+  "pa_chime": [33.7],
+  "lines": [
+    {"file": "vo/01.mp3", "at": 0.2, "who": "parent", "text": "POV: it's 1:15, you're stuck in a meeting... and your phone buzzes."},
+    {"file": "vo/02.mp3", "at": 6.6, "who": "parent", "text": "\"Nap started at 12:40.\" Okay. I can breathe."},
+    {"file": "vo/03.mp3", "at": 12.3, "who": "parent", "text": "\"Lunch: ate all the pasta, skipped the peas.\" Classic."},
+    {"file": "vo/04.mp3", "at": 18.1, "who": "parent", "text": "\"Pickup reminder: bring the extra mittens.\" How do they know about the mittens?"},
+    {"file": "vo/05.mp3", "at": 24.2, "who": "pilot", "text": "The daily update bot turns your staff's quick taps into calm notes for parents. Nap, lunch, pickup. No extra typing."},
+    {"file": "vo/06.mp3", "at": 34.0, "who": "pilot", "text": "This is your FlowPilot speaking. Send this to a daycare owner who needs it. You're still the captain."}
+  ]
+}
