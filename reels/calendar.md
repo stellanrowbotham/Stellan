@@ -44,7 +44,7 @@ rules (no niche, bot or format repeated within 7 days; see README "Formats" and 
 | 33 | ready | Music teacher | Missed-lesson makeup scheduler | F16 Comic panels | Save this post | "Panel 1: the recital is in 2 weeks." | Comic with a metronome villain; the bot finds a makeup slot |
 | 34 | ready | Moving company | Quote intake + inventory photo bot | F7 Robot assembles | DM "MOVE" | "Quote in 3 photos." | Robot assembles a moving truck piece by piece from customer photos |
 | 35 | ready | Daycare | Parent daily update bot | F9 POV text story | Send to a friend | "POV: you get a nap update at 1:15." | Calm parent POV; the bot sends the nap, lunch and pickup notes |
-| 36 | planned | Optometrist | Annual recall reminder bot | F5 Myth vs fact | Myth-busting | "Myth: patients remember their yearly exam." | Myth vs fact flip cards with blurry-to-sharp text reveal |
+| 36 | ready | Optometrist | Annual recall reminder bot | F5 Myth vs fact | Myth-busting | "Myth: patients remember their yearly exam." | Myth vs fact flip cards with blurry-to-sharp text reveal |
 | 37 | planned | Painter (house) | Estimate follow-up bot | F4 Race | Comment "PAINT" | "Two painters. One follow-up." | Paint-drying race: who follows up before the paint dries (Ian commentary) |
 | 38 | planned | Hair salon (colour) | Patch-test + consult intake bot | F3 Split screen | DM "BOOK" | "Same new client. Two very different first days." | Split screen: chaotic walk-in vs intake done before arrival |
 | 39 | planned | Pool & spa service | Seasonal opening booking bot | F11 Town map | Seasonal: spring opening | "Every pool on the street, booked." | Map of a street; pins turn blue as openings book |

@@ -226,3 +226,9 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - + `reels/episodes/ep35-daycare-pov/`: POV of a parent in a meeting getting calm nap, lunch and pickup notes; then the staff tablet's three taps feed the update bot. 6 voice lines (Bill as the parent, Pilot). 41.2 s. CTA "Send this to a daycare owner".
 - ~ `reels/queue.json` (ep35 ready), `reels/calendar.md` row 35 ready.
 - → Ready ≈ 3 (estimated: ep33, ep34, ep35), so one episode this run.
+
+## [2026-12-19] edit | Reel producer run (agent run, 7:37 PM)
+- Instagram reconcile skipped (Composio read needs approval); estimate one post per Toronto day since ep03 on 2026-11-18, so ep33 went out 2026-12-18 and ep34, ep35 were ready.
+- + `reels/episodes/ep36-optometrist-myths/`: myth vs fact flip cards on an eye-chart wall; myths stay out of focus, facts snap sharp, then the recall bot texts three example patients and they book. 6 voice lines (Callum as the Myth Buster, Pilot). 43.6 s. CTA "Follow for more myths, busted".
+- ~ `reels/queue.json` (ep36 ready), `reels/calendar.md` row 36 ready.
+- → Ready ≈ 3 (estimated: ep34, ep35, ep36), so one episode this run.
