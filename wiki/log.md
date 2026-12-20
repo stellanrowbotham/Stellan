@@ -232,3 +232,9 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - + `reels/episodes/ep36-optometrist-myths/`: myth vs fact flip cards on an eye-chart wall; myths stay out of focus, facts snap sharp, then the recall bot texts three example patients and they book. 6 voice lines (Callum as the Myth Buster, Pilot). 43.6 s. CTA "Follow for more myths, busted".
 - ~ `reels/queue.json` (ep36 ready), `reels/calendar.md` row 36 ready.
 - → Ready ≈ 3 (estimated: ep34, ep35, ep36), so one episode this run.
+
+## [2026-12-20] edit | Reel producer run (agent run, 7:37 PM)
+- Instagram reconcile skipped (Composio read needs approval); estimate one post per Toronto day since ep03 on 2026-11-18, so ep34 went out 2026-12-19 and ep35, ep36 were ready.
+- + `reels/episodes/ep37-painter-race/`: the paint-drying championship; two lanes send the same estimate, a shared dry-o-meter is the clock, lane 1 waits while lane 2's follow-up bot checks in on day 2 and day 5 and the customer books. 6 voice lines (Ian as live commentator, Pilot). 44.6 s. CTA Comment "PAINT".
+- ~ `reels/queue.json` (ep37 ready), `reels/calendar.md` row 37 ready.
+- → Ready ≈ 3 (estimated: ep35, ep36, ep37), so one episode this run.
