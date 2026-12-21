@@ -1,0 +1,12 @@
+{
+  "duck_db": -11,
+  "pa_chime": [35.6],
+  "lines": [
+    {"file": "vo/01.mp3", "at": 0.2, "who": "stylist", "text": "Same new client. Two very different first days."},
+    {"file": "vo/02.mp3", "at": 4.6, "who": "stylist", "text": "Left side: she walks in for a big colour change. No patch test, no consult... and her hair history is a total mystery. So... we reschedule."},
+    {"file": "vo/03.mp3", "at": 14.8, "who": "client", "text": "Right side: I booked, filled in a short form about my hair, did my patch test, and sent a photo of the look I want."},
+    {"file": "vo/04.mp3", "at": 22.6, "who": "stylist", "text": "So when she sits down, I already have the plan. We just start."},
+    {"file": "vo/05.mp3", "at": 27.4, "who": "pilot", "text": "The intake bot sends the consult form, a patch-test reminder and a photo request before the first visit, and keeps it all with the booking."},
+    {"file": "vo/06.mp3", "at": 35.8, "who": "pilot", "text": "This is your FlowPilot speaking. DM BOOK to see it in action. You're still the captain."}
+  ]
+}

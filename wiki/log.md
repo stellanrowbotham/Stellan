@@ -238,3 +238,9 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - + `reels/episodes/ep37-painter-race/`: the paint-drying championship; two lanes send the same estimate, a shared dry-o-meter is the clock, lane 1 waits while lane 2's follow-up bot checks in on day 2 and day 5 and the customer books. 6 voice lines (Ian as live commentator, Pilot). 44.6 s. CTA Comment "PAINT".
 - ~ `reels/queue.json` (ep37 ready), `reels/calendar.md` row 37 ready.
 - → Ready ≈ 3 (estimated: ep35, ep36, ep37), so one episode this run.
+
+## [2026-12-21] edit | Reel producer run (agent run, 7:37 PM)
+- Instagram reconcile skipped (Composio read needs approval); estimate one post per Toronto day since ep03 on 2026-11-18, so ep35 went out 2026-12-20 and ep36, ep37 were ready.
+- + `reels/episodes/ep38-salon-split/`: split screen of one new colour client; left has no patch test, consult or hair history and gets rescheduled, right ticks off booking, hair form, patch test and inspo photo and the plan is ready. 6 voice lines (Laura as the colourist, Melissa as the client, Pilot). 42.6 s. CTA DM "BOOK".
+- ~ `reels/queue.json` (ep38 ready), `reels/calendar.md` row 38 ready.
+- → Ready ≈ 3 (estimated: ep36, ep37, ep38), so one episode this run. 6 rows left planned: next run appends 14 new calendar rows.
