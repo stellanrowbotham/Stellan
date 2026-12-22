@@ -244,3 +244,9 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - + `reels/episodes/ep38-salon-split/`: split screen of one new colour client; left has no patch test, consult or hair history and gets rescheduled, right ticks off booking, hair form, patch test and inspo photo and the plan is ready. 6 voice lines (Laura as the colourist, Melissa as the client, Pilot). 42.6 s. CTA DM "BOOK".
 - ~ `reels/queue.json` (ep38 ready), `reels/calendar.md` row 38 ready.
 - → Ready ≈ 3 (estimated: ep36, ep37, ep38), so one episode this run. 6 rows left planned: next run appends 14 new calendar rows.
+
+## [2026-12-22] edit | Reel producer run (agent run, 7:37 PM)
+- Instagram reconcile skipped (Composio read still needs approval); the queue count is an estimate (ep37 and ep38 ready before this run)
+- ~ `reels/calendar.md`: appended rows 45–58 (only 6 were planned); row 39 set to ready
+- + ep39-pool-map: pool and spa seasonal opening booking bot, F11 Town map as a movie-trailer parody, 96 BPM D minor to D major, voices Grav (trailer) and Brian (pilot), CTA "Save this for spring"
+- ~ `reels/queue.json`: ep39 added (3 ready)

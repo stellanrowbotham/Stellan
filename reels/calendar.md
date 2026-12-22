@@ -47,9 +47,23 @@ rules (no niche, bot or format repeated within 7 days; see README "Formats" and 
 | 36 | ready | Optometrist | Annual recall reminder bot | F5 Myth vs fact | Myth-busting | "Myth: patients remember their yearly exam." | Myth vs fact flip cards with blurry-to-sharp text reveal |
 | 37 | ready | Painter (house) | Estimate follow-up bot | F4 Race | Comment "PAINT" | "Two painters. One follow-up." | Paint-drying race: who follows up before the paint dries (Ian commentary) |
 | 38 | ready | Hair salon (colour) | Patch-test + consult intake bot | F3 Split screen | DM "BOOK" | "Same new client. Two very different first days." | Split screen: chaotic walk-in vs intake done before arrival |
-| 39 | planned | Pool & spa service | Seasonal opening booking bot | F11 Town map | Seasonal: spring opening | "Every pool on the street, booked." | Map of a street; pins turn blue as openings book |
+| 39 | ready | Pool & spa service | Seasonal opening booking bot | F11 Town map | Seasonal: spring opening | "Every pool on the street, booked." | Map of a street; pins turn blue as openings book |
 | 40 | planned | Food truck | Location-of-the-day auto-poster | F2 Phone chat (DM look) | Behind the scenes | "Where's the truck today?" | Followers DM the same question; the bot posts the spot every morning |
 | 41 | planned | Tattoo studio | Deposit + aftercare bot | F12 Receipt printing | Save this post | "Deposit paid. Aftercare sent. Zero DMs." | Deadpan tattoo artist (Adam) reads the receipt as it prints |
 | 42 | planned | Locksmith | 24/7 emergency triage bot | F1-style night scene | DM "PLAN" | "Locked out at 1 AM." | Noir night scene; the bot triages while the locksmith drives |
 | 43 | planned | Any business | Google review reply bot | F15 Retro terminal | Comment your niche | "> reply to 40 reviews" | Terminal writes polite replies at lightning speed; owner approves |
 | 44 | planned | Landscaping (snow) | Snow-removal route + client alert bot | F6 Clock spin | Seasonal: first snowfall | "5 AM. 12 driveways. 0 phone calls." | Clock spins through a snowy night; every client gets a 'cleared' text |
+| 45 | planned | Wedding planner | Vendor + timeline reminder bot | F13 Game: level-up / XP bar | Save this post | "Level 1: the venue is booked." | Retro game; the planner levels up as the bot clears each vendor task (Harry hype) |
+| 46 | planned | Vet clinic | Vaccine reminder bot | F16 Comic panels | Tag a pet owner | "Panel 1: the cat's shots are due." | Unimpressed cat narrator in comic panels; the bot books the visit anyway |
+| 47 | planned | Electrician | Booking + arrival-window texts | F9 POV text story | DM "SPARK" | "POV: the electrician told you when." | Homeowner POV getting live arrival-window texts |
+| 48 | planned | Escape room | Group booking + waiver bot | F14 Kanban board | Comment "ESCAPE" | "Group of 8. Waivers: 0 of 8." | Kanban: every waiver moves to done before the group arrives |
+| 49 | planned | Bookkeeper | Monthly receipts reminder bot | F8 Time calculator (labeled example) | Save this post | "How long does chasing receipts take?" | Calculator with clearly labeled example hours |
+| 50 | planned | Martial arts school | Belt-test reminder + parent update bot | F4 Race | Comment "BELT" | "Two dojos. One belt-test week." | Race with Ian commentary |
+| 51 | planned | Car detailing | Before/after review request bot | F3 Split screen | DM "SHINE" | "Same shiny car. Only one gets the review." | Split screen: forgotten ask vs a timed photo + review text |
+| 52 | planned | Massage therapist | Intake + rebooking bot | F15 Retro terminal | Follow for more | "> book_next_massage --gently" | Calm terminal, whispered narration |
+| 53 | planned | Caterer | Event inquiry + menu sender bot | F7 Robot assembles | DM "MENU" | "Menu, quote, tasting: assembled." | Robot assembles a buffet table from the inquiry details |
+| 54 | planned | 24h gym | New-member onboarding bot | F10 Quiz | Comment your answer | "Which week-1 text keeps a new member?" | Quiz show with three options |
+| 55 | planned | Window cleaner | Seasonal rebooking bot | F5 Myth vs fact | Myth-busting | "Myth: customers will call you in spring." | Myth vs fact cards wiped clean with a squeegee |
+| 56 | planned | Print shop | Proof approval bot | F12 Receipt printing | DM "PROOF" | "Proof sent. Approved. Printing." | Deadpan printer narrator reads the job ticket as it prints |
+| 57 | planned | Junk removal | Photo quote bot | F1-style night scene | DM "JUNK" | "11 PM: how much to haul a couch?" | Late-night photo quote while the crew sleeps |
+| 58 | planned | Any business | Weekly owner report bot | F2 Phone chat demo | Comment "REPORT" | "Monday 8 AM: your week in one text." | One calm text sums up last week's bookings and follow-ups |
