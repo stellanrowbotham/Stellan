@@ -250,3 +250,8 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - ~ `reels/calendar.md`: appended rows 45–58 (only 6 were planned); row 39 set to ready
 - + ep39-pool-map: pool and spa seasonal opening booking bot, F11 Town map as a movie-trailer parody, 96 BPM D minor to D major, voices Grav (trailer) and Brian (pilot), CTA "Save this for spring"
 - ~ `reels/queue.json`: ep39 added (3 ready)
+
+## [2026-12-23] edit | Reel producer run (agent run, 7:37 PM)
+- Instagram reconcile skipped (Composio read still needs approval); the queue count is an estimate (ep38 and ep39 ready before this run)
+- + ep40-foodtruck-dm: food truck location-of-the-day auto-poster with DM auto-replies, F2 Phone chat (DM look), 112 BPM A major, voices Harry (customer), Caliph (owner) and Brian (pilot), CTA "Follow for more bots"
+- ~ `reels/queue.json`: ep40 added (3 ready); `reels/calendar.md` row 40 set to ready
