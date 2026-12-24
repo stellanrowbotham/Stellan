@@ -255,3 +255,8 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - Instagram reconcile skipped (Composio read still needs approval); the queue count is an estimate (ep38 and ep39 ready before this run)
 - + ep40-foodtruck-dm: food truck location-of-the-day auto-poster with DM auto-replies, F2 Phone chat (DM look), 112 BPM A major, voices Harry (customer), Caliph (owner) and Brian (pilot), CTA "Follow for more bots"
 - ~ `reels/queue.json`: ep40 added (3 ready); `reels/calendar.md` row 40 set to ready
+
+## [2026-12-24] edit | Reel producer run (agent run, 7:37 PM)
+- Instagram reconcile skipped (Composio read still needs approval); the queue count is an estimate (ep39 and ep40 ready before this run)
+- + ep41-tattoo-receipt: tattoo studio deposit + aftercare bot, F12 Receipt printing with a deadpan read, 88 BPM E minor, voices Adam (artist) and Brian (pilot), CTA "Save this post for your studio"
+- ~ `reels/queue.json`: ep41 added (3 ready); `reels/calendar.md` row 41 set to ready
