@@ -260,3 +260,8 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - Instagram reconcile skipped (Composio read still needs approval); the queue count is an estimate (ep39 and ep40 ready before this run)
 - + ep41-tattoo-receipt: tattoo studio deposit + aftercare bot, F12 Receipt printing with a deadpan read, 88 BPM E minor, voices Adam (artist) and Brian (pilot), CTA "Save this post for your studio"
 - ~ `reels/queue.json`: ep41 added (3 ready); `reels/calendar.md` row 41 set to ready
+
+## [2026-12-25] edit | Reel producer run (agent run, 7:37 PM)
+- Instagram reconcile skipped (Composio read still needs approval); the queue count is an estimate (ep40 and ep41 ready before this run)
+- + ep42-locksmith-noir: locksmith 24/7 emergency triage bot, F1-style noir night scene, 76 BPM C minor, voices Cedric (narrator), Melissa (customer) and Brian (pilot), CTA DM "PLAN"
+- ~ `reels/queue.json`: ep42 added (3 ready); `reels/calendar.md` row 42 set to ready

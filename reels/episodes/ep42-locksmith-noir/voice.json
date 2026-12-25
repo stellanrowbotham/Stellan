@@ -1,0 +1,13 @@
+{
+  "duck_db": -11,
+  "pa_chime": [38.0],
+  "lines": [
+    {"file": "vo/01.mp3", "at": 0.3, "who": "noir", "text": "One A.M. Rain on the glass. Somewhere in this city, someone's keys are on the wrong side of a door."},
+    {"file": "vo/02.mp3", "at": 7.7, "who": "customer", "text": "Hi... I'm locked out. Is anyone even awake right now?"},
+    {"file": "vo/03.mp3", "at": 12.8, "who": "noir", "text": "The locksmith was on the road. Both hands on the wheel. But the bot... the bot never sleeps."},
+    {"file": "vo/04.mp3", "at": 20.0, "who": "pilot", "text": "The triage bot replies right away. Home or car? What's the address? Is anyone in danger? Then it sends the job straight to the locksmith."},
+    {"file": "vo/05.mp3", "at": 29.1, "who": "customer", "text": "Someone's on the way? Oh, thank goodness."},
+    {"file": "vo/06.mp3", "at": 33.4, "who": "noir", "text": "Case closed. And the locksmith never had to pick up the phone."},
+    {"file": "vo/07.mp3", "at": 38.2, "who": "pilot", "text": "This is your FlowPilot speaking. DM the word PLAN for your own night-shift bot. You're still the captain."}
+  ]
+}
