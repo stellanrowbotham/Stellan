@@ -51,7 +51,7 @@ rules (no niche, bot or format repeated within 7 days; see README "Formats" and 
 | 40 | ready | Food truck | Location-of-the-day auto-poster | F2 Phone chat (DM look) | Behind the scenes | "Where's the truck today?" | Followers DM the same question; the bot posts the spot every morning |
 | 41 | ready | Tattoo studio | Deposit + aftercare bot | F12 Receipt printing | Save this post | "Deposit paid. Aftercare sent. Zero DMs." | Deadpan tattoo artist (Adam) reads the receipt as it prints |
 | 42 | ready | Locksmith | 24/7 emergency triage bot | F1-style night scene | DM "PLAN" | "Locked out at 1 AM." | Noir night scene; the bot triages while the locksmith drives |
-| 43 | planned | Any business | Google review reply bot | F15 Retro terminal | Comment your niche | "> reply to 40 reviews" | Terminal writes polite replies at lightning speed; owner approves |
+| 43 | ready | Any business | Google review reply bot | F15 Retro terminal | Comment your niche | "> reply to 40 reviews" | Terminal writes polite replies at lightning speed; owner approves |
 | 44 | planned | Landscaping (snow) | Snow-removal route + client alert bot | F6 Clock spin | Seasonal: first snowfall | "5 AM. 12 driveways. 0 phone calls." | Clock spins through a snowy night; every client gets a 'cleared' text |
 | 45 | planned | Wedding planner | Vendor + timeline reminder bot | F13 Game: level-up / XP bar | Save this post | "Level 1: the venue is booked." | Retro game; the planner levels up as the bot clears each vendor task (Harry hype) |
 | 46 | planned | Vet clinic | Vaccine reminder bot | F16 Comic panels | Tag a pet owner | "Panel 1: the cat's shots are due." | Unimpressed cat narrator in comic panels; the bot books the visit anyway |

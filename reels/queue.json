@@ -340,6 +340,14 @@
       "caption": "1 AM. Rain on the glass. Someone's keys are on the wrong side of a door. 🔐\n\nThe locksmith is driving, but the triage bot is awake: home or car, address, anyone in danger? Then the job goes straight to the locksmith's phone. Nobody has to pick up. (Conversation shown is an example.)\n\nDM \"PLAN\" for your own night-shift bot. 🌙\n\n#locksmith #lockedout #emergencyservice #smallbusiness #automation #aiautomation #afterhours #flowpilot",
       "status": "ready",
       "made": "2026-12-24"
+    },
+    {
+      "id": "ep43-review-terminal",
+      "video": "reels/out/ep43-review-terminal.mp4",
+      "thumb_ms": 26500,
+      "caption": "> reply_to_reviews --in-my-voice 💻\n\nA pile of unanswered Google reviews (40 in this example). The bot drafts each reply in your tone, waits for your OK before anything posts, and flags the low ratings so you handle those yourself.\n\nComment your niche 👇 and we'll show you what your replies could sound like.\n\n#googlereviews #reviewmanagement #smallbusiness #localbusiness #automation #aiautomation #customerservice #flowpilot",
+      "status": "ready",
+      "made": "2026-12-25"
     }
   ],
   "reserve": [
