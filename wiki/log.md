@@ -270,3 +270,8 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - Instagram reconcile skipped (Composio read still needs approval); the queue count is an estimate (ep41 and ep42 ready before this run)
 - + ep43-review-terminal: any business, Google review reply bot, F15 Retro terminal, 104 BPM D minor, voices Bill (owner), Lip (terminal) and Brian (pilot), CTA "Comment your niche"
 - ~ `reels/queue.json`: ep43 added (3 ready); `reels/calendar.md` row 43 set to ready
+
+## [2026-12-27] edit | Reel producer run (agent run, 7:37 PM)
+- Instagram reconcile skipped (Composio read still needs approval); the queue count is an estimate (ep42 and ep43 ready before this run)
+- + ep44-snow-route: snow-removal route + client alert bot, F6 Clock spin on a first-snowfall morning, 92 BPM F major, voices Callum (plow driver), Laura (customer) and Brian (pilot), CTA "Save this before the first snowfall"
+- ~ `reels/queue.json`: ep44 added (3 ready); `reels/calendar.md` row 44 set to ready
