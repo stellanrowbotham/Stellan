@@ -1,0 +1,88 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/lib.js"></script>
+<script>
+// ep45 · Wedding planner · Vendor + timeline reminder bot · F13 Game: level-up / XP bar · CTA Save this post
+WHO.announcer = ['THE ANNOUNCER', '#FFD43B']; WHO.planner = ['THE WEDDING PLANNER', '#F783AC'];
+const V = [['🏛️', 'VENUE'], ['💐', 'FLORIST'], ['🍽️', 'CATERER'], ['🎧', 'DJ'], ['📸', 'PHOTOS'], ['🎂', 'CAKE'], ['💇', 'HAIR'], ['🚗', 'CARS'], ['💌', 'INVITES'], ['🎻', 'STRINGS'], ['👗', 'DRESS'], ['🪑', 'RENTALS']];
+const PIX = '"Courier New", monospace';
+function emoji(e, x, y, sz, a = 1) { ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = '#000'; ctx.font = `${sz}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e, x, y); ctx.restore(); }
+let DONE = null;
+function doneT(i) { if (!DONE) DONE = [...TL.named, ...TL.rest]; return DONE[i]; }
+function bg(t) {
+  ctx.fillStyle = '#1A1033'; ctx.fillRect(0, 0, W, H);
+  const r = mulberry(4); for (let i = 0; i < 80; i++) { const x = r() * W, y = (r() * H + t * 40 * (1 + r())) % H, s = 3 + Math.floor(r() * 3); ctx.fillStyle = `rgba(255,255,255,${.3 + .4 * r()})`; ctx.fillRect(x, y, s, s); }
+  // pixel floor
+  for (let x = 0; x < W; x += 60) { ctx.fillStyle = (x / 60) % 2 ? '#3B2A6B' : '#2E1F57'; ctx.fillRect(x, 1500, 60, 60); }
+}
+function hud(t) {
+  const n = V.filter((_, i) => t >= doneT(i)).length, lvl = t >= TL.lvl ? 2 : 1;
+  ctx.save(); ctx.font = `900 40px ${PIX}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.fillText('P1: WEDDING PLANNER', 60, 120);
+  ctx.textAlign = 'right'; const lk = t >= TL.lvl ? eBack(seg(t, TL.lvl, TL.lvl + .4)) : 1; ctx.save(); ctx.translate(1020, 120); ctx.scale(lk, lk); ctx.fillStyle = lvl > 1 ? '#69DB7C' : '#FFD43B'; ctx.fillText('LV ' + lvl, 0, 0); ctx.restore();
+  // XP bar
+  ctx.fillStyle = '#000'; ctx.fillRect(60, 170, 960, 56); ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.strokeRect(60, 170, 960, 56);
+  const xp = t >= TL.lvl ? 1 : n / 12; ctx.fillStyle = t >= TL.lvl ? '#69DB7C' : '#FFD43B'; ctx.fillRect(66, 176, 948 * xp, 44);
+  ctx.font = `900 30px ${PIX}`; ctx.textAlign = 'center'; ctx.lineWidth = 8; ctx.strokeStyle = '#000'; ctx.strokeText(`XP  ${n}/12 vendors done`, W / 2, 200); ctx.fillStyle = '#fff'; ctx.fillText(`XP  ${n}/12 vendors done`, W / 2, 200);
+  ctx.restore();
+}
+function grid(t) {
+  const chaos = seg(t, TL.chaos, TL.chaos + .5) * (1 - seg(t, TL.grab, TL.grab + .5));
+  V.forEach(([e, name], i) => {
+    const c = i % 3, r = Math.floor(i / 3), x = 210 + c * 330, y = 380 + r * 270, d = t >= doneT(i);
+    const jx = chaos * Math.sin(t * 13 + i * 2) * 10, jy = chaos * Math.cos(t * 11 + i) * 10;
+    const k = d ? eBack(seg(t, doneT(i), doneT(i) + .3)) : 1;
+    ctx.save(); ctx.translate(x + jx, y + jy); ctx.scale(k, k);
+    ctx.fillStyle = d ? '#2B8A3E' : '#3B2A6B'; ctx.fillRect(-140, -105, 280, 210); ctx.strokeStyle = d ? '#69DB7C' : (chaos > .1 && Math.floor(t * 4 + i) % 2 ? '#FF6B6B' : '#7950F2'); ctx.lineWidth = 8; ctx.strokeRect(-140, -105, 280, 210);
+    emoji(e, 0, -20, 90); ctx.font = `900 30px ${PIX}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(name, 0, 68);
+    if (d) { emoji('✅', 105, -75, 50); } else if (chaos > .1) { ctx.font = `900 60px ${PIX}`; ctx.fillStyle = '#FF6B6B'; ctx.fillText('!', 110, -65); }
+    ctx.restore();
+  });
+}
+function player(t) {
+  const bob = Math.abs(Math.sin(t * 6)) * 14, px = t < TL.go ? 200 : 200 + Math.sin(t * .7) * 60;
+  emoji(t < TL.chaos ? '🧑‍💼' : t < TL.grab ? '😵‍💫' : t < TL.relief ? '🧑‍💼' : '🥳', px, 1430 - bob, 130);
+  // power-up drop
+  if (t > TL.drop && t < TL.grab + .4) { const k = seg(t, TL.drop, TL.grab); const y = lerp(300, 1400, eIn(k)); emoji('⭐', lerp(800, px, k), y, 110 + 30 * Math.sin(t * 20)); }
+  // bot companion
+  if (t >= TL.grab) { const k = eBack(seg(t, TL.grab, TL.grab + .5)); robot(px + 230, 1400 - Math.abs(Math.sin(t * 6 + 1)) * 10, 110 * k, t, C.mint); }
+  // chips: what the bot does
+  [['⏰ Tracks deadlines', TL.chips[0]], ['🔔 Nudges vendors', TL.chips[1]], ['📅 Weekly update to couple', TL.chips[2]]].forEach(([s, t0], i) => {
+    const a = seg(t, t0, t0 + .3) * (1 - seg(t, TL.named[0] - .4, TL.named[0])); if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a; const y = 1280 - i * 0; const x = W / 2; rr(130, 1300 - (2 - i) * 0 - 0, 0, 0, 0);
+    ctx.restore(); });
+}
+function chipsPanel(t) {
+  const a = seg(t, TL.chips[0] - .3, TL.chips[0]) * (1 - seg(t, TL.named[0] - .4, TL.named[0])); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(10,5,25,.88)'; ctx.fillRect(60, 340, 960, 1060); ctx.strokeStyle = '#69DB7C'; ctx.lineWidth = 8; ctx.strokeRect(60, 340, 960, 1060);
+  ctx.font = `900 52px ${PIX}`; ctx.fillStyle = '#69DB7C'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('★ POWER-UP: REMINDER BOT ★', W / 2, 430);
+  [['⏰', 'TRACKS EVERY DEADLINE'], ['🔔', 'NUDGES VENDORS BEFORE DUE'], ['📅', 'WEEKLY TIMELINE TO COUPLE']].forEach(([e, s], i) => { const k = eOut(seg(t, TL.chips[i], TL.chips[i] + .35)); if (k <= 0) return;
+    ctx.save(); ctx.globalAlpha *= k; ctx.translate((1 - k) * 60, 0); const y = 620 + i * 230; emoji(e, 200, y, 100); ctx.font = `900 38px ${PIX}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText(s, 290, y); ctx.restore(); });
+  ctx.restore();
+}
+function titles(t) {
+  const a = seg(t, TL.title, TL.title + .3) * (1 - seg(t, TL.go + .3, TL.go + .7)); if (a > 0) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(10,5,25,.85)'; ctx.fillRect(0, 560, W, 600);
+    ctx.font = `900 86px ${PIX}`; ctx.fillStyle = '#FFD43B'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('WEDDING QUEST', W / 2, 700);
+    ctx.font = `900 44px ${PIX}`; ctx.fillStyle = '#fff'; ctx.fillText('MISSION: 1 WEDDING · 12 VENDORS', W / 2, 820);
+    if (t > TL.go - .4) { const k = eBack(seg(t, TL.go - .4, TL.go)); ctx.save(); ctx.translate(W / 2, 980); ctx.scale(k, k); ctx.font = `900 130px ${PIX}`; ctx.fillStyle = '#69DB7C'; ctx.fillText('GO!', 0, 0); ctx.restore(); }
+    else if (Math.floor(t * 2) % 2) { ctx.font = `900 40px ${PIX}`; ctx.fillStyle = '#ADB5BD'; ctx.fillText('PRESS START', W / 2, 980); }
+    ctx.restore(); }
+  if (t >= TL.lvl && t < TL.logo) { const k = eBack(seg(t, TL.lvl, TL.lvl + .5)); ctx.save(); ctx.translate(W / 2, 900); ctx.scale(k, k); ctx.fillStyle = 'rgba(10,5,25,.85)'; ctx.fillRect(-440, -110, 880, 220);
+    ctx.font = `900 110px ${PIX}`; ctx.fillStyle = '#69DB7C'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('LEVEL UP!', 0, -10); ctx.font = `900 34px ${PIX}`; ctx.fillStyle = '#fff'; ctx.fillText('ALL 12 VENDORS ON TRACK (EXAMPLE)', 0, 70); ctx.restore();
+    confetti(t, TL.lvl, W / 2, 900, 80, 7); }
+}
+function render(t) {
+  let flash = 0;
+  if (t < TL.logo) {
+    bg(t); hud(t); grid(t); player(t); chipsPanel(t); titles(t);
+    rr(40, 1640, W - 80, 190, 40); ctx.fillStyle = 'rgba(0,0,0,.75)'; ctx.fill();
+    if (t > TL.logo - .35) { ctx.fillStyle = `rgba(0,0,0,${seg(t, TL.logo - .35, TL.logo)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    logoEnding(t, TL.logo, { cy: 600, cta: 'Save this for wedding season 💍', footer: 'Every vendor followed up. You stay in control.' });
+    flash = .6 * (1 - seg(t, TL.logo, TL.logo + .4));
+  }
+  captions(t, { y: t => t < TL.logo ? 1745 : 1580 });
+  post(t, flash, .15);
+}
+FP.init(render);
+</script></body></html>
