@@ -1,0 +1,13 @@
+{
+  "duck_db": -11,
+  "pa_chime": [37.8],
+  "lines": [
+    {"file": "vo/01.mp3", "at": 0.3, "who": "plow", "text": "Four fifty-nine A.M. First snowfall. Twelve driveways. Let's go."},
+    {"file": "vo/02.mp3", "at": 7.0, "who": "plow", "text": "Used to be, every one of them called me at five A.M. asking when I'd show up."},
+    {"file": "vo/03.mp3", "at": 14.0, "who": "customer", "text": "Oh, a text? \"Your plow is three stops away.\" ...Okay, I'll move the car."},
+    {"file": "vo/04.mp3", "at": 20.9, "who": "pilot", "text": "The snow route bot plans the stops, texts each client when the truck is close, and sends a \"driveway cleared\" photo when it's done."},
+    {"file": "vo/05.mp3", "at": 29.4, "who": "customer", "text": "Cleared, with a photo. Before my coffee!"},
+    {"file": "vo/06.mp3", "at": 33.6, "who": "plow", "text": "Twelve driveways. Zero phone calls."},
+    {"file": "vo/07.mp3", "at": 38.0, "who": "pilot", "text": "This is your FlowPilot speaking. Save this before the first snowfall. You're still the captain."}
+  ]
+}

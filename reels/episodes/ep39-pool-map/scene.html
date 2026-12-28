@@ -1,0 +1,97 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/lib.js"></script>
+<script>
+// ep39 · Pool & spa service · Seasonal opening booking bot · F11 Town map (movie-trailer parody) · CTA Save for spring
+WHO.trailer = ['THE TRAILER VOICE', '#FFD43B'];
+const INK = '#14213D';
+function emoji(e, x, y, sz, a = 1) { ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = '#000'; ctx.font = `${sz}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e, x, y); ctx.restore(); }
+// 12 houses: 6 above the street, 6 below
+const HOUSES = Array.from({ length: 12 }, (_, i) => ({ x: 120 + (i % 6) * 168, y: i < 6 ? 640 : 1140, top: i < 6 }));
+const ORDER = [3, 8, 0, 10, 5, 1, 7, 11, 2, 6, 9, 4]; // the order pins turn blue
+const pinT = i => TL.pins[ORDER.indexOf(i)];
+function snow(t, a) { if (a <= 0) return; const r = mulberry(9); ctx.fillStyle = `rgba(255,255,255,${.85 * a})`;
+  for (let i = 0; i < 70; i++) { const x0 = r() * W, sp = 60 + r() * 80, s = 3 + r() * 5; const y = (r() * H + t * sp) % H; ctx.beginPath(); ctx.arc(x0 + Math.sin(t + i) * 20, y, s, 0, 7); ctx.fill(); } }
+function map(t) {
+  const spring = seg(t, TL.pins[0], TL.booked);
+  ctx.fillStyle = mix('#E3ECF4', '#B9E4A8', spring); ctx.fillRect(0, 0, W, H);
+  // street
+  ctx.fillStyle = '#8D99AE'; ctx.fillRect(0, 860, W, 170); ctx.strokeStyle = '#F8F9FA'; ctx.lineWidth = 8; ctx.setLineDash([50, 40]); ctx.beginPath(); ctx.moveTo(0, 945); ctx.lineTo(W, 945); ctx.stroke(); ctx.setLineDash([]);
+  ctx.font = `800 30px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('POOL STREET', 30, 900);
+  HOUSES.forEach((h, i) => {
+    const hy = h.top ? h.y - 120 : h.y + 120, py = h.y;
+    // house
+    ctx.fillStyle = ['#FFD8A8', '#D0EBFF', '#FFC9C9', '#E5DBFF'][i % 4]; ctx.fillRect(h.x - 55, hy - 40, 110, 80);
+    ctx.fillStyle = '#495057'; ctx.beginPath(); ctx.moveTo(h.x - 68, hy - 40); ctx.lineTo(h.x, hy - 95); ctx.lineTo(h.x + 68, hy - 40); ctx.fill();
+    // pool: covered in winter, blue water once booked
+    const bt = pinT(i), on = t >= bt, k = seg(t, bt, bt + .4);
+    rr(h.x - 62, py - 45, 124, 90, 22); ctx.fillStyle = on ? mix('#ADB5BD', '#339AF0', k) : '#ADB5BD'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#fff'; ctx.stroke();
+    if (on) { ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 3; for (let w = 0; w < 2; w++) { ctx.beginPath(); for (let x = -45; x <= 45; x += 6) ctx.lineTo(h.x + x, py - 10 + w * 22 + Math.sin(x / 9 + t * 4) * 4); ctx.stroke(); } }
+    // pin
+    const pk = on ? eBack(seg(t, bt, bt + .35)) : 1, pc = on ? '#1C7ED6' : '#868E96';
+    ctx.save(); ctx.translate(h.x + 50, py - 60); ctx.scale(pk, pk); ctx.fillStyle = pc; ctx.beginPath(); ctx.arc(0, -30, 26, Math.PI, 0); ctx.lineTo(0, 10); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, -30, 26, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, -30, 10, 0, 7); ctx.fill(); ctx.restore();
+  });
+  snow(t, 1 - seg(t, TL.pins[0], TL.pins[6]));
+  // phone-call chaos
+  TL.calls.forEach((c, j) => { const k = (t - c) / 1.6; if (k <= 0 || k >= 1) return; const h = HOUSES[(j * 5) % 12];
+    emoji('📞', h.x, (h.top ? h.y - 200 : h.y + 40) - k * 120, 90 * eBack(Math.min(1, k * 4)), Math.sin(Math.PI * k));
+    ctx.save(); ctx.globalAlpha = Math.sin(Math.PI * k); ctx.font = `900 34px ${FONT}`; ctx.fillStyle = '#E03131'; ctx.textAlign = 'center'; ctx.fillText('RING!', h.x + 60, (h.top ? h.y - 250 : h.y - 10) - k * 120); ctx.restore(); });
+  // bot sends texts: bubbles fly from the street centre to every house
+  const tb = seg(t, TL.texts - .3, TL.texts + .3);
+  if (t > TL.texts - .3 && t < TL.pins[11] + .5) robot(W / 2, 945, 120 * eBack(tb), t, C.mint);
+  HOUSES.forEach((h, i) => { const t0 = TL.texts + i * .08, k = seg(t, t0, t0 + .9); if (k <= 0 || k >= 1) return;
+    emoji('💬', lerp(W / 2, h.x, eIO(k)), lerp(945, h.top ? h.y - 60 : h.y + 60, eIO(k)), 60, Math.sin(Math.PI * k) + .2); });
+  // the "pick your date" phone card
+  const pc = seg(t, TL.pick - .2, TL.pick + .3) * (1 - seg(t, TL.pins[0] - .3, TL.pins[0]));
+  if (pc > 0) { ctx.save(); ctx.globalAlpha = pc; ctx.translate(W / 2, 945); ctx.scale(.9 + .1 * pc, .9 + .1 * pc);
+    rr(-330, -230, 660, 460, 50); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.font = `800 36px ${FONT}`; ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('🏊 Pick your pool opening date', 0, -160);
+    ['Week of Apr 27', 'Week of May 4', 'Week of May 11'].forEach((d, j) => { const sel = j === 1 && t >= TL.tap; const s = sel ? 1 + .06 * Math.sin(Math.PI * seg(t, TL.tap, TL.tap + .3)) : 1;
+      ctx.save(); ctx.translate(0, -60 + j * 100); ctx.scale(s, s); rr(-250, -38, 500, 76, 38); ctx.fillStyle = sel ? '#1C7ED6' : '#E7F5FF'; ctx.fill();
+      ctx.font = `800 34px ${FONT}`; ctx.fillStyle = sel ? '#fff' : INK; ctx.fillText(d + (sel ? '  ✓' : ''), 0, 2); ctx.restore(); });
+    if (t > TL.tap - .3 && t < TL.tap + .6) emoji('👆', 200, 90, 80);
+    ctx.restore(); }
+  // booked banner + trailer title
+  if (t > TL.booked) { const k = eBack(seg(t, TL.booked, TL.booked + .4)); ctx.save(); ctx.translate(W / 2, 945); ctx.scale(k, k); rr(-360, -70, 720, 140, 70); ctx.fillStyle = '#1C7ED6'; ctx.fill();
+    ctx.font = `900 50px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('WHOLE STREET: BOOKED ✓', 0, 3); ctx.restore(); }
+}
+function bars(t) {
+  // letterbox + trailer title cards
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 300); ctx.fillRect(0, 1600, W, 320);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const cards = [[0.2, 'IN A WORLD…'], [6.1, 'ONE POOL COMPANY'], [14.2, 'THIS WINTER'], [TL.coming, 'COMING THIS SPRING 🏊']];
+  cards.forEach(([t0, txt], i) => { const t1 = i < 3 ? cards[i + 1][0] : TL.bot; const a = seg(t, t0, t0 + .4) * (1 - seg(t, t1 - .3, t1)); if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a; ctx.font = `900 ${i === 3 ? 66 : 76}px ${FONT}`; ctx.fillStyle = '#FFD43B'; ctx.shadowColor = 'rgba(255,212,59,.5)'; ctx.shadowBlur = 30;
+    ctx.translate(W / 2, 170); const s = 1 + .04 * seg(t, t0, t1); ctx.scale(s, s); ctx.fillText(txt, 0, 0); ctx.restore(); });
+}
+function bot(t) {
+  const a = seg(t, TL.bot - .3, TL.bot + .2); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#0B2545'; ctx.fillRect(0, 0, W, H);
+  ctx.font = `900 60px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#74C0FC'; ctx.fillText('THE SEASONAL', W / 2, 200); ctx.fillStyle = '#fff'; ctx.fillText('BOOKING BOT', W / 2, 272);
+  robot(W / 2, 450, 150 * eBack(seg(t, TL.bot, TL.bot + .5)), t, C.mint);
+  ctx.font = `800 32px ${FONT}`; ctx.fillStyle = '#A5D8FF'; ctx.fillText('Spring openings calendar (example)', W / 2, 620);
+  const W4 = [['Apr 27', 5], ['May 4', 6], ['May 11', 4], ['May 18', 3]];
+  W4.forEach(([wk, n], i) => { const k = seg(t, TL.weeks[i], TL.weeks[i] + .6), y = 740 + i * 190; if (t < TL.weeks[i] - .2) return;
+    rr(80, y - 70, 920, 140, 36); ctx.fillStyle = '#13315C'; ctx.fill();
+    ctx.font = `900 40px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText('Week of ' + wk, 120, y);
+    for (let j = 0; j < 6; j++) { const on = j < Math.round(n * k); rr(560 + j * 68, y - 26, 52, 52, 12); ctx.fillStyle = on ? '#339AF0' : 'rgba(255,255,255,.12)'; ctx.fill(); if (on) emoji('🏊', 586 + j * 68, y, 30); } });
+  ctx.restore();
+}
+function render(t) {
+  let flash = 0;
+  if (t < TL.logo) {
+    map(t); bars(t); bot(t);
+    if (t >= TL.bot) { rr(40, 1640, W - 80, 190, 40); ctx.fillStyle = 'rgba(11,37,69,.9)'; ctx.fill(); }
+    if (t > TL.logo - .35) { ctx.fillStyle = `rgba(0,0,0,${seg(t, TL.logo - .35, TL.logo)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    logoEnding(t, TL.logo, { cy: 600, cta: 'Save this for spring 🏊', footer: 'Book the season before it starts. You stay in control.' });
+    flash = .6 * (1 - seg(t, TL.logo, TL.logo + .4));
+  }
+  captions(t, { y: t => t < TL.logo ? 1745 : 1580 });
+  post(t, flash, .15);
+}
+FP.init(render);
+</script></body></html>

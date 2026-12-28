@@ -1,0 +1,81 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/lib.js"></script>
+<script>
+// ep38 · Hair salon (colour) · Patch-test + consult intake bot · F3 Split screen · CTA DM "BOOK"
+WHO.stylist = ['THE COLOURIST', '#F783AC']; WHO.client = ['THE NEW CLIENT', '#B197FC'];
+const INK = '#26162E';
+function emoji(e, x, y, sz, a = 1) { ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = '#000'; ctx.font = `${sz}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e, x, y); ctx.restore(); }
+function half(t, side) {
+  const x0 = side ? 540 : 0, cx = x0 + 270, open = eOut(seg(t, TL.split, TL.split + .6));
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  if (side) { g.addColorStop(0, '#F3E8FF'); g.addColorStop(1, '#E3FAF0'); } else { g.addColorStop(0, '#FFE8EC'); g.addColorStop(1, '#FFD8CC'); }
+  ctx.fillStyle = g; ctx.fillRect(x0, 0, 540, H);
+  // label pill
+  const ly = 330 - (1 - open) * 200;
+  rr(cx - 230, ly - 42, 460, 84, 42); ctx.fillStyle = side ? '#12B886' : '#E03131'; ctx.fill();
+  ctx.font = `900 32px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(side ? 'WITH THE INTAKE BOT' : 'NO INTAKE', cx, ly + 2);
+  // salon mirror + client
+  rr(cx - 170, 420, 340, 330, 170); ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = side ? '#B197FC' : '#FFA8A8'; ctx.stroke();
+  const arrive = side ? 1 : eBack(seg(t, TL.walkin, TL.walkin + .4));
+  emoji('💇‍♀️', cx + (1 - arrive) * -300, 600, 170);
+  if (!side && t > TL.lx[2]) emoji('❓', cx + 150, 470, 90 * eBack(seg(t, TL.lx[2], TL.lx[2] + .3)));
+  if (side && t > TL.plan) emoji('✂️', cx + 150, 470, 90 * eBack(seg(t, TL.plan, TL.plan + .3)));
+  // checklist
+  const items = side ? [['📅', 'Booked'], ['📝', 'Hair form'], ['🧪', 'Patch test'], ['📸', 'Inspo photo']] : [['🧪', 'Patch test'], ['💬', 'Consult'], ['📜', 'Hair history']];
+  const times = side ? TL.rv : TL.lx;
+  items.forEach(([e, l], i) => {
+    const y = 840 + i * 130, on = t >= times[i], k = on ? eBack(seg(t, times[i], times[i] + .3)) : 1;
+    rr(x0 + 40, y - 52, 460, 104, 30); ctx.fillStyle = '#fff'; ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = on ? (side ? '#12B886' : '#E03131') : 'rgba(38,22,46,.12)'; ctx.stroke();
+    emoji(e, x0 + 100, y, 52); ctx.font = `800 34px ${FONT}`; ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.fillText(l, x0 + 145, y + 2);
+    if (on) { ctx.save(); ctx.translate(x0 + 450, y); ctx.scale(k, k); ctx.beginPath(); ctx.arc(0, 0, 32, 0, 7); ctx.fillStyle = side ? '#12B886' : (i === 2 ? '#F59F00' : '#E03131'); ctx.fill();
+      ctx.font = `900 34px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(side ? '✓' : (i === 2 ? '?' : '✗'), 0, 2); ctx.restore(); }
+  });
+  // outcome
+  if (!side && t > TL.resched) { const k = eBack(seg(t, TL.resched, TL.resched + .35)); ctx.save(); ctx.translate(cx, 1400); ctx.rotate(-.12); ctx.scale(k, k);
+    rr(-220, -60, 440, 120, 20); ctx.lineWidth = 10; ctx.strokeStyle = '#E03131'; ctx.stroke(); ctx.font = `900 46px ${FONT}`; ctx.fillStyle = '#E03131'; ctx.textAlign = 'center'; ctx.fillText('RESCHEDULED', 0, 3); ctx.restore(); }
+  if (side && t > TL.plan) { const k = eBack(seg(t, TL.plan, TL.plan + .35)); ctx.save(); ctx.translate(cx, 1400); ctx.scale(k, k);
+    rr(-230, -60, 460, 120, 60); ctx.fillStyle = '#12B886'; ctx.fill(); ctx.font = `900 40px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText('Plan ready ✓', 0, 3); ctx.restore(); }
+  // dim the side that isn't being talked about
+  const dimL = side ? seg(t, TL.left, TL.left + .3) * (1 - seg(t, TL.right - .2, TL.right + .2)) : seg(t, TL.right - .2, TL.right + .2) * (1 - seg(t, TL.plan - 2.6, TL.plan - 2.2));
+  if (dimL > 0) { ctx.fillStyle = `rgba(20,10,30,${.45 * dimL})`; ctx.fillRect(x0, 0, 540, H); }
+}
+function header(t) {
+  ctx.fillStyle = INK; ctx.fillRect(536, 0, 8, H);
+  const k = eBack(seg(t, .05, .4));
+  ctx.save(); ctx.translate(W / 2, 150); ctx.scale(k, k); rr(-480, -95, 960, 190, 40); ctx.fillStyle = INK; ctx.fill();
+  ctx.font = `900 54px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('Same new client.', 0, -36);
+  ctx.fillStyle = '#F783AC'; ctx.fillText('Two very different first days.', 0, 38); ctx.restore();
+}
+const STEPS = [['📝', 'Consult form', 'hair history + goals, before day one'], ['🧪', 'Patch-test reminder', 'sent ahead, with your instructions'], ['📸', 'Photo request', '“show us the look you want”'], ['📅', 'Saved with the booking', 'all there when she sits down']];
+function bot(t) {
+  const a = seg(t, TL.bot - .3, TL.bot + .2); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#26162E'; ctx.fillRect(0, 0, W, H);
+  ctx.font = `900 62px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#F783AC'; ctx.fillText('THE INTAKE BOT', W / 2, 200);
+  ctx.font = `700 36px ${FONT}`; ctx.fillStyle = '#D0BFFF'; ctx.fillText('runs between “booked” and “hello”', W / 2, 265);
+  robot(W / 2, 430, 150 * eBack(seg(t, TL.bot, TL.bot + .5)), t, C.mint);
+  STEPS.forEach(([e, h, s], i) => { const k = eBack(seg(t, TL.steps[i], TL.steps[i] + .35)); if (k <= 0) return;
+    const y = 640 + i * 225; ctx.save(); ctx.translate(W / 2, y); ctx.scale(k, k);
+    rr(-450, -90, 900, 180, 40); ctx.fillStyle = '#3A2445'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#F783AC'; ctx.stroke();
+    emoji(e, -360, 0, 76); ctx.textAlign = 'left'; ctx.font = `900 44px ${FONT}`; ctx.fillStyle = '#fff'; ctx.fillText(h, -280, -24);
+    ctx.font = `700 31px ${FONT}`; ctx.fillStyle = '#D0BFFF'; ctx.fillText(s, -280, 32); ctx.restore(); });
+  ctx.restore();
+}
+function render(t) {
+  let flash = 0;
+  if (t < TL.logo) {
+    half(t, 0); half(t, 1); header(t); bot(t);
+    rr(40, 1640, W - 80, 190, 40); ctx.fillStyle = 'rgba(38,22,46,.9)'; ctx.fill();
+    if (t > TL.logo - .35) { ctx.fillStyle = `rgba(0,0,0,${seg(t, TL.logo - .35, TL.logo)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    logoEnding(t, TL.logo, { cy: 600, cta: 'DM “BOOK” 💇‍♀️', footer: 'Intake done before day one. You stay in control.' });
+    flash = .6 * (1 - seg(t, TL.logo, TL.logo + .4));
+  }
+  captions(t, { y: t => t < TL.logo ? 1745 : 1580 });
+  post(t, flash, .15);
+}
+FP.init(render);
+</script></body></html>

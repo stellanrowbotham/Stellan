@@ -1,0 +1,11 @@
+{
+  "duck_db": -11,
+  "pa_chime": [29.2],
+  "lines": [
+    {"file": "vo/01.mp3", "at": 0.5, "who": "dog", "text": "Okay. Okay okay okay. The walker's here. Best part of my whole day!"},
+    {"file": "vo/02.mp3", "at": 6.3, "who": "dog", "text": "Squirrel at the park. Puddle at the corner. And she took a photo of me being extremely good."},
+    {"file": "vo/03.mp3", "at": 13.0, "who": "owner", "text": "Oh! A photo, the route, and \"walk done, had water.\" At 12:04. Every single day."},
+    {"file": "vo/04.mp3", "at": 21.8, "who": "pilot", "text": "The walk update bot sends every owner a photo, the route map, and a quick note the moment the walk ends."},
+    {"file": "vo/05.mp3", "at": 29.2, "who": "pilot", "text": "This is your FlowPilot speaking. Comment WALK and we'll show you how. You're still the captain."}
+  ]
+}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/lib.js"></script>
+<script>
+// ep40 · Food truck · Location-of-the-day auto-poster + DM auto-reply · F2 Phone chat (DM look) · CTA Follow for more
+const PX = 190, PY = 330, PW = 700, PH = 1240;
+const ASKS = ['where r u today?', 'Where\'s the truck??', 'are you open today', 'location pls 🙏', 'where you parked?', 'truck today??',
+  'what street today', 'are u downtown?', 'where are you 🌮', 'open for lunch?', 'which corner today?', 'WHERE ARE YOU'];
+const NAMES = ['Customer A', 'Customer B', 'Customer C', 'Customer D', 'Customer E', 'Customer F', 'Customer G', 'Customer H', 'Customer I', 'Customer J', 'Customer K', 'Customer L'];
+function emoji(e, x, y, sz, a = 1) { ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = '#000'; ctx.font = `${sz}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e, x, y); ctx.restore(); }
+function bg(t) {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#FF922B'); g.addColorStop(1, '#C2255C'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(255,255,255,.08)'; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.arc((i * 173 + t * 30) % (W + 200) - 100, 200 + (i * 211) % 1500, 60 + (i % 3) * 30, 0, 7); ctx.fill(); }
+}
+function phoneFrame() {
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 50; rr(PX - 18, PY - 18, PW + 36, PH + 36, 80); ctx.fillStyle = '#111'; ctx.fill(); ctx.restore();
+  rr(PX, PY, PW, PH, 64); ctx.fillStyle = '#fff'; ctx.fill();
+  rr(PX + PW / 2 - 90, PY + 18, 180, 36, 18); ctx.fillStyle = '#111'; ctx.fill();
+}
+function header(title, sub) {
+  ctx.fillStyle = '#fff'; ctx.fillRect(PX + 10, PY + 70, PW - 20, 110);
+  ctx.strokeStyle = '#E9ECEF'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(PX, PY + 180); ctx.lineTo(PX + PW, PY + 180); ctx.stroke();
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = `800 40px ${FONT}`; ctx.fillStyle = '#111'; ctx.fillText(title, PX + 50, PY + 112);
+  if (sub) { ctx.font = `600 26px ${FONT}`; ctx.fillStyle = '#868E96'; ctx.fillText(sub, PX + 50, PY + 152); }
+}
+function avatar(x, y, r, col, e) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); emoji(e, x, y + 2, r * 1.1); }
+function inbox(t) {
+  // DM requests pile up; badge count climbs; after bot, each gets a reply tick
+  const n = TL.dms.filter(d => t >= d).length;
+  header('Messages', 'Taco truck inbox (example)');
+  if (n) { const k = eBack(seg(t, TL.dms[n - 1], TL.dms[n - 1] + .25)); ctx.save(); ctx.translate(PX + PW - 90, PY + 112); ctx.scale(k * .2 + .8, k * .2 + .8);
+    ctx.fillStyle = '#FA5252'; ctx.beginPath(); ctx.arc(0, 0, 34, 0, 7); ctx.fill(); ctx.font = `900 32px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(t >= TL.replies[5] ? '0' : String(n), 0, 2); ctx.restore(); }
+  const shown = Math.min(n, 8), top = PY + 200;
+  for (let j = 0; j < shown; j++) {
+    const i = n - 1 - j, y = top + j * 128 + 60, k = j === 0 ? eOut(seg(t, TL.dms[i], TL.dms[i] + .3)) : 1;
+    ctx.save(); ctx.globalAlpha = k; ctx.translate(0, (1 - k) * -40);
+    avatar(PX + 80, y, 42, ['#FFD8A8', '#D0EBFF', '#D3F9D8', '#E5DBFF'][i % 4], ['🙂', '😋', '🤤', '😎'][i % 4]);
+    ctx.textAlign = 'left'; ctx.font = `800 30px ${FONT}`; ctx.fillStyle = '#111'; ctx.fillText(NAMES[i], PX + 145, y - 20);
+    const ri = TL.replies.findIndex((r, q) => q === Math.min(5, Math.floor(j * 6 / Math.max(shown, 1))));
+    const replied = t >= TL.replies[Math.min(5, j)] ;
+    ctx.font = `${replied ? 600 : 800} 28px ${FONT}`; ctx.fillStyle = replied ? '#2F9E44' : '#495057';
+    ctx.fillText(replied ? 'You: 📍 Today: Main & 5th, 11–3 ✓' : ASKS[i], PX + 145, y + 20);
+    if (!replied) { ctx.fillStyle = '#228BE6'; ctx.beginPath(); ctx.arc(PX + PW - 60, y, 12, 0, 7); ctx.fill(); }
+    ctx.restore();
+  }
+}
+function story(t) {
+  // the morning "today's spot" post slides over the inbox, then shrinks to a pinned card at the top
+  const a = seg(t, TL.story - .3, TL.story + .2) * (1 - seg(t, TL.replies[0] - .5, TL.replies[0] - .1)), s = 1;
+  if (a <= 0) return;
+  const cx = W / 2, cy = PY + 640;
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(cx, cy); ctx.scale(s, s);
+  rr(-300, -230, 600, 460, 40); const g = ctx.createLinearGradient(0, -230, 0, 230); g.addColorStop(0, '#FFD43B'); g.addColorStop(1, '#FF922B'); ctx.fillStyle = g; ctx.fill();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `900 40px ${FONT}`; ctx.fillStyle = '#5C2A00'; ctx.fillText('TODAY\'S SPOT 🚚', 0, -160);
+  emoji('📍', 0, -50, 110);
+  ctx.font = `900 50px ${FONT}`; ctx.fillStyle = '#111'; ctx.fillText('Main & 5th', 0, 60);
+  ctx.font = `800 36px ${FONT}`; ctx.fillStyle = '#5C2A00'; ctx.fillText('11 AM – 3 PM', 0, 120);
+  ctx.font = `700 24px ${FONT}`; ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillText('auto-posted 7:00 AM · example', 0, 180);
+  ctx.restore();
+}
+function chat(t) {
+  header('Customer B', 'Active now');
+  const msgs = [[TL.chat, 'in', 'Where\'s the truck today?? 🌮'], [TL.chat_r, 'out', '📍 Main & 5th, 11 AM–3 PM. See you soon! 🚚'], [TL.chat_c, 'in', 'Two blocks away! On my way! 🏃']];
+  let y = PY + 260;
+  msgs.forEach(([t0, side, txt]) => { if (t < t0) return; const k = eBack(seg(t, t0, t0 + .35));
+    ctx.font = `700 34px ${FONT}`; const lines = wrapText(txt, 440); const h = 40 + lines.length * 46, w = Math.max(...lines.map(l => ctx.measureText(l).width)) + 60;
+    const x = side === 'in' ? PX + 40 : PX + PW - 40 - w;
+    ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.scale(k, k); ctx.translate(-(x + w / 2), -(y + h / 2));
+    rr(x, y, w, h, 36); ctx.fillStyle = side === 'in' ? '#F1F3F5' : '#7048E8'; ctx.fill();
+    ctx.fillStyle = side === 'in' ? '#111' : '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; lines.forEach((l, i) => ctx.fillText(l, x + 30, y + 42 + i * 46));
+    if (side === 'out') { ctx.font = `700 22px ${FONT}`; ctx.fillStyle = '#868E96'; ctx.textAlign = 'right'; ctx.fillText('auto-reply · location bot', x + w, y + h + 24); }
+    ctx.restore(); y += h + 60; });
+}
+function lineScene(t) {
+  const a = seg(t, TL.line - .3, TL.line + .2); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a;
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#74C0FC'); g.addColorStop(.62, '#D0EBFF'); g.addColorStop(.62, '#868E96'); g.addColorStop(1, '#495057'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#FCC419'; ctx.beginPath(); ctx.arc(880, 260, 80, 0, 7); ctx.fill();
+  ctx.save(); ctx.translate(300, 1000); ctx.scale(-1, 1); emoji('🚚', 0, 0, 380); ctx.restore();
+  rr(130, 640, 340, 90, 24); ctx.fillStyle = '#C2255C'; ctx.fill(); ctx.font = `900 44px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('TACOS 🌮', 300, 686);
+  emoji('👨‍🍳', 380, 960, 110);
+  TL.people.forEach((p, i) => { const k = eBack(seg(t, p, p + .35)); if (k <= 0) return; emoji(['🧍', '🧍‍♀️', '🧑', '🧍‍♂️', '👩', '🧔', '👱'][i], 560 + i * 72, 1080 - (i % 2) * 14, 110 * k); });
+  if (t > TL.untouched) { const k = eBack(seg(t, TL.untouched, TL.untouched + .4)); ctx.save(); ctx.translate(W / 2, 460); ctx.scale(k, k);
+    rr(-370, -70, 740, 140, 70); ctx.fillStyle = '#fff'; ctx.fill(); ctx.font = `900 44px ${FONT}`; ctx.fillStyle = '#111'; ctx.textAlign = 'center'; ctx.fillText('📱 Phone touched: 0 times', 0, 3); ctx.restore(); }
+  ctx.restore();
+}
+function render(t) {
+  let flash = 0;
+  if (t < TL.logo) {
+    bg(t);
+    if (t < TL.line) {
+      phoneFrame();
+      ctx.save(); rr(PX, PY, PW, PH, 64); ctx.clip();
+      if (t < TL.chat) { inbox(t); story(t); } else chat(t);
+      ctx.restore();
+      // owner panic at the grill during the DM flood
+      const op = 1 - seg(t, TL.bot - .3, TL.bot);
+      if (op > 0) { emoji('👨‍🍳', 150, 1540 + Math.sin(t * 18) * 6, 150, op); emoji('🔥', 260, 1600 + Math.sin(t * 11) * 8, 80, op); emoji('💦', 70, 1440, 60, op * (.5 + .5 * Math.sin(t * 6))); }
+      // bot badge
+      const bk = eBack(seg(t, TL.bot, TL.bot + .5)); if (bk > 0) { robot(985, 1230, 120 * bk, t, C.mint); rr(895, 1310, 180, 50, 25); ctx.fillStyle = 'rgba(0,0,0,.75)'; ctx.fill(); ctx.font = `900 24px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('LOCATION BOT', 985, 1336); }
+      ctx.font = `900 58px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(t < TL.bot ? 'Where\'s the truck today? 🌮' : 'Posted. Answered. Automatically.', W / 2, 200);
+    }
+    lineScene(t);
+    rr(40, 1640, W - 80, 190, 40); ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fill();
+    if (t > TL.logo - .35) { ctx.fillStyle = `rgba(0,0,0,${seg(t, TL.logo - .35, TL.logo)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    logoEnding(t, TL.logo, { cy: 600, cta: 'Follow for more bots 🚚', footer: 'Your spot posted. Your DMs answered. You stay in control.' });
+    flash = .6 * (1 - seg(t, TL.logo, TL.logo + .4));
+  }
+  captions(t, { y: t => t < TL.logo ? 1745 : 1580 });
+  post(t, flash, .15);
+}
+FP.init(render);
+</script></body></html>

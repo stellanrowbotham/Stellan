@@ -1,0 +1,90 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/lib.js"></script>
+<script>
+// ep42 · Locksmith · 24/7 emergency triage bot · F1-style noir night scene · CTA DM "PLAN"
+WHO.noir = ['THE NARRATOR', '#FFD43B'];
+const GOLD = '#FFD43B';
+function emoji(e, x, y, sz, a = 1) { ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = '#000'; ctx.font = `${sz}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e, x, y); ctx.restore(); }
+function rain(t, a = 1) { const r = mulberry(7); ctx.strokeStyle = `rgba(180,200,255,${.28 * a})`; ctx.lineWidth = 2;
+  for (let i = 0; i < 140; i++) { const x = r() * W, sp = 900 + r() * 600, y = (r() * H + t * sp) % (H + 100) - 50; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 12, y + 46); ctx.stroke(); } }
+function vignette() { const g = ctx.createRadialGradient(W / 2, H / 2, 300, W / 2, H / 2, 1200); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.75)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+function doorScene(t, msg = true) {
+  ctx.fillStyle = '#0B0F1A'; ctx.fillRect(0, 0, W, H);
+  // street lamp cone
+  const g = ctx.createRadialGradient(780, 330, 20, 780, 700, 700); g.addColorStop(0, 'rgba(255,212,59,.35)'); g.addColorStop(1, 'rgba(255,212,59,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(780, 330); ctx.lineTo(380, 1500); ctx.lineTo(1180, 1500); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#222'; ctx.fillRect(772, 330, 16, 1180); ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(780, 330, 26, 0, 7); ctx.fill();
+  // building + door
+  ctx.fillStyle = '#151B2B'; ctx.fillRect(60, 500, 560, 1020);
+  rr(200, 900, 280, 520, 12); ctx.fillStyle = '#2B1D14'; ctx.fill(); ctx.strokeStyle = '#000'; ctx.lineWidth = 6; ctx.stroke();
+  ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(440, 1170, 14, 0, 7); ctx.fill();
+  ctx.fillStyle = '#1C2540'; ctx.fillRect(0, 1500, W, 420);
+  // keys inside (seen through the window), person shivering outside
+  rr(240, 960, 200, 120, 8); ctx.fillStyle = 'rgba(255,212,59,.15)'; ctx.fill(); emoji('🔑', 340, 1020, 60);
+  const shiver = Math.sin(t * 40) * 4; emoji('🧍', 620 + shiver, 1360, 230); rr(700, 1110, 110, 100, 40); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fill(); emoji('🥶', 755 + shiver * .3, 1160, 64);
+  // clock
+  ctx.save(); ctx.font = `900 120px "Courier New", monospace`; ctx.fillStyle = '#FF6B6B'; ctx.shadowColor = '#FF6B6B'; ctx.shadowBlur = 30; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('1:00 AM', W / 2, 260); ctx.restore();
+  // the message
+  const m = msg ? seg(t, TL.msg, TL.msg + .35) : 0; if (m > 0) { ctx.save(); ctx.translate(W / 2, 720); ctx.scale(eBack(m), eBack(m));
+    rr(-400, -90, 800, 180, 40); ctx.fillStyle = '#F1F3F5'; ctx.fill(); ctx.font = `800 40px ${FONT}`; ctx.fillStyle = '#111'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('Hi… I\'m locked out 😩', 0, -28); ctx.fillText('Is anyone awake?', 0, 32); ctx.font = `700 24px ${FONT}`; ctx.fillStyle = '#868E96'; ctx.fillText('sent 1:02 AM', 280, 110); ctx.restore(); }
+}
+function driveScene(t) {
+  ctx.fillStyle = '#070A12'; ctx.fillRect(0, 0, W, H);
+  // road with moving dashes, van, headlights
+  ctx.fillStyle = '#141824'; ctx.beginPath(); ctx.moveTo(W / 2 - 60, 700); ctx.lineTo(W / 2 + 60, 700); ctx.lineTo(W + 300, 1600); ctx.lineTo(-300, 1600); ctx.fill();
+  ctx.fillStyle = GOLD; for (let k = 0; k < 8; k++) { const p = ((k / 8) + t * .6) % 1, y = 700 + p * p * 900, w = 4 + p * 26, h = 10 + p * 80; ctx.fillRect(W / 2 - w / 2, y, w, h); }
+  const g = ctx.createRadialGradient(W / 2, 1300, 50, W / 2, 1000, 600); g.addColorStop(0, 'rgba(255,240,180,.3)'); g.addColorStop(1, 'rgba(255,240,180,0)'); ctx.fillStyle = g; ctx.fillRect(0, 600, W, 1000);
+  emoji('🚐', W / 2, 1380 + Math.sin(t * 7) * 4, 300);
+  ctx.save(); ctx.font = `900 46px ${FONT}`; ctx.fillStyle = '#ADB5BD'; ctx.textAlign = 'center'; ctx.fillText('THE LOCKSMITH · ON A JOB', W / 2, 420); ctx.restore();
+  // phone on the dash, then the bot wakes
+  const wk = seg(t, TL.wake, TL.wake + .6);
+  rr(720, 520, 230, 400, 30); ctx.fillStyle = '#111'; ctx.fill(); rr(735, 545, 200, 350, 20); ctx.fillStyle = wk > 0 ? mix('#111', '#0E2A2A', wk) : '#111'; ctx.fill();
+  if (wk > 0) { robot(835, 720, 110 * eBack(wk), t, C.mint); ctx.font = `900 26px ${FONT}`; ctx.fillStyle = C.mint; ctx.textAlign = 'center'; ctx.fillText('AWAKE 24/7', 835, 860); }
+}
+function chatScene(t) {
+  ctx.fillStyle = '#0B0F1A'; ctx.fillRect(0, 0, W, H);
+  const PX = 150, PY = 230, PW = 780, PH = 1360;
+  rr(PX - 16, PY - 16, PW + 32, PH + 32, 70); ctx.fillStyle = '#000'; ctx.fill(); rr(PX, PY, PW, PH, 56); ctx.fillStyle = '#12161F'; ctx.fill();
+  ctx.font = `800 38px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('🔐 24/7 Locksmith · triage bot', PX + 40, PY + 70);
+  const msgs = [[TL.msg - 99, 'in', 'Hi… I\'m locked out. Anyone awake?'], [TL.bot1, 'out', 'I\'m here 🔐 A few quick questions:'], [TL.q[0], 'out', 'Home or car?'], [TL.a[0], 'in', '🏠 Home'],
+    [TL.q[1], 'out', 'What\'s the address?'], [TL.a[1], 'in', '📍 12 Example St'], [TL.q[2], 'out', 'Is anyone in danger?'], [TL.a[2], 'in', 'No, just cold 🥶'],
+    [TL.sent, 'out', '✅ Sent to the locksmith. They\'re on the way.']];
+  let y = PY + 150; const vis = msgs.filter(m => t >= m[0]); const startI = Math.max(0, vis.length - 8);
+  vis.slice(startI).forEach(([t0, side, txt]) => { const k = eBack(seg(t, t0, t0 + .3)); ctx.font = `700 34px ${FONT}`; const lines = wrapText(txt, 520);
+    const h = 30 + lines.length * 44, w = Math.max(...lines.map(l => ctx.measureText(l).width)) + 56, x = side === 'in' ? PX + 30 : PX + PW - 30 - w;
+    ctx.save(); ctx.globalAlpha = Math.min(1, k); rr(x, y, w, h, 30); ctx.fillStyle = side === 'in' ? '#2C3240' : (txt.startsWith('✅') ? '#2B8A3E' : '#1098AD'); ctx.fill();
+    ctx.fillStyle = '#fff'; lines.forEach((l, i) => ctx.fillText(l, x + 28, y + 37 + i * 44)); ctx.restore(); y += h + 26; });
+  ctx.font = `700 24px ${FONT}`; ctx.fillStyle = '#868E96'; ctx.textAlign = 'center'; ctx.fillText('example conversation', W / 2, PY + PH - 40);
+}
+function closeScene(t) {
+  doorScene(t, false);
+  ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(0, 0, W, H);
+  // headlights sweep in
+  const hl = seg(t, TL.relief, TL.relief + 2); const g = ctx.createRadialGradient(W, 1450, 30, W, 1450, 900 * hl + 1); g.addColorStop(0, 'rgba(255,240,180,.5)'); g.addColorStop(1, 'rgba(255,240,180,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  emoji('🚐', lerp(1300, 900, eOut(hl)), 1470, 220);
+  rr(700, 1110, 110, 100, 40); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fill(); emoji('😮‍💨', 755, 1160, 64);
+  const s = seg(t, TL.closed, TL.closed + .3); if (s > 0) { ctx.save(); ctx.translate(W / 2, 620); ctx.rotate(-.15); ctx.scale(2 - eOut(s), 2 - eOut(s)); ctx.globalAlpha = s;
+    ctx.strokeStyle = GOLD; ctx.lineWidth = 12; rr(-360, -100, 720, 200, 20); ctx.stroke(); ctx.font = `900 96px ${FONT}`; ctx.fillStyle = GOLD; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('CASE CLOSED', 0, 6); ctx.restore(); }
+}
+function render(t) {
+  let flash = 0;
+  if (t < TL.logo) {
+    if (t < TL.drive) doorScene(t); else if (t < TL.chat) driveScene(t); else if (t < TL.relief) chatScene(t); else closeScene(t);
+    // quick fade between scenes
+    [TL.drive, TL.chat, TL.relief].forEach(c => { const a = 1 - Math.abs(t - c) / .25; if (a > 0) { ctx.fillStyle = `rgba(0,0,0,${a})`; ctx.fillRect(0, 0, W, H); } });
+    if (t < TL.chat || t >= TL.relief) rain(t);
+    vignette();
+    rr(40, 1640, W - 80, 190, 40); ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.fill();
+    if (t > TL.logo - .35) { ctx.fillStyle = `rgba(0,0,0,${seg(t, TL.logo - .35, TL.logo)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    logoEnding(t, TL.logo, { cy: 600, cta: 'DM “PLAN” 🔐', footer: 'Your night shift, triaged. You stay in control.' });
+    flash = .6 * (1 - seg(t, TL.logo, TL.logo + .4));
+  }
+  captions(t, { y: t => t < TL.logo ? 1745 : 1580 });
+  post(t, flash, .15);
+}
+FP.init(render);
+</script></body></html>

@@ -1,0 +1,11 @@
+{
+  "duck_db": -11,
+  "pa_chime": [36.4],
+  "lines": [
+    {"file": "vo/01.mp3", "at": 0.3, "who": "artist", "text": "New tattoo booking. It printed a receipt. Let's read it."},
+    {"file": "vo/02.mp3", "at": 5.0, "who": "artist", "text": "Item one. Deposit... paid. Automatically. Item two. Design reference... received. Item three. Prep reminder... sent the day before."},
+    {"file": "vo/03.mp3", "at": 16.8, "who": "artist", "text": "Item four. Aftercare. Day one, day three, day seven. Item five. DMs I had to answer... zero. Huh."},
+    {"file": "vo/04.mp3", "at": 28.6, "who": "pilot", "text": "The deposit and aftercare bot takes the deposit, sends the prep, and checks in while it heals, so you can stay on the needle."},
+    {"file": "vo/05.mp3", "at": 36.6, "who": "pilot", "text": "This is your FlowPilot speaking. Save this post for your studio. You're still the captain."}
+  ]
+}

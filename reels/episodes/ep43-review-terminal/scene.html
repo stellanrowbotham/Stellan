@@ -1,0 +1,73 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/lib.js"></script>
+<script>
+// ep43 · Any business · Google review reply bot · F15 Retro terminal · CTA Comment your niche
+WHO.terminal = ['THE TERMINAL', '#69DB7C'];
+const G = '#69DB7C', DIM = '#2F9E44', AMB = '#FFD43B', RED = '#FF6B6B', MONO = '"Courier New", monospace';
+const SX = 90, SY = 240, SW = 900, SH = 1300, LH = 56;
+function emoji(e, x, y, sz, a = 1) { ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = '#000'; ctx.font = `${sz}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e, x, y); ctx.restore(); }
+// [start, text, color, typeSpeed(chars/s)]
+let L = null; const mkL = () => [
+  [0.4, 'reviews@yourbusiness:~$ status', G, 40], [1.2, 'new reviews ........ 40 (example)', AMB, 0], [1.9, 'replied ............ 0', RED, 0],
+  [TL.cmd, '$ reply_to_reviews --in-my-voice', G, 18], [TL.recv, '> command received', DIM, 0],
+  [TL.read, '> review #1  ★★★★★', AMB, 0], [TL.read + .6, '  "Fast, friendly, fixed it same day!"', '#fff', 0],
+  [TL.draft, '> draft: "Thank you so much! We loved', G, 22], [TL.draft + 1.8, '  helping out. See you next time!"', G, 22],
+  [TL.wait, '> waiting for owner approval… [Y/n]', AMB, 0]];
+function termLines(t) {
+  const out = []; if (!L) L = mkL();
+  L.forEach(([t0, s, c, sp]) => { if (t < t0) return; const n = sp ? Math.min(s.length, Math.floor((t - t0) * sp)) : s.length; out.push([s.slice(0, n), c, n < s.length]); });
+  TL.ok.forEach((t0, i) => { if (t >= t0) out.push([`Y  ✓ reply #${i + 1} posted`, G, false]); });
+  if (t >= TL.ff) { const n = Math.min(39, 3 + Math.floor((t - TL.ff) / (TL.ff_end - TL.ff) * 36)); out.push([`>> drafting… ${n}/39 ready for approval`, G, false]); }
+  if (t >= TL.flag) { out.push(['!! review #40  ★☆☆☆☆', RED, false]); out.push(['!! flagged for owner. no auto-reply.', RED, false]); }
+  return out;
+}
+function crt(t) {
+  ctx.fillStyle = '#0A0F0A'; ctx.fillRect(0, 0, W, H);
+  rr(SX - 40, SY - 60, SW + 80, SH + 120, 60); ctx.fillStyle = '#2B2B26'; ctx.fill();
+  rr(SX, SY, SW, SH, 40); ctx.fillStyle = '#031203'; ctx.fill();
+  ctx.save(); rr(SX, SY, SW, SH, 40); ctx.clip();
+  const lines = termLines(t), maxL = Math.floor((SH - 80) / LH), start = Math.max(0, lines.length - maxL);
+  ctx.font = `700 36px ${MONO}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  lines.slice(start).forEach(([s, c, typing], i) => { const y = SY + 60 + i * LH; ctx.shadowColor = c; ctx.shadowBlur = 12; ctx.fillStyle = c; ctx.fillText(s, SX + 40, y);
+    if (i === lines.length - start - 1 && Math.floor(t * 2.5) % 2 === 0) { const w = ctx.measureText(s).width; ctx.fillRect(SX + 46 + w, y - 18, 20, 36); } });
+  ctx.shadowBlur = 0;
+  // scanlines + flicker
+  ctx.fillStyle = 'rgba(0,0,0,.25)'; for (let y = SY; y < SY + SH; y += 6) ctx.fillRect(SX, y, SW, 2);
+  ctx.fillStyle = `rgba(105,219,124,${.03 + .02 * Math.sin(t * 50)})`; ctx.fillRect(SX, SY, SW, SH);
+  ctx.restore();
+  ctx.font = `800 30px ${MONO}`; ctx.fillStyle = '#868E96'; ctx.textAlign = 'center'; ctx.fillText('REVIEW-REPLY BOT v1.0', W / 2, SY - 25);
+  // owner reaction
+  const face = t < TL.cmd ? '😩' : t < 17.2 ? '😐' : t < TL.ff ? '😮' : t < TL.flag ? '😄' : '🧐';
+  emoji(face, 150, SY + SH + 10, 130);
+  if (t >= TL.ok[0] && t < TL.ff + .5) { const k = TL.ok.filter(o => t >= o).length; ctx.font = `900 40px ${FONT}`; ctx.fillStyle = G; ctx.textAlign = 'left'; ctx.fillText('👍 Approve ×' + k, 230, SY + SH + 14); }
+}
+function bot(t) {
+  const a = seg(t, TL.bot - .3, TL.bot + .2); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#031203'; ctx.fillRect(0, 0, W, H);
+  ctx.font = `900 60px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = G; ctx.fillText('THE REVIEW', W / 2, 220); ctx.fillStyle = '#fff'; ctx.fillText('REPLY BOT', W / 2, 292);
+  robot(W / 2, 480, 150 * eBack(seg(t, TL.bot, TL.bot + .5)), t, C.mint);
+  [['✍️', 'Drafts every reply', 'in your tone, from your past replies'], ['👍', 'You tap approve', 'nothing posts without your OK'], ['🚩', 'Tricky ones come to you', 'low ratings are flagged first']].forEach(([e, h, s], i) => {
+    const k = eOut(seg(t, TL.steps[i], TL.steps[i] + .4)); if (k <= 0) return; const y = 740 + i * 250;
+    ctx.save(); ctx.globalAlpha *= k; ctx.translate((1 - k) * 80, 0);
+    rr(90, y - 95, 900, 190, 40); ctx.fillStyle = '#0B2A0B'; ctx.fill(); ctx.strokeStyle = 'rgba(105,219,124,.5)'; ctx.lineWidth = 3; ctx.stroke();
+    emoji(e, 190, y, 90); ctx.textAlign = 'left'; ctx.font = `900 46px ${FONT}`; ctx.fillStyle = '#fff'; ctx.fillText(h, 280, y - 26);
+    ctx.font = `700 30px ${FONT}`; ctx.fillStyle = '#8CE99A'; ctx.fillText(s, 280, y + 32); ctx.restore(); });
+  ctx.restore();
+}
+function render(t) {
+  let flash = 0;
+  if (t < TL.logo) {
+    crt(t); bot(t);
+    rr(40, 1640, W - 80, 190, 40); ctx.fillStyle = 'rgba(0,0,0,.75)'; ctx.fill();
+    if (t > TL.logo - .35) { ctx.fillStyle = `rgba(0,0,0,${seg(t, TL.logo - .35, TL.logo)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    logoEnding(t, TL.logo, { cy: 600, cta: 'Comment your niche 👇', footer: 'Every review answered, in your voice. You stay in control.' });
+    flash = .6 * (1 - seg(t, TL.logo, TL.logo + .4));
+  }
+  captions(t, { y: t => t < TL.logo ? 1745 : 1580 });
+  post(t, flash, .15);
+}
+FP.init(render);
+</script></body></html>

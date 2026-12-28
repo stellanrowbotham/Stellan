@@ -1,0 +1,98 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/lib.js"></script>
+<script>
+// ep44 · Landscaping (snow) · Snow-removal route + client alert bot · F6 Clock spin · Seasonal first snowfall · CTA Save this
+WHO.plow = ['THE PLOW DRIVER', '#74C0FC'];
+const ROWS = [620, 900, 1180], COLS = [180, 420, 660, 900];
+// snake route order: row 0 L->R, row 1 R->L, row 2 L->R
+const STOPS = []; ROWS.forEach((y, r) => { const cs = r % 2 ? [...COLS].reverse() : COLS; cs.forEach(x => STOPS.push([x, y])); });
+const HERS = 6;
+function emoji(e, x, y, sz, a = 1) { ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = '#000'; ctx.font = `${sz}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e, x, y); ctx.restore(); }
+function snow(t, a = 1) { const r = mulberry(11); ctx.fillStyle = `rgba(255,255,255,${.8 * a})`;
+  for (let i = 0; i < 90; i++) { const x0 = r() * W, sp = 50 + r() * 90, s = 3 + r() * 6, y = (r() * H + t * sp) % H; ctx.beginPath(); ctx.arc(x0 + Math.sin(t * .8 + i) * 25, y, s, 0, 7); ctx.fill(); } }
+function clockText(t) { const m = Math.round(299 + Math.min(t, TL.logo) / TL.logo * 131); const h = Math.floor(m / 60), mm = m % 60; return `${h}:${String(mm).padStart(2, '0')} AM`; }
+function truckPos(t) { const c = TL.clears; if (t <= c[0]) { const k = seg(t, 1.0, c[0]); return [lerp(-60, STOPS[0][0], eIO(k)), STOPS[0][1] + 110]; }
+  for (let i = 1; i < c.length; i++) if (t <= c[i]) { const a = STOPS[i - 1], b = STOPS[i], k = eIO(seg(t, c[i] - Math.min(1.6, c[i] - c[i - 1]), c[i])); return [lerp(a[0], b[0], k), lerp(a[1], b[1], k) + 110]; }
+  return [STOPS[11][0], STOPS[11][1] + 110]; }
+function map(t) {
+  const sky = ctx.createLinearGradient(0, 0, 0, H); const dawn = seg(t, 14, TL.logo);
+  sky.addColorStop(0, mix('#0B1530', '#5C7CBA', dawn)); sky.addColorStop(1, mix('#1B2A4A', '#F7C59F', dawn)); ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+  // snowy ground + roads
+  ctx.fillStyle = '#E9F1FA'; ctx.fillRect(0, 470, W, 940);
+  ctx.fillStyle = '#C5D3E3'; ROWS.forEach(y => ctx.fillRect(0, y + 95, W, 40));
+  STOPS.forEach(([x, y], i) => {
+    const done = t >= TL.clears[i];
+    // house
+    ctx.fillStyle = ['#FFD8A8', '#D0EBFF', '#FFC9C9', '#E5DBFF'][i % 4]; ctx.fillRect(x - 60, y - 70, 120, 80);
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(x - 75, y - 70); ctx.lineTo(x, y - 130); ctx.lineTo(x + 75, y - 70); ctx.fill();
+    ctx.fillStyle = 'rgba(255,212,59,.9)'; ctx.fillRect(x - 35, y - 50, 24, 22);
+    // driveway: white snow until cleared
+    const k = seg(t, TL.clears[i] - .35, TL.clears[i]);
+    ctx.fillStyle = done ? '#6C757D' : mix('#FFFFFF', '#6C757D', k); ctx.fillRect(x - 28, y + 10, 56, 86);
+    if (done) { const s = eBack(seg(t, TL.clears[i], TL.clears[i] + .35)); ctx.save(); ctx.translate(x + 55, y - 95); ctx.scale(s, s); ctx.fillStyle = '#2B8A3E'; ctx.beginPath(); ctx.arc(0, 0, 26, 0, 7); ctx.fill();
+      ctx.font = `900 30px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('✓', 0, 2); ctx.restore(); }
+    if (i === HERS) { ctx.font = `900 24px ${FONT}`; ctx.fillStyle = '#C2255C'; ctx.textAlign = 'center'; ctx.fillText('CLIENT G', x, y + 128); }
+  });
+  const [tx, ty] = truckPos(t); emoji('🚜', tx, ty, 90);
+  // clock + counter
+  ctx.save(); rr(W / 2 - 300, 150, 600, 170, 40); ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fill();
+  ctx.font = `900 110px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('⏰ ' + clockText(t), W / 2, 238); ctx.restore();
+  const n = TL.clears.filter(c => t >= c).length;
+  ctx.font = `900 46px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(`Driveways cleared: ${n} / 12`, W / 2, 400);
+  snow(t, 1 - .6 * seg(t, 20, 34));
+}
+function flashback(t) {
+  const a = seg(t, TL.fb, TL.fb + .3) * (1 - seg(t, TL.fb_end - .3, TL.fb_end)); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(45,30,15,.97)'; ctx.fillRect(0, 0, W, H);
+  ctx.font = `900 60px ${FONT}`; ctx.fillStyle = '#FFE8CC'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('LAST WINTER…', W / 2, 520);
+  TL.rings.forEach((r, i) => { const k = seg(t, r, r + .3); if (k <= 0) return; const x = 290 + (i % 2) * 500, y = 700 + Math.floor(i / 2) * 260;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(t * 30) * .12); emoji('📞', 0, 0, 130 * eBack(k)); ctx.restore();
+    ctx.font = `800 28px ${FONT}`; ctx.fillStyle = '#FF8787'; ctx.fillText('"When are you coming?"', x, y + 85); });
+  emoji('😫', W / 2, 1500, 130);
+  ctx.restore();
+}
+function textBubble(t) {
+  const a = seg(t, TL.text - .2, TL.text + .2) * (1 - seg(t, 20.2, 20.6)); if (a <= 0) return;
+  const [x, y] = STOPS[HERS]; ctx.save(); ctx.globalAlpha = a;
+  rr(120, y - 380, 840, 200, 40); ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#1C7ED6'; ctx.lineWidth = 5; ctx.stroke();
+  ctx.font = `800 26px ${FONT}`; ctx.fillStyle = '#868E96'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('📲 Snow Route Bot · 5:34 AM', 160, y - 335);
+  ctx.font = `900 44px ${FONT}`; ctx.fillStyle = '#111'; ctx.fillText('Your plow is 3 stops away 🚜', 160, y - 270);
+  ctx.font = `700 30px ${FONT}`; ctx.fillStyle = '#495057'; ctx.fillText('Please move cars off the driveway.', 160, y - 215);
+  ctx.restore();
+}
+function photoBubble(t) {
+  const c = TL.clears[HERS]; const a = seg(t, c, c + .3) * (1 - seg(t, 33.2, 33.6)); if (a <= 0) return;
+  const [x, y] = STOPS[HERS]; ctx.save(); ctx.globalAlpha = a;
+  rr(110, y - 400, 860, 250, 40); ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#2B8A3E'; ctx.lineWidth = 5; ctx.stroke();
+  rr(140, y - 375, 200, 200, 20); ctx.fillStyle = '#6C757D'; ctx.fill(); emoji('🏠', 240, y - 300, 90); ctx.fillStyle = '#495057'; ctx.fillRect(210, y - 250, 60, 60);
+  ctx.font = `900 44px ${FONT}`; ctx.fillStyle = '#2B8A3E'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('✅ Driveway cleared', 370, y - 320);
+  ctx.font = `700 30px ${FONT}`; ctx.fillStyle = '#495057'; ctx.fillText('Photo attached · have a warm day!', 370, y - 260);
+  ctx.restore();
+}
+function chips(t) {
+  if (t < TL.chips[0] - .3 || t > 29.2) return; const a = seg(t, TL.chips[0] - .3, TL.chips[0]) * (1 - seg(t, 28.9, 29.2));
+  ctx.save(); ctx.globalAlpha = a; rr(40, 1420, W - 80, 200, 40); ctx.fillStyle = 'rgba(11,37,69,.92)'; ctx.fill();
+  robot(130, 1520, 80, t, C.mint);
+  [['🗺️', 'Plans the stops'], ['📲', 'Texts when close'], ['📸', '"Cleared" photo']].forEach(([e, s], i) => { const k = eOut(seg(t, TL.chips[i], TL.chips[i] + .3)); if (k <= 0) return;
+    ctx.globalAlpha = a * k; emoji(e, 270 + i * 260, 1490, 56); ctx.font = `800 28px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(s, 270 + i * 260, 1560); });
+  ctx.restore();
+}
+function zero(t) { if (t < TL.zero) return; const k = eBack(seg(t, TL.zero, TL.zero + .4)); ctx.save(); ctx.translate(W / 2, 1500); ctx.scale(k, k);
+  rr(-400, -80, 800, 160, 80); ctx.fillStyle = '#fff'; ctx.fill(); ctx.font = `900 54px ${FONT}`; ctx.fillStyle = '#111'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('📞 Phone calls: 0', 0, 3); ctx.restore(); }
+function render(t) {
+  let flash = 0;
+  if (t < TL.logo) {
+    map(t); textBubble(t); photoBubble(t); chips(t); zero(t); flashback(t);
+    rr(40, 1640, W - 80, 190, 40); ctx.fillStyle = 'rgba(0,0,0,.65)'; ctx.fill();
+    if (t > TL.logo - .35) { ctx.fillStyle = `rgba(0,0,0,${seg(t, TL.logo - .35, TL.logo)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    logoEnding(t, TL.logo, { cy: 600, cta: 'Save this before the first snowfall ❄️', footer: 'Routes planned, clients updated. You stay in control.' });
+    flash = .6 * (1 - seg(t, TL.logo, TL.logo + .4));
+  }
+  captions(t, { y: t => t < TL.logo ? 1745 : 1580 });
+  post(t, flash, .15);
+}
+FP.init(render);
+</script></body></html>

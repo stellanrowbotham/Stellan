@@ -1,0 +1,12 @@
+{
+  "duck_db": -11,
+  "pa_chime": [37.2],
+  "lines": [
+    {"file": "vo/01.mp3", "at": 0.3, "who": "owner", "text": "Forty new Google reviews... and I haven't replied to a single one."},
+    {"file": "vo/02.mp3", "at": 8.6, "who": "terminal", "text": "Command received. Reading review one. Five stars. Drafting a thank-you... in your voice. Waiting for approval."},
+    {"file": "vo/03.mp3", "at": 17.2, "who": "owner", "text": "Wait, it waits for my OK? ...Approve. Approve. Approve."},
+    {"file": "vo/04.mp3", "at": 24.6, "who": "terminal", "text": "One-star review detected. Flagged for the owner. No auto-reply."},
+    {"file": "vo/05.mp3", "at": 29.9, "who": "pilot", "text": "The review reply bot drafts every reply in your tone. You tap approve, and the tricky ones come to you first."},
+    {"file": "vo/06.mp3", "at": 37.4, "who": "pilot", "text": "This is your FlowPilot speaking. Comment your niche below. You're still the captain."}
+  ]
+}

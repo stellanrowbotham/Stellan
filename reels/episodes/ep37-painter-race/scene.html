@@ -1,0 +1,107 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/lib.js"></script>
+<script>
+// ep37 · House painter · Estimate follow-up bot · F4 Race (paint-drying championship) · CTA Comment "PAINT"
+const INK = '#1D1B2F';
+function emoji(e, x, y, sz, a = 1) { ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = '#000'; ctx.font = `${sz}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e, x, y); ctx.restore(); }
+const dry = t => seg(t, TL.dry0, TL.dry1);
+function bg(t) {
+  ctx.fillStyle = '#FFF4E0'; ctx.fillRect(0, 0, W, H);
+  // drop-cloth stripes
+  for (let i = 0; i < 12; i++) { ctx.fillStyle = i % 2 ? 'rgba(255,183,77,.10)' : 'rgba(77,182,255,.07)'; ctx.fillRect(0, i * 170, W, 85); }
+}
+function header(t) {
+  const k = eBack(seg(t, .02, .35));
+  ctx.save(); ctx.translate(W / 2, 140); ctx.scale(k, k); ctx.rotate(-.02);
+  rr(-490, -80, 980, 160, 40); ctx.fillStyle = INK; ctx.fill();
+  ctx.font = `900 46px ${FONT}`; ctx.fillStyle = '#FFB74D'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('THE PAINT-DRYING', 0, -24); ctx.fillStyle = '#fff'; ctx.fillText('CHAMPIONSHIP 🏁', 0, 32); ctx.restore();
+  // shared dry-o-meter: the paint is the clock
+  const d = dry(t);
+  rr(90, 265, 900, 90, 45); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
+  if (d > 0) { rr(100, 275, 880 * d, 70, 35); ctx.fillStyle = mix('#7FD1FF', '#B0A89A', d); ctx.fill(); }
+  ctx.font = `900 36px ${FONT}`; ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(t < TL.go ? 'DRY-O-METER · WET PAINT 💧' : d < 1 ? `DRY-O-METER · ${Math.round(d * 100)}% dry` : 'DRY-O-METER · DRY ✓', W / 2, 311);
+}
+function wall(x, y, w, h, t, col) {
+  const d = dry(t);
+  rr(x, y, w, h, 20); ctx.fillStyle = col; ctx.fill();
+  // roller stroke grows in before the start
+  const p = eOut(seg(t, .3, 3.8));
+  ctx.save(); rr(x, y, w, h, 20); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillRect(x, y + h * p, w, h * (1 - p));
+  // wet sheen fades as it dries
+  ctx.globalAlpha = (1 - d) * .55; ctx.fillStyle = '#fff';
+  for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(x + 60 + i * 90, y + 50 + ((t * 30 + i * 60) % (h - 60)), 14, 34, .3, 0, 7); ctx.fill(); }
+  ctx.restore();
+  ctx.save(); ctx.translate(x + 125, y + h - 40); ctx.rotate(-.05); rr(-110, -26, 220, 52, 10); ctx.fillStyle = d < 1 ? '#FFE066' : '#B2F2BB'; ctx.fill();
+  ctx.font = `900 26px ${FONT}`; ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(d < 1 ? 'WET PAINT' : 'DRY', 0, 2); ctx.restore();
+}
+function bubble(x, y, w, txt, col, fg, k, tail = 'l') {
+  if (k <= 0) return; ctx.save(); ctx.translate(x + w / 2, y); ctx.scale(k, k);
+  ctx.font = `800 30px ${FONT}`; const L = wrapText(txt, w - 50), h = 30 + L.length * 40;
+  rr(-w / 2, -h / 2, w, h, 26); ctx.fillStyle = col; ctx.fill();
+  ctx.fillStyle = fg; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; L.forEach((l, j) => ctx.fillText(l, -w / 2 + 24, -h / 2 + 36 + j * 40));
+  ctx.restore();
+}
+function lane(t, i) {
+  const y0 = i === 0 ? 400 : 900, h = 460, won = i === 1 && t >= TL.win;
+  rr(40, y0, W - 80, h, 36); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = won ? 10 : 5; ctx.strokeStyle = won ? '#2F9E44' : 'rgba(29,27,47,.25)'; ctx.stroke();
+  ctx.font = `900 34px ${FONT}`; ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText(i === 0 ? 'LANE 1 · no follow-up' : 'LANE 2 · follow-up bot 🤖', 80, y0 + 50);
+  wall(80, y0 + 90, 320, 330, t, i === 0 ? '#FF8A65' : '#4DABF7');
+  emoji('🧑‍🎨', 360, y0 + 380, 90);
+  // chat column
+  const cx = 440, cw = 560;
+  const est = eBack(seg(t, TL.go, TL.go + .35));
+  bubble(cx, y0 + 140, cw, '📄 Here\u2019s your estimate!', '#E7F5FF', INK, est);
+  if (i === 0) {
+    if (t > TL.l1waits[0]) { const n = t < TL.l1waits[1] ? 1 : 2; ctx.font = `800 34px ${FONT}`; ctx.fillStyle = '#868E96'; ctx.textAlign = 'center';
+      ctx.fillText('· · · waiting' + (n > 1 ? ' · · · still waiting' : ''), cx + cw / 2, y0 + 250); }
+    if (t > TL.l1waits[1] + .5) { emoji('🕸️', cx + 480, y0 + 340, 90 * eBack(seg(t, TL.l1waits[1] + .5, TL.l1waits[1] + .9))); emoji('😴', cx + 110, y0 + 345, 80, .5 + .5 * Math.sin(t * 3)); }
+  } else {
+    bubble(cx, y0 + 230, cw, 'Day 2: Hi! Just checking the estimate arrived 🙂', '#E7F5FF', INK, eBack(seg(t, TL.l2msgs[0], TL.l2msgs[0] + .35)));
+    bubble(cx, y0 + 325, cw, 'Day 5: Any questions about it?', '#E7F5FF', INK, eBack(seg(t, TL.l2msgs[1], TL.l2msgs[1] + .35)));
+    bubble(cx + 120, y0 + 405, cw - 120, 'Customer: Let\u2019s book! 🎉', '#2F9E44', '#fff', eBack(seg(t, TL.reply, TL.reply + .35)));
+  }
+  if (won) { const k = eBack(seg(t, TL.win, TL.win + .4)); ctx.save(); ctx.translate(940, y0 + 40); ctx.rotate(.15); ctx.scale(k, k); emoji('🏆', 0, 0, 120); ctx.restore(); }
+}
+function race(t) {
+  bg(t); header(t); lane(t, 0); lane(t, 1);
+  // GO banner
+  const g = seg(t, TL.go - .2, TL.go + .9); if (g > 0 && g < 1) { ctx.save(); ctx.globalAlpha = Math.sin(Math.PI * g); ctx.font = `900 200px ${FONT}`; ctx.fillStyle = '#F03E3E'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.translate(W / 2, 870); ctx.scale(.8 + .4 * g, .8 + .4 * g); ctx.fillText('GO!', 0, 0); ctx.restore(); }
+  if (t >= TL.win) { const k = eBack(seg(t, TL.win, TL.win + .4)); ctx.save(); ctx.translate(W / 2, 1460); ctx.scale(k, k); rr(-420, -70, 840, 140, 70); ctx.fillStyle = '#2F9E44'; ctx.fill();
+    ctx.font = `900 46px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('Booked before it\u2019s dry ✓', 0, 3); ctx.restore(); }
+  confetti(t, TL.win, W / 2, 1100, 80, 37);
+}
+const STEPS = [['📄', 'Quote sent', 'you send it as usual'], ['🙂', 'Day 2 check-in', 'a friendly “did it arrive?”'], ['❓', 'Day 5 nudge', '“any questions?”, in your words']];
+function bot(t) {
+  const a = seg(t, TL.bot - .3, TL.bot + .2); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#1D1B2F'; ctx.fillRect(0, 0, W, H);
+  ctx.font = `900 60px ${FONT}`; ctx.fillStyle = '#FFB74D'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('THE ESTIMATE', W / 2, 200); ctx.fillStyle = '#fff'; ctx.fillText('FOLLOW-UP BOT', W / 2, 275);
+  robot(W / 2, 470, 170 * eBack(seg(t, TL.bot, TL.bot + .5)), t, C.mint);
+  STEPS.forEach(([e, h, s], i) => { const k = eBack(seg(t, TL.steps[i], TL.steps[i] + .35)); if (k <= 0) return;
+    const y = 700 + i * 250; ctx.save(); ctx.translate(W / 2, y); ctx.scale(k, k);
+    rr(-440, -95, 880, 190, 40); ctx.fillStyle = '#2B2945'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.mint; ctx.stroke();
+    emoji(e, -350, 0, 80); ctx.textAlign = 'left'; ctx.font = `900 46px ${FONT}`; ctx.fillStyle = '#fff'; ctx.fillText(h, -270, -26);
+    ctx.font = `700 32px ${FONT}`; ctx.fillStyle = '#B8B5D6'; ctx.fillText(s, -270, 32); ctx.restore();
+    if (i < 2 && t > TL.steps[i + 1] - .3) { ctx.fillStyle = C.mint; ctx.beginPath(); ctx.moveTo(W / 2 - 18, y + 105); ctx.lineTo(W / 2 + 18, y + 105); ctx.lineTo(W / 2, y + 140); ctx.fill(); } });
+  ctx.restore();
+}
+function render(t) {
+  let flash = 0;
+  if (t < TL.logo) {
+    race(t); bot(t);
+    rr(40, 1640, W - 80, 190, 40); ctx.fillStyle = 'rgba(29,27,47,.9)'; ctx.fill();
+    if (t > TL.logo - .35) { ctx.fillStyle = `rgba(0,0,0,${seg(t, TL.logo - .35, TL.logo)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    logoEnding(t, TL.logo, { cy: 600, cta: 'Comment “PAINT” 🎨', footer: 'Polite follow-ups after every quote. You stay in control.' });
+    flash = .6 * (1 - seg(t, TL.logo, TL.logo + .4));
+  }
+  captions(t, { y: t => t < TL.logo ? 1745 : 1580 });
+  post(t, flash, .15);
+}
+FP.init(render);
+</script></body></html>

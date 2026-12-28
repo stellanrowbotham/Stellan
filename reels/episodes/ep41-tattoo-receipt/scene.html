@@ -1,0 +1,90 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/lib.js"></script>
+<script>
+// ep41 · Tattoo studio · Deposit + aftercare bot · F12 Receipt printing (deadpan read) · CTA Save this post
+WHO.artist = ['THE TATTOO ARTIST', '#F783AC'];
+const RX = 230, RW = 620, PRY = 250;
+const ITEMS = [['01  DEPOSIT', 'PAID ✓', 'auto, at booking'], ['02  DESIGN REF', 'RECEIVED ✓', 'photo + placement'], ['03  PREP REMINDER', 'SENT ✓', 'day before'],
+  ['04  AFTERCARE', 'DAY 1·3·7 ✓', 'auto check-ins'], ['05  DMs YOU ANSWERED', '0', '']];
+function emoji(e, x, y, sz, a = 1) { ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = '#000'; ctx.font = `${sz}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e, x, y); ctx.restore(); }
+function studio(t) {
+  ctx.fillStyle = '#16121D'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(255,255,255,.04)'; ctx.lineWidth = 2; for (let x = 0; x < W; x += 90) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  // neon sign flicker
+  const fl = .75 + .25 * Math.sin(t * 9) * Math.sin(t * 2.3);
+  ctx.save(); ctx.shadowColor = '#F783AC'; ctx.shadowBlur = 40 * fl; ctx.font = `900 64px ${FONT}`; ctx.fillStyle = `rgba(247,131,172,${fl})`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('INK STUDIO', W / 2, 120); ctx.restore();
+}
+function printer() {
+  rr(RX - 60, PRY - 90, RW + 120, 130, 30); ctx.fillStyle = '#343A40'; ctx.fill();
+  rr(RX - 10, PRY + 10, RW + 20, 22, 11); ctx.fillStyle = '#0B0B0B'; ctx.fill();
+  ctx.fillStyle = '#69DB7C'; ctx.beginPath(); ctx.arc(RX + RW + 20, PRY - 30, 10, 0, 7); ctx.fill();
+}
+function receipt(t) {
+  // paper length grows with what's been printed
+  const shown = TL.items.filter(x => t >= x - .4).length, tgt = 220 + shown * 170 + (t >= TL.zero ? 220 : 0);
+  const grow = t < TL.print ? 0 : Math.min(tgt, 200 + (t - TL.print) * 900);
+  const L = Math.min(grow, 1300);
+  ctx.save(); ctx.beginPath(); ctx.rect(RX - 20, PRY + 20, RW + 40, L + 40); ctx.clip();
+  const top = PRY + 20;
+  ctx.fillStyle = '#FBF8F1'; ctx.fillRect(RX, top, RW, L);
+  // zigzag bottom
+  ctx.beginPath(); for (let x = 0; x <= RW; x += 20) ctx.lineTo(RX + x, top + L + (x / 20 % 2 ? 14 : 0)); ctx.lineTo(RX + RW, top + L); ctx.fill();
+  ctx.fillStyle = '#222'; ctx.textBaseline = 'middle';
+  ctx.font = `800 30px "Courier New", monospace`; ctx.textAlign = 'center';
+  ctx.fillText('*** BOOKING RECEIPT ***', RX + RW / 2, top + 60);
+  ctx.font = `600 24px "Courier New", monospace`; ctx.fillText('Studio bot · Client A · example', RX + RW / 2, top + 100);
+  ctx.fillText('- - - - - - - - - - - - - - - -', RX + RW / 2, top + 140);
+  ITEMS.forEach(([a, b, c], i) => { const y = top + 200 + i * 170; if (t < TL.items[i] - .4) return;
+    const hl = seg(t, TL.items[i], TL.items[i] + .3) * (1 - seg(t, TL.items[i] + 2.5, TL.items[i] + 3.2));
+    if (hl > 0) { ctx.fillStyle = `rgba(247,131,172,${.25 * hl})`; ctx.fillRect(RX + 10, y - 55, RW - 20, 130); }
+    ctx.textAlign = 'left'; ctx.font = `800 34px "Courier New", monospace`; ctx.fillStyle = '#222'; ctx.fillText(a, RX + 30, y - 18);
+    ctx.textAlign = 'right'; const big = i === 4; ctx.font = `900 ${big ? 60 : 34}px "Courier New", monospace`; ctx.fillStyle = big ? '#C2255C' : '#2B8A3E';
+    if (!big || t >= TL.zero) ctx.fillText(b, RX + RW - 30, big ? y - 12 : y - 18);
+    if (c) { ctx.textAlign = 'left'; ctx.font = `600 24px "Courier New", monospace`; ctx.fillStyle = '#868E96'; ctx.fillText(c, RX + 30, y + 26); }
+  });
+  if (t >= TL.zero) { const y = top + 200 + 5 * 170 - 40;
+    ctx.textAlign = 'center'; ctx.font = `800 26px "Courier New", monospace`; ctx.fillStyle = '#222'; ctx.fillText('Deposit paid. Aftercare sent.', RX + RW / 2, y); ctx.fillText('Zero DMs. Thank you!', RX + RW / 2, y + 40);
+    for (let k = 0; k < 44; k++) { const w = (k * 7 % 5) + 3; ctx.fillRect(RX + 90 + k * 10, y + 80, w, 70); } }
+  ctx.restore();
+  // stamps
+  TL.items.slice(0, 4).forEach((ti, i) => { if (t < ti + .5) return; const k = eBack(seg(t, ti + .5, ti + .8)); const y = top + 200 + i * 170;
+    ctx.save(); ctx.translate(RX + RW + 40, y - 10); ctx.rotate(-.2); ctx.scale(k, k); ctx.fillStyle = '#2B8A3E'; ctx.beginPath(); ctx.arc(0, 0, 40, 0, 7); ctx.fill();
+    ctx.font = `900 44px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('✓', 0, 2); ctx.restore(); });
+}
+function artist(t) {
+  // the deadpan artist peeks from the left edge; eyebrow raise on "Huh."
+  const huh = t >= TL.huh && t < TL.bot;
+  emoji(huh ? '🤨' : '😐', 120, 1480, 150);
+  emoji('🖋️', 200, 1560, 70);
+  if (huh) { ctx.save(); ctx.globalAlpha = seg(t, TL.huh, TL.huh + .2); rr(40, 1300, 170, 80, 40); ctx.fillStyle = '#fff'; ctx.fill(); ctx.font = `900 40px ${FONT}`; ctx.fillStyle = '#111'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('Huh.', 125, 1342); ctx.restore(); }
+}
+function bot(t) {
+  const a = seg(t, TL.bot - .3, TL.bot + .2); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#1B1025'; ctx.fillRect(0, 0, W, H);
+  ctx.font = `900 60px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#F783AC'; ctx.fillText('THE DEPOSIT +', W / 2, 220); ctx.fillStyle = '#fff'; ctx.fillText('AFTERCARE BOT', W / 2, 292);
+  robot(W / 2, 480, 150 * eBack(seg(t, TL.bot, TL.bot + .5)), t, C.mint);
+  [['💳', 'Takes the deposit', 'when the client books'], ['📝', 'Sends the prep', 'design ref + day-before reminder'], ['🩹', 'Checks in while it heals', 'aftercare on day 1, 3 and 7']].forEach(([e, h, s], i) => {
+    const k = eOut(seg(t, TL.steps[i], TL.steps[i] + .4)); if (k <= 0) return; const y = 740 + i * 250;
+    ctx.save(); ctx.globalAlpha *= k; ctx.translate((1 - k) * 80, 0);
+    rr(90, y - 95, 900, 190, 40); ctx.fillStyle = '#2A1838'; ctx.fill(); ctx.strokeStyle = 'rgba(247,131,172,.5)'; ctx.lineWidth = 3; ctx.stroke();
+    emoji(e, 190, y, 90); ctx.textAlign = 'left'; ctx.font = `900 46px ${FONT}`; ctx.fillStyle = '#fff'; ctx.fillText(h, 280, y - 26);
+    ctx.font = `700 32px ${FONT}`; ctx.fillStyle = '#E599F7'; ctx.fillText(s, 280, y + 32); ctx.restore(); });
+  ctx.restore();
+}
+function render(t) {
+  let flash = 0;
+  if (t < TL.logo) {
+    studio(t); receipt(t); printer(); artist(t); bot(t);
+    rr(40, 1640, W - 80, 190, 40); ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.fill();
+    if (t > TL.logo - .35) { ctx.fillStyle = `rgba(0,0,0,${seg(t, TL.logo - .35, TL.logo)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    logoEnding(t, TL.logo, { cy: 600, cta: 'Save this post for your studio 🖋️', footer: 'Deposits, prep and aftercare on autopilot. You stay in control.' });
+    flash = .6 * (1 - seg(t, TL.logo, TL.logo + .4));
+  }
+  captions(t, { y: t => t < TL.logo ? 1745 : 1580 });
+  post(t, flash, .15);
+}
+FP.init(render);
+</script></body></html>

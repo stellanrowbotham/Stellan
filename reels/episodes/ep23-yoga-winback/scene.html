@@ -1,0 +1,88 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/lib.js"></script>
+<script>
+// ep23 · Yoga studio · Win-back bot · F6 clock spin · save this post
+WHO.narrator = ['', '#F3E7D3']; WHO.jamie = ['JAMIE', '#FFB4A2'];
+const SAGE = '#7FA88B', SAND = '#F3E7D3', TERRA = '#D98262';
+
+function studio(t) {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2E3B34'); g.addColorStop(1, '#1A221E'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // big window with soft light
+  rr(560, 170, 420, 600, 30); ctx.fillStyle = '#9BC0D8'; ctx.fill(); ctx.fillStyle = '#2E3B34'; ctx.fillRect(765, 170, 10, 600); ctx.fillRect(560, 460, 420, 10);
+  const lg = ctx.createLinearGradient(560, 770, 300, 1400); lg.addColorStop(0, 'rgba(255,240,200,.22)'); lg.addColorStop(1, 'rgba(255,240,200,0)'); ctx.fillStyle = lg; ctx.beginPath(); ctx.moveTo(560, 770); ctx.lineTo(980, 770); ctx.lineTo(900, 1420); ctx.lineTo(150, 1420); ctx.fill();
+  // plant
+  ctx.fillStyle = '#B8734F'; rr(80, 1060, 120, 130, 16); ctx.fill(); ctx.fillStyle = SAGE; for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + (i - 2.5) * .35 + Math.sin(t + i) * .03; ctx.save(); ctx.translate(140, 1060); ctx.rotate(a); ctx.beginPath(); ctx.ellipse(0, -80, 22, 80, 0, 0, 7); ctx.fill(); ctx.restore(); }
+  // floor
+  ctx.fillStyle = '#5A4632'; ctx.fillRect(0, 1180, W, 400);
+  const b = ctx.createLinearGradient(0, 1540, 0, H); b.addColorStop(0, 'rgba(20,26,22,0)'); b.addColorStop(.3, 'rgba(20,26,22,.95)'); ctx.fillStyle = b; ctx.fillRect(0, 1540, W, H - 1540);
+}
+
+function mat(t, filled) {
+  ctx.save(); ctx.translate(560, 1300); ctx.rotate(-.05);
+  rr(-300, -60, 600, 120, 20); ctx.fillStyle = TERRA; ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.2)'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.font = `700 26px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(filled ? '' : "Jamie's spot", 0, 2);
+  ctx.restore();
+  if (filled > 0) {   // Jamie in a seated pose
+    ctx.save(); ctx.globalAlpha = filled; ctx.translate(560, 1160 + (1 - filled) * 40);
+    ctx.fillStyle = '#6C8CD5'; ctx.beginPath(); ctx.ellipse(0, 100, 150, 50, 0, 0, 7); ctx.fill(); rr(-70, -40, 140, 160, 60); ctx.fill();
+    ctx.fillStyle = '#E8B48F'; ctx.beginPath(); ctx.arc(0, -100, 62, 0, 7); ctx.fill(); ctx.fillStyle = '#3A2414'; ctx.beginPath(); ctx.arc(0, -120, 64, Math.PI, 0); ctx.fill(); ctx.beginPath(); ctx.arc(40, -160, 26, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#1B1B2E'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(-20, -100, 9, .1 * Math.PI, .9 * Math.PI); ctx.moveTo(29, -100); ctx.arc(20, -100, 9, .1 * Math.PI, .9 * Math.PI); ctx.stroke(); ctx.beginPath(); ctx.arc(0, -78, 16, .15 * Math.PI, .85 * Math.PI); ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function clock(t) {
+  const out = seg(t, TL.spin[1], TL.spin[1] + .5); if (out >= 1) return;
+  const sp = eIO(seg(t, TL.spin[0], TL.spin[1])), day = Math.max(1, Math.round(sp * 30));
+  ctx.save(); ctx.globalAlpha = 1 - out; ctx.translate(300, 380);
+  ctx.beginPath(); ctx.arc(0, 0, 170, 0, 7); ctx.fillStyle = SAND; ctx.fill(); ctx.lineWidth = 10; ctx.strokeStyle = '#B8734F'; ctx.stroke();
+  const hrs = sp * 24 * 30, ma = (hrs % 1) * Math.PI * 2 - Math.PI / 2, ha = (hrs % 12) / 12 * Math.PI * 2 - Math.PI / 2;
+  ctx.strokeStyle = '#2E3B34'; ctx.lineCap = 'round'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(ha) * 80, Math.sin(ha) * 80); ctx.stroke(); ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(ma) * 130, Math.sin(ma) * 130); ctx.stroke();
+  ctx.font = `900 64px ${FONT}`; ctx.fillStyle = SAND; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(`Day ${day}`, 0, 260);
+  ctx.font = `700 32px ${FONT}`; ctx.fillStyle = SAGE; ctx.fillText('since Jamie last came in', 0, 320);
+  ctx.restore();
+}
+
+function couch(t) {
+  const k = eOut(seg(t, TL.couch, TL.couch + .6)) * (1 - seg(t, TL.back - .5, TL.back)); if (k <= 0) return;
+  ctx.save(); ctx.globalAlpha = k; ctx.translate(W / 2, 560);
+  // thought cloud
+  ctx.fillStyle = 'rgba(243,231,211,.95)'; [[0, 0, 300], [-220, 40, 170], [220, 40, 170], [-120, -110, 160], [130, -110, 160]].forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); });
+  ctx.beginPath(); ctx.arc(-150, 330, 40, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(-200, 410, 24, 0, 7); ctx.fill();
+  // Jamie on couch with phone
+  ctx.fillStyle = '#8B5E83'; rr(-260, -40, 520, 180, 50); ctx.fill(); rr(-300, -110, 600, 90, 40); ctx.fill();
+  ctx.fillStyle = '#6C8CD5'; rr(-60, -60, 140, 150, 50); ctx.fill(); ctx.fillStyle = '#E8B48F'; ctx.beginPath(); ctx.arc(10, -110, 55, 0, 7); ctx.fill(); ctx.fillStyle = '#3A2414'; ctx.beginPath(); ctx.arc(10, -128, 57, Math.PI, 0); ctx.fill();
+  const buzz = t > TL.buzz && t < TL.msg + .6 ? Math.sin(t * 60) * 5 : 0;
+  ctx.save(); ctx.translate(90 + buzz, -40); ctx.rotate(-.3); rr(-28, -48, 56, 96, 10); ctx.fillStyle = '#111'; ctx.fill(); ctx.fillStyle = t > TL.buzz ? '#9BE7FF' : '#333'; rr(-22, -40, 44, 76, 6); ctx.fill(); ctx.restore();
+  ctx.font = `800 34px ${FONT}`; ctx.fillStyle = '#2E3B34'; ctx.textAlign = 'center'; ctx.fillText(t < TL.buzz ? '...thinking about yoga. Probably.' : '', 0, 220);
+  ctx.restore();
+  // studio message card
+  const mk = eBack(seg(t, TL.msg, TL.msg + .35)) * (1 - seg(t, TL.back - .5, TL.back));
+  if (mk > 0) { ctx.save(); ctx.translate(W / 2, 1040); ctx.scale(mk, mk); rr(-420, -150, 840, 300, 40); ctx.fillStyle = '#fff'; ctx.fill(); ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = `800 28px ${FONT}`; ctx.fillStyle = SAGE; ctx.fillText('THE STUDIO', -380, -105);
+    ctx.font = `600 34px ${FONT}`; ctx.fillStyle = '#1B1B2E'; ['We miss you, Jamie! Your spot by', 'the window is saved. Want Thursday', 'at 6 PM? Reply YES'].forEach((l, i) => ctx.fillText(l, -380, -45 + i * 46));
+    const rk = eBack(seg(t, TL.reply, TL.reply + .3)); if (rk > 0) { ctx.save(); ctx.translate(250, 120); ctx.scale(rk, rk); rr(-140, -36, 280, 72, 36); ctx.fillStyle = TERRA; ctx.fill(); ctx.font = `900 32px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText('YES! Book me', 0, 2); ctx.restore(); }
+    ctx.restore(); }
+}
+
+function steps(t) {
+  const st = ['30 days quiet', 'Friendly nudge', 'Back on the mat'];
+  st.forEach((s, i) => { const k = eBack(seg(t, TL.steps[i], TL.steps[i] + .3)); if (k <= 0) return; ctx.save(); ctx.translate(W / 2, 330 + i * 130); ctx.scale(k, k); rr(-300, -48, 600, 96, 48); ctx.fillStyle = i === 2 ? SAGE : 'rgba(30,40,34,.92)'; ctx.fill(); ctx.strokeStyle = SAGE; ctx.lineWidth = 3; ctx.stroke(); ctx.font = `800 42px ${FONT}`; ctx.fillStyle = i === 2 ? '#1A221E' : SAND; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, 2); ctx.restore(); });
+}
+
+function render(t) {
+  let flash = 0;
+  if (t < TL.logo) {
+    studio(t); mat(t, eOut(seg(t, TL.back, TL.back + .8))); clock(t); couch(t); steps(t);
+    if (t > TL.back) confetti(t, TL.back + .3, 560, 1150, 40, 23);
+    if (t > TL.logo - .35) { ctx.fillStyle = `rgba(0,0,0,${seg(t, TL.logo - .35, TL.logo)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    logoEnding(t, TL.logo, { cy: 600, cta: 'Save this post for later  →', footer: 'Members welcomed back. You stay in control.' });
+    flash = .6 * (1 - seg(t, TL.logo, TL.logo + .4));
+  }
+  captions(t, { y: t => t < TL.logo ? 1720 : 1580 });
+  post(t, flash, .5);
+}
+FP.init(render);
+</script></body></html>

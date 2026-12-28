@@ -1,0 +1,12 @@
+{
+  "duck_db": -11,
+  "pa_chime": [37.3],
+  "lines": [
+    {"file": "vo/01.mp3", "at": 0.2, "who": "trailer", "text": "In a world... where every pool on the street wants opening the same week in May..."},
+    {"file": "vo/02.mp3", "at": 6.1, "who": "trailer", "text": "One pool company... drowned in phone calls. Every spring. Same street. Same chaos."},
+    {"file": "vo/03.mp3", "at": 14.2, "who": "trailer", "text": "This winter... the booking bot texts every past customer: pick your opening date. One tap. And the pin... turns blue."},
+    {"file": "vo/04.mp3", "at": 23.7, "who": "trailer", "text": "By the first warm day... the whole street is booked. Coming this spring."},
+    {"file": "vo/05.mp3", "at": 29.7, "who": "pilot", "text": "The seasonal booking bot invites last year's customers to book early, and fills your calendar week by week while you plan the routes."},
+    {"file": "vo/06.mp3", "at": 37.5, "who": "pilot", "text": "This is your FlowPilot speaking. Save this one for spring. You're still the captain."}
+  ]
+}

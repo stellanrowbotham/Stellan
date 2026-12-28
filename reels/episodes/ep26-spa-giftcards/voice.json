@@ -1,0 +1,12 @@
+{
+  "duck_db": -11,
+  "pa_chime": [30.0],
+  "lines": [
+    {"file": "vo/01.mp3", "at": 0.5, "who": "trailer", "text": "December. Gift cards. One spa. And a bot that never logs off."},
+    {"file": "vo/02.mp3", "at": 6.6, "who": "trailer", "text": "Gift card sold at midnight. Plus fifty XP. Recipient reminded to book. Plus fifty XP."},
+    {"file": "vo/03.mp3", "at": 14.2, "who": "trailer", "text": "Booking offers a warm stone add-on. Accepted. Level up!"},
+    {"file": "vo/04.mp3", "at": 19.0, "who": "owner", "text": "Wait... December's fully booked?"},
+    {"file": "vo/05.mp3", "at": 22.6, "who": "pilot", "text": "The gift card bot sells cards around the clock, reminds people to use them, and suggests an add-on when they book."},
+    {"file": "vo/06.mp3", "at": 30.0, "who": "pilot", "text": "This is your FlowPilot speaking. Comment GIFT and we'll show you how. You're still the captain."}
+  ]
+}
