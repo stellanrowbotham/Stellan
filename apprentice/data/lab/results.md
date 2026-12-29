@@ -1,18 +1,18 @@
-# Strategy lab results (2026-12-28)
+# Strategy lab results (2026-12-29)
 
 Every number below comes from test years the rule was **not** tuned on, after trading costs.
 
-## us_stocks_etfs (2007-02-12 to 2026-12-24, 25 assets)
+## us_stocks_etfs (2007-02-13 to 2026-12-28, 25 assets)
 
 | Rule | Test folds | Trades | Yearly return | Worst drop | Sharpe | Buy & hold yearly | Buy & hold worst drop | Index only yearly | If USD held: yearly | Passes? |
 |---|---|---|---|---|---|---|---|---|---|---|
-| trend | 16 | 3323 | -2.5% | -40.6% | -0.19 | +16.1% | -31.2% | +9.7% (SPY) | +9.7% | ❌ |
-| sma_cross | 16 | 860 | +8.6% | -26.6% | 0.73 | +16.1% | -31.2% | +9.7% (SPY) | +10.9% | ❌ |
-| momentum | 16 | 307 | +22.4% | -43.2% | 0.75 | +16.1% | -31.2% | +9.7% (SPY) | +34.8% | ✅ |
-| momentum_buffer | 16 | 426 | +13.6% | -41.8% | 0.59 | +16.1% | -31.2% | +9.7% (SPY) | +28.4% | ❌ |
-| rsi2 | 16 | 6701 | -70.6% | -100.0% | -6.36 | +16.1% | -31.2% | +9.7% (SPY) | +4.6% | ❌ |
+| trend | 16 | 3322 | -2.5% | -40.7% | -0.20 | +16.0% | -31.3% | +9.7% (SPY) | +9.7% | ❌ |
+| sma_cross | 16 | 858 | +8.6% | -26.7% | 0.73 | +16.0% | -31.3% | +9.7% (SPY) | +10.9% | ❌ |
+| momentum | 16 | 390 | +16.4% | -47.6% | 0.63 | +16.0% | -31.3% | +9.7% (SPY) | +37.4% | ✅ |
+| momentum_buffer | 16 | 366 | +16.4% | -40.4% | 0.68 | +16.0% | -31.3% | +9.7% (SPY) | +31.3% | ✅ |
+| rsi2 | 16 | 6686 | -70.6% | -100.0% | -6.36 | +16.0% | -31.3% | +9.7% (SPY) | +4.3% | ❌ |
 
-Passing rules: momentum
+Passing rules: momentum, momentum_buffer
 
 ## Limits
 
