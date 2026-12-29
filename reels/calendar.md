@@ -54,7 +54,7 @@ rules (no niche, bot or format repeated within 7 days; see README "Formats" and 
 | 43 | ready | Any business | Google review reply bot | F15 Retro terminal | Comment your niche | "> reply to 40 reviews" | Terminal writes polite replies at lightning speed; owner approves |
 | 44 | ready | Landscaping (snow) | Snow-removal route + client alert bot | F6 Clock spin | Seasonal: first snowfall | "5 AM. 12 driveways. 0 phone calls." | Clock spins through a snowy night; every client gets a 'cleared' text |
 | 45 | ready | Wedding planner | Vendor + timeline reminder bot | F13 Game: level-up / XP bar | Save this post | "Level 1: the venue is booked." | Retro game; the planner levels up as the bot clears each vendor task (Harry hype) |
-| 46 | planned | Vet clinic | Vaccine reminder bot | F16 Comic panels | Tag a pet owner | "Panel 1: the cat's shots are due." | Unimpressed cat narrator in comic panels; the bot books the visit anyway |
+| 46 | ready | Vet clinic | Vaccine reminder bot | F16 Comic panels | Tag a pet owner | "Panel 1: the cat's shots are due." | Unimpressed cat narrator in comic panels; the bot books the visit anyway |
 | 47 | planned | Electrician | Booking + arrival-window texts | F9 POV text story | DM "SPARK" | "POV: the electrician told you when." | Homeowner POV getting live arrival-window texts |
 | 48 | planned | Escape room | Group booking + waiver bot | F14 Kanban board | Comment "ESCAPE" | "Group of 8. Waivers: 0 of 8." | Kanban: every waiver moves to done before the group arrives |
 | 49 | planned | Bookkeeper | Monthly receipts reminder bot | F8 Time calculator (labeled example) | Save this post | "How long does chasing receipts take?" | Calculator with clearly labeled example hours |

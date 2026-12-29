@@ -1,0 +1,82 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../engine/lib.js"></script>
+<script>
+// ep46 · Vet clinic · Vaccine reminder bot · F16 Comic panels (unimpressed cat narrator) · CTA Tag a pet owner
+WHO.cat = ['THE CAT', '#FFA94D']; WHO.owner = ['THE OWNER', '#F783AC'];
+const INK = '#111', CREAM = '#FFF4DE';
+function emoji(e, x, y, sz, a = 1) { ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = '#000'; ctx.font = `${sz}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(e, x, y); ctx.restore(); }
+function page() { ctx.fillStyle = '#F5E6C8'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = 'rgba(0,0,0,.05)'; for (let y = 0; y < H; y += 18) for (let x = (y / 18) % 2 ? 9 : 0; x < W; x += 18) { ctx.beginPath(); ctx.arc(x, y, 3, 0, 7); ctx.fill(); } }
+function panel(x, y, w, h, t0, t, bg, draw) {
+  const k = seg(t, t0, t0 + .35); if (k <= 0) return; const s = .9 + .1 * eBack(k);
+  ctx.save(); ctx.globalAlpha = Math.min(1, k * 1.5); ctx.translate(x + w / 2, y + h / 2); ctx.scale(s, s); ctx.translate(-(x + w / 2), -(y + h / 2));
+  ctx.fillStyle = bg; ctx.fillRect(x, y, w, h); ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); draw(); ctx.restore();
+  ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.strokeRect(x, y, w, h); ctx.restore();
+}
+function box(txt, x, y, w) { ctx.font = `900 30px ${FONT}`; const tw = Math.min(w, ctx.measureText(txt).width + 36); ctx.fillStyle = '#FFE066'; ctx.fillRect(x, y, tw, 54); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.strokeRect(x, y, tw, 54); ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(txt, x + 18, y + 28); }
+function balloon(txt, x, y, w, tailX, tailY, a = 1) { if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.font = `900 36px ${FONT}`; const lines = wrapText(txt, w - 50); const h = 30 + lines.length * 44;
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2 + 10, 0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x + w / 2 - 20, y + h); ctx.lineTo(tailX, tailY); ctx.lineTo(x + w / 2 + 20, y + h - 4); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; lines.forEach((l, i) => ctx.fillText(l, x + w / 2, y + 35 + i * 44)); ctx.restore(); }
+function render(t) {
+  let flash = 0;
+  if (t < TL.logo) {
+    page();
+    // PANEL 1: smug cat, overdue calendar
+    panel(40, 110, 490, 570, TL.p1, t, '#FFD8A8', () => {
+      ctx.fillStyle = '#E8590C'; ctx.fillRect(40, 520, 490, 160); emoji('🛋️', 285, 560, 220);
+      emoji('😼', 285, 460 + Math.sin(t * 2) * 4, 150);
+      ctx.fillStyle = '#fff'; ctx.fillRect(330, 200, 170, 170); ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.strokeRect(330, 200, 170, 170); ctx.fillStyle = '#FA5252'; ctx.fillRect(330, 200, 170, 40);
+      ctx.font = `900 24px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText('LAST MONTH', 415, 222); ctx.fillStyle = INK; ctx.font = `900 30px ${FONT}`; ctx.fillText('SHOTS', 415, 280); ctx.fillText('DUE', 415, 318);
+      ctx.strokeStyle = '#FA5252'; ctx.lineWidth = 6; ctx.beginPath(); ctx.ellipse(415, 300, 70, 45, 0, 0, 7); ctx.stroke();
+      box('PANEL ONE', 60, 130, 300);
+    });
+    // PANEL 1b: owner panics
+    panel(550, 110, 490, 570, TL.p1b, t, '#D0EBFF', () => {
+      ctx.strokeStyle = 'rgba(0,0,0,.12)'; ctx.lineWidth = 6; for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2; ctx.beginPath(); ctx.moveTo(795, 470); ctx.lineTo(795 + Math.cos(a) * 500, 470 + Math.sin(a) * 500); ctx.stroke(); }
+      emoji('😱', 795, 500, 190);
+      balloon('His shots were due LAST MONTH?!', 575, 150, 440, 760, 380, seg(t, TL.p1b + .3, TL.p1b + .6));
+    });
+    // PANEL 2: the bot texts
+    panel(40, 700, 1000, 430, TL.p2, t, '#E5DBFF', () => {
+      box('PANEL TWO', 60, 720, 300);
+      emoji(t >= TL.traitor ? '🙀' : '😼', 170, 1000, 150);
+      if (t >= TL.traitor) balloon('Traitor.', 70, 790, 230, 160, 920, seg(t, TL.traitor, TL.traitor + .2));
+      ctx.save(); ctx.translate(-50, 0); rr(360, 730, 460, 380, 40); ctx.fillStyle = '#111'; ctx.fill(); rr(375, 745, 430, 350, 30); ctx.fillStyle = '#fff'; ctx.fill();
+      ctx.font = `800 22px ${FONT}`; ctx.fillStyle = '#868E96'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('🐾 Vet clinic bot (example)', 395, 775);
+      if (t >= TL.remind) { const k = eBack(seg(t, TL.remind, TL.remind + .3)); ctx.save(); ctx.translate(395, 800); ctx.scale(k, k); rr(0, 0, 390, 110, 24); ctx.fillStyle = '#E7F5FF'; ctx.fill();
+        ctx.font = `800 27px ${FONT}`; ctx.fillStyle = INK; ctx.fillText('Whiskers is due for his', 18, 34); ctx.fillText('vaccines 💉 Book a visit?', 18, 76); ctx.restore(); }
+      if (t >= TL.link) { const k = eBack(seg(t, TL.link, TL.link + .3)); ctx.save(); ctx.translate(395, 925); ctx.scale(k, k);
+        ['Thu 10:00', 'Fri 2:00'].forEach((s, i) => { const sel = i === 0 && t >= TL.booked; rr(i * 200, 0, 185, 70, 35); ctx.fillStyle = sel ? '#2B8A3E' : '#1C7ED6'; ctx.fill(); ctx.font = `900 28px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(s + (sel ? ' ✓' : ''), i * 200 + 92, 36); }); ctx.restore(); }
+      ctx.restore();
+      if (t >= TL.booked) { const k = seg(t, TL.booked, TL.booked + .3); ctx.save(); ctx.translate(905, 1010); ctx.rotate(-.15); ctx.scale(2 - eOut(k), 2 - eOut(k)); ctx.globalAlpha = k;
+        ctx.strokeStyle = '#2B8A3E'; ctx.lineWidth = 8; ctx.strokeRect(-100, -50, 200, 100); ctx.font = `900 40px ${FONT}`; ctx.fillStyle = '#2B8A3E'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('BOOKED', 0, -8); ctx.font = `900 24px ${FONT}`; ctx.fillText('THU 10:00', 0, 32); ctx.restore(); }
+    });
+    // BOTTOM: bot explainer, then PANEL 3
+    if (t < TL.p3) panel(40, 1150, 1000, 470, TL.bot, t, '#D3F9D8', () => {
+      box('MEANWHILE, THE BOT…', 60, 1170, 500);
+      robot(170, 1420, 120, t, C.mint);
+      [['💬', 'Texts before shots are due'], ['👆', 'Books the visit in one tap'], ['⏰', 'Reminds the day before']].forEach(([e, s], i) => { const k = eOut(seg(t, TL.steps[i], TL.steps[i] + .35)); if (k <= 0) return;
+        ctx.save(); ctx.globalAlpha *= k; ctx.translate((1 - k) * 60, 0); const y = 1275 + i * 110; emoji(e, 340, y, 64); ctx.font = `900 40px ${FONT}`; ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(s, 400, y); ctx.restore(); });
+    });
+    else panel(40, 1150, 1000, 470, TL.p3, t, '#C5F6FA', () => {
+      box('PANEL THREE', 60, 1170, 300);
+      ctx.fillStyle = '#fff'; ctx.fillRect(40, 1520, 1000, 100);
+      emoji('🏥', 830, 1380, 180);
+      rr(230, 1290, 300, 230, 30); ctx.fillStyle = '#868E96'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.stroke();
+      ctx.strokeStyle = INK; ctx.lineWidth = 6; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(270 + i * 55, 1320); ctx.lineTo(270 + i * 55, 1490); ctx.stroke(); }
+      emoji('😾', 380, 1410, 130);
+      if (t >= TL.betrayed) { ctx.save(); ctx.globalAlpha = seg(t, TL.betrayed, TL.betrayed + .3); ctx.font = `900 46px ${FONT}`; ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.fillText('"Betrayed… by automation."', 560, 1250); ctx.restore(); }
+    });
+    rr(40, 1640, W - 80, 190, 40); ctx.fillStyle = 'rgba(0,0,0,.8)'; ctx.fill();
+    if (t > TL.logo - .35) { ctx.fillStyle = `rgba(0,0,0,${seg(t, TL.logo - .35, TL.logo)})`; ctx.fillRect(0, 0, W, H); }
+  } else {
+    logoEnding(t, TL.logo, { cy: 600, cta: 'Tag a pet owner 🐾', footer: 'Reminders, bookings, day-before texts. You stay in control.' });
+    flash = .6 * (1 - seg(t, TL.logo, TL.logo + .4));
+  }
+  captions(t, { y: t => t < TL.logo ? 1745 : 1580 });
+  post(t, flash, .15);
+}
+FP.init(render);
+</script></body></html>

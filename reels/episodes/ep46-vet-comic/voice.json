@@ -1,0 +1,13 @@
+{
+  "duck_db": -11,
+  "pa_chime": [33.2],
+  "lines": [
+    {"file": "vo/01.mp3", "at": 0.3, "who": "cat", "text": "Panel one. The human forgot my vaccines. Again. I was delighted."},
+    {"file": "vo/02.mp3", "at": 7.1, "who": "owner", "text": "Oh no, his shots were due last month?!"},
+    {"file": "vo/03.mp3", "at": 11.2, "who": "cat", "text": "Panel two. The vet's bot sent her a reminder. Then a booking link. Traitor."},
+    {"file": "vo/04.mp3", "at": 17.8, "who": "pilot", "text": "The vaccine reminder bot texts pet owners before shots are due, books the visit in one tap, and sends a reminder the day before."},
+    {"file": "vo/05.mp3", "at": 25.8, "who": "owner", "text": "Booked! Thursday at ten."},
+    {"file": "vo/06.mp3", "at": 28.5, "who": "cat", "text": "Panel three. Betrayed... by automation."},
+    {"file": "vo/07.mp3", "at": 33.3, "who": "pilot", "text": "This is your FlowPilot speaking. Tag a pet owner who needs this. You're still the captain."}
+  ]
+}
