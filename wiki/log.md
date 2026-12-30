@@ -285,3 +285,8 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - Instagram reconcile skipped (Composio read still needs approval); the queue count is an estimate (ep44 and ep45 ready before this run)
 - + ep46-vet-comic: vet clinic vaccine reminder bot, F16 Comic panels with an unimpressed cat narrator, 84 BPM G major, voices Ian (cat), Laura (owner) and Brian (pilot), CTA "Tag a pet owner"
 - ~ `reels/queue.json`: ep46 added (3 ready); `reels/calendar.md` row 46 set to ready
+
+## [2026-12-30] edit | Reel producer run (agent run, 7:37 PM)
+- Instagram reconcile skipped (Composio read still needs approval); the queue count is an estimate (ep45 and ep46 ready)
+- ⚠️ ElevenLabs workspace out of credits: the ep47 (electrician, F9 POV text story) voice lines could not be generated, so no episode was built
+- → Push alert sent to Stellan to top up ElevenLabs credits; ep47 stays `planned`. The queue covers 2 more posts (Toronto 2026-12-30 and 12-31)
