@@ -290,3 +290,8 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - Instagram reconcile skipped (Composio read still needs approval); the queue count is an estimate (ep45 and ep46 ready)
 - ⚠️ ElevenLabs workspace out of credits: the ep47 (electrician, F9 POV text story) voice lines could not be generated, so no episode was built
 - → Push alert sent to Stellan to top up ElevenLabs credits; ep47 stays `planned`. The queue covers 2 more posts (Toronto 2026-12-30 and 12-31)
+
+## [2026-12-31] edit | Reel producer run (agent run, 7:37 PM)
+- Instagram reconcile skipped (Composio read still needs approval); the queue count is an estimate (only ep46 left, posting Toronto 2026-12-31)
+- ⚠️ ElevenLabs is still out of credits (retest refused the generation; the usage check needs the connector reconnected with more permissions). No episode was built
+- → Second push alert sent. With no top-up, the 2027-01-01 poster run will have nothing to post. ep47 stays `planned`
