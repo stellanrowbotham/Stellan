@@ -300,3 +300,8 @@ The log from the earlier LLM Wiki demo (2026-10-01 to 2026-10-02) is in git hist
 - Instagram reconcile skipped (Composio read still needs approval). Estimated queue: 0 ready (ep46 posted Toronto 2026-12-31)
 - ⚠️ ElevenLabs is still out of credits (third refusal). No episode was built; the 2027-01-01 morning post will be missed
 - → Third push alert sent. ep47 stays `planned`; the next run after a top-up builds 2
+
+## [2027-01-02] edit | Reel producer run (agent run, 7:37 PM)
+- Instagram reconcile skipped (Composio read still needs approval). Estimated queue: 0 ready
+- ⚠️ ElevenLabs is still out of credits (fourth refusal). No episode was built; the 2027-01-02 morning post will also be missed
+- → Push alert sent. ep47 stays `planned`
